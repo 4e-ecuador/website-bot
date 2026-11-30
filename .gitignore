@@ -47,3 +47,7 @@ phpstan.neon
 /.php-cs-fixer.php
 /.php-cs-fixer.cache
 ###< friendsofphp/php-cs-fixer ###
+
+# Diagrams from doctrine:diagram (config/packages/doctrine_diagram.yaml)
+/er.*
+/class.*

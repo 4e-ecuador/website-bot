@@ -9,7 +9,9 @@ when@dev:
             size: midi
         convert:
             format: svg
-            converter: auto
+            # Convert locally only; "auto" falls back to uploading the schema to plantuml.com.
+            # Needs PlantUML installed, e.g. "pacman -S plantuml" or "composer require --dev jawira/plantuml".
+            converter: jar
 
 when@test:
     doctrine_diagram:
@@ -21,4 +23,6 @@ when@test:
             size: midi
         convert:
             format: svg
-            converter: auto
+            # Convert locally only; "auto" falls back to uploading the schema to plantuml.com.
+            # Needs PlantUML installed, e.g. "pacman -S plantuml" or "composer require --dev jawira/plantuml".
+            converter: jar

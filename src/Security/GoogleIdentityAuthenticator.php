@@ -52,6 +52,8 @@ class GoogleIdentityAuthenticator extends AbstractAuthenticator
             throw new AuthenticationException('Missing credentials :(');
         }
 
+        $this->checkCsrfToken($request);
+
         try {
             $payload = new Client(['client_id' => $this->oauthGoogleId])
                 ->verifyIdToken($idToken);
@@ -69,6 +71,22 @@ class GoogleIdentityAuthenticator extends AbstractAuthenticator
             new UserBadge($user->getUserIdentifier()),
             [new RememberMeBadge()],
         );
+    }
+
+    /**
+     * Google Identity Services double-submits a CSRF token: as the g_csrf_token
+     * cookie and as a field next to the credential. Both must be present and equal.
+     *
+     * @see https://developers.google.com/identity/gsi/web/guides/verify-google-id-token
+     */
+    private function checkCsrfToken(Request $request): void
+    {
+        $cookieToken = (string) $request->cookies->get('g_csrf_token');
+        $bodyToken = (string) $request->request->get('g_csrf_token');
+
+        if ('' === $cookieToken || !hash_equals($cookieToken, $bodyToken)) {
+            throw new AuthenticationException('Failed to verify the double-submit CSRF token.');
+        }
     }
 
     public function onAuthenticationSuccess(

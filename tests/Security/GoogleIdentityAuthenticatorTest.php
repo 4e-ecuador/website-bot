@@ -56,13 +56,54 @@ class GoogleIdentityAuthenticatorTest extends TestCase
 
     public function testAuthenticateThrowsOnInvalidToken(): void
     {
-        $request = Request::create('/connect/google/verify', Request::METHOD_POST, [
-            'credential' => 'invalid-token',
-        ]);
+        $request = $this->createVerifyRequest('invalid-token', 'csrf123', 'csrf123');
 
         $this->expectException(AuthenticationException::class);
+        $this->expectExceptionMessageIsOrContains('Token verification failed');
 
         $this->authenticator->authenticate($request);
+    }
+
+    public function testAuthenticateThrowsWithoutCsrfCookie(): void
+    {
+        $request = $this->createVerifyRequest('some-token', null, 'csrf123');
+
+        $this->expectException(AuthenticationException::class);
+        $this->expectExceptionMessageIsOrContains('double-submit CSRF token');
+
+        $this->authenticator->authenticate($request);
+    }
+
+    public function testAuthenticateThrowsWithoutCsrfField(): void
+    {
+        $request = $this->createVerifyRequest('some-token', 'csrf123', null);
+
+        $this->expectException(AuthenticationException::class);
+        $this->expectExceptionMessageIsOrContains('double-submit CSRF token');
+
+        $this->authenticator->authenticate($request);
+    }
+
+    public function testAuthenticateThrowsOnCsrfMismatch(): void
+    {
+        $request = $this->createVerifyRequest('some-token', 'csrf123', 'other456');
+
+        $this->expectException(AuthenticationException::class);
+        $this->expectExceptionMessageIsOrContains('double-submit CSRF token');
+
+        $this->authenticator->authenticate($request);
+    }
+
+    private function createVerifyRequest(string $credential, ?string $cookieToken, ?string $bodyToken): Request
+    {
+        $parameters = ['credential' => $credential];
+        if (null !== $bodyToken) {
+            $parameters['g_csrf_token'] = $bodyToken;
+        }
+
+        $cookies = null === $cookieToken ? [] : ['g_csrf_token' => $cookieToken];
+
+        return Request::create('/connect/google/verify', Request::METHOD_POST, $parameters, $cookies);
     }
 
     public function testOnAuthenticationFailureRedirectsToLogin(): void

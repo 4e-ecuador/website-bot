@@ -4,9 +4,9 @@ namespace App\Command;
 
 use App\Exception\NothingHasChangedException;
 use App\Util\MedalSpriteCss;
+use App\Util\ShellCommand;
 use Doctrine\Instantiator\Exception\UnexpectedValueException;
 use Exception;
-use RuntimeException;
 use stdClass;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -625,7 +625,7 @@ class UpdateBadgedataCommand extends Command
     {
         if ($this->output->isVeryVerbose()) {
             $this->io->warning('Item has no Category');
-            dump($item);
+            $this->io->writeln(json_encode($item, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
         }
     }
 
@@ -644,18 +644,8 @@ class UpdateBadgedataCommand extends Command
         return $fileName.'.png';
     }
 
-    private function execCommand(string $command): bool|string
+    private function execCommand(string $command): string
     {
-        $lastLine = system($command, $status);
-        if (0 !== $status) {
-            // Command exited with a status != 0
-            if ($lastLine) {
-                throw new RuntimeException($lastLine);
-            }
-
-            throw new RuntimeException('An unknown error occurred');
-        }
-
-        return $lastLine;
+        return new ShellCommand()->run($command, $this->io ?? null);
     }
 }

@@ -229,8 +229,11 @@ class UpdateBadgedataCommandTest extends TestCase
         $item->image = ['some_badge_abc123.png'];
         $item->title = 'Some Badge';
 
+        $this->expectOutputString('');
         self::assertTrue($method->invoke($this->command, $item));
-        self::assertStringContainsString('no Category', $output->fetch());
+        $display = $output->fetch();
+        self::assertStringContainsString('no Category', $display);
+        self::assertStringContainsString('"title": "Some Badge"', $display);
     }
 
     public function testSkipItemReturnsTrueForSkippedBadge(): void
@@ -424,6 +427,34 @@ class UpdateBadgedataCommandTest extends TestCase
         self::assertSame('', $result);
     }
 
+    public function testExecCommandReturnsLastLineWithoutPrinting(): void
+    {
+        $method = new ReflectionMethod(UpdateBadgedataCommand::class, 'execCommand');
+
+        $this->expectOutputString('');
+        self::assertSame('second', $method->invoke($this->command, "printf 'first\\nsecond\\n'"));
+    }
+
+    public function testExecCommandShowsOutputWhenVerbose(): void
+    {
+        $output = new BufferedOutput(OutputInterface::VERBOSITY_VERBOSE);
+        $this->setUpCommandIo($output);
+        $method = new ReflectionMethod(UpdateBadgedataCommand::class, 'execCommand');
+
+        $this->expectOutputString('');
+        $method->invoke($this->command, 'echo hello');
+        self::assertStringContainsString('hello', $output->fetch());
+    }
+
+    public function testExecCommandThrowsWithErrorOutputOnFailure(): void
+    {
+        $method = new ReflectionMethod(UpdateBadgedataCommand::class, 'execCommand');
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessageIsOrContains('bad option');
+        $method->invoke($this->command, "sh -c 'echo progress; echo bad option >&2; exit 1'");
+    }
+
     public function testExecCommandThrowsUnknownErrorOnFailure(): void
     {
         $method = new ReflectionMethod(UpdateBadgedataCommand::class, 'execCommand');
@@ -437,6 +468,7 @@ class UpdateBadgedataCommandTest extends TestCase
     {
         $method = new ReflectionMethod(UpdateBadgedataCommand::class, 'execCommand');
 
+        $this->expectOutputString('');
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessageIsOrContains('error from cmd');
         $method->invoke($this->command, "sh -c 'echo error from cmd; exit 1'");

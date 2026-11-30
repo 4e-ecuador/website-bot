@@ -79,8 +79,6 @@ class ControllerAccessTest extends WebTestCase
             foreach ($methods as $method) {
                 $code = is_array($expectedStatusCode)
                     ? $expectedStatusCode[$method] : $expectedStatusCode;
-                echo sprintf('Testing: %s - %s (%d)', $method, $path, $code)
-                    .PHP_EOL;
                 $browser->request($method, $path);
                 $this->assertEquals(
                     $code,

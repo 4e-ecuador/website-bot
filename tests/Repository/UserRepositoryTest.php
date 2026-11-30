@@ -47,7 +47,7 @@ class UserRepositoryTest extends KernelTestCase
         $results = $this->repository->getFireBaseUsers();
 
         self::assertNotEmpty($results);
-        $found = array_any($results, fn ($u) => null !== $u->getFireBaseToken());
+        $found = array_any($results, fn (User $u): bool => null !== $u->getFireBaseToken());
 
         self::assertTrue($found);
     }

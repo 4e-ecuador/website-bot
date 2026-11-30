@@ -39,7 +39,7 @@ class MarkdownParser extends MarkdownExtra
     {
         return preg_replace_callback(
             '/@([a-zA-Z0-9]+)/',
-            function ($agentName) {
+            function (array $agentName): string {
                 $agent = $this->agentRepository->findOneByNickName(
                     $agentName[1]
                 );

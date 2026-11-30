@@ -56,7 +56,7 @@ class MedalGainsCalculator
         foreach ($medalsGained1 as $name => $items) {
             usort(
                 $items,
-                static fn ($a, $b) => $b['level'] <=> $a['level']
+                static fn (array $a, array $b): int => $b['level'] <=> $a['level']
             );
             $medalsGained1[$name] = $items;
         }

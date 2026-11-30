@@ -34,7 +34,7 @@ class LeaderBoardService
         foreach (array_keys($boardEntries) as $type) {
             usort(
                 $boardEntries[$type],
-                static fn ($a, $b) => $b->getValue() <=> $a->getValue()
+                static fn ($a, $b): int => $b->getValue() <=> $a->getValue()
             );
         }
 

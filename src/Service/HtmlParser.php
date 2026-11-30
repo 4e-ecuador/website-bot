@@ -19,12 +19,12 @@ class HtmlParser
         $crawler->filterXPath(
             '//table[@style="width: 500px; border-collapse: collapse; border-style: none;"]/tbody/tr/td/a'
         )->each(
-            static function ($node) use ($info) {
+            static function ($node) use ($info): void {
                 $info->poc[(string) $node->attr('class')] = $node->html();
             }
         );
         $crawler->filterXPath('//table/tbody/tr/td/div')->each(
-            static function ($node) use ($info) {
+            static function ($node) use ($info): void {
                 static $i = 0;
                 $string = $node->html();
                 $string = preg_replace(

@@ -29,10 +29,10 @@ class Agent implements Stringable
     #[Column(nullable: true)]
     private ?string $realName = '';
 
-    #[Column(type: 'decimal', precision: 10, scale: 6, nullable: true)]
+    #[Column(type: Types::DECIMAL, precision: 10, scale: 6, nullable: true)]
     private ?string $lat = null;
 
-    #[Column(type: 'decimal', precision: 10, scale: 6, nullable: true)]
+    #[Column(type: Types::DECIMAL, precision: 10, scale: 6, nullable: true)]
     private ?string $lon = null;
 
     #[ManyToOne]

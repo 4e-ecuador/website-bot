@@ -26,7 +26,7 @@ class ChallengeRepositoryTest extends KernelTestCase
         self::assertContainsOnlyInstancesOf(Challenge::class, $results);
 
         $names = array_map(
-            static fn (Challenge $c) => $c->getName(),
+            static fn (Challenge $c): string => $c->getName(),
             $results
         );
         self::assertContains('TestPresent', $names);
@@ -37,7 +37,7 @@ class ChallengeRepositoryTest extends KernelTestCase
         $results = $this->repository->findCurrent();
 
         $names = array_map(
-            static fn (Challenge $c) => $c->getName(),
+            static fn (Challenge $c): string => $c->getName(),
             $results
         );
         self::assertNotContains('TestPast', $names);

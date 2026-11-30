@@ -12,6 +12,7 @@ use App\Service\TelegramBotHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\Request;
@@ -89,7 +90,7 @@ class LoginAttemptSubscriberTest extends TestCase
 
     public function testOnLoginFailureWithUserBadgeFallback(): void
     {
-        $userBadge = new UserBadge('badge@example.com', fn () => $this->createStub(UserInterface::class));
+        $userBadge = new UserBadge('badge@example.com', fn (): Stub => $this->createStub(UserInterface::class));
 
         $passport = $this->createMock(Passport::class);
         $passport->method('getUser')->willThrowException(new RuntimeException('No user'));

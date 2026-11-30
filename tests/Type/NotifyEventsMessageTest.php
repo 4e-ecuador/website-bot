@@ -26,7 +26,7 @@ class NotifyEventsMessageTest extends TestCase
 
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnCallback(
-            fn (string $key, array $params = []) => $key
+            fn (string $key, array $params = []): string => $key
         );
 
         $medalChecker = $this->createStub(MedalChecker::class);

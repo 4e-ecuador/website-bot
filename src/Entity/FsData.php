@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\FsDataRepository;
 use DateTimeImmutable;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping\Column;
 use Doctrine\ORM\Mapping\Entity;
 use Doctrine\ORM\Mapping\GeneratedValue;
@@ -15,13 +16,13 @@ class FsData
     #[Column, Id, GeneratedValue(strategy: 'SEQUENCE')]
     private ?int $id = null;
 
-    #[Column(type: 'integer')]
+    #[Column(type: Types::INTEGER)]
     private int $attendeesCount = 0;
 
-    #[Column(type: 'json')]
+    #[Column(type: Types::JSON)]
     private ?string $data = null;
 
-    #[Column(type: 'datetime_immutable')]
+    #[Column(type: Types::DATETIME_IMMUTABLE)]
     private DateTimeImmutable $createdAt;
 
     public function __construct()

@@ -28,7 +28,6 @@ security:
                 path: app_logout
                 enable_csrf: true
             remember_me:
-                secret: '%kernel.secret%'
                 always_remember_me: true
                 name: 4EREMEMBERME
 

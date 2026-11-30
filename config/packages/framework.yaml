@@ -7,9 +7,6 @@ framework:
     session:
         isolate_attributes: true
 
-    property_info:
-        with_constructor_extractor: true
-
     #esi: true
     #fragments: true
 

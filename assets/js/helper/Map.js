@@ -1,8 +1,7 @@
 import 'leaflet'
 import 'leaflet/dist/leaflet.css'
 
-import 'leaflet.markercluster'
-import 'leaflet.markercluster/dist/MarkerCluster.css'
+import { MarkerClusterGroup } from 'leaflet.markercluster'
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
 
 import 'leaflet-fullscreen'
@@ -14,7 +13,7 @@ class Map {
     constructor(centerLat, centerLon, zoom = 7) {
         this.map = new L.Map('map', { fullscreenControl: true })
         this.map.setView(new L.LatLng(centerLat, centerLon), zoom)
-        this.markers = L.markerClusterGroup({ disableClusteringAtZoom: 16 })
+        this.markers = new MarkerClusterGroup({ disableClusteringAtZoom: 16 })
 
         this.icon = L.icon({
             iconUrl: '/images/ico/my-icon.png',

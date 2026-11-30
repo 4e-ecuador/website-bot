@@ -44,33 +44,6 @@ class MapControllerTest extends WebTestCase
         $this->assertJson($client->getResponse()->getContent() ?: '[]');
     }
 
-    public function testMap2JsonWithQueryParameter(): void
-    {
-        $client = static::createClient();
-
-        $user = $this->getAuthenticatedUser();
-        if (!$user instanceof User) {
-            $this->markTestSkipped('No user found in database');
-        }
-
-        $mapGroup = $this->getFirstMapGroup();
-        if (!$mapGroup) {
-            $this->markTestSkipped('No map group found in database');
-        }
-
-        $client->loginUser($user);
-
-        // Test that query parameters are properly read via $request->query->get()
-        $client->request(
-            Request::METHOD_GET,
-            '/map_json2',
-            ['group' => $mapGroup]
-        );
-
-        $this->assertResponseIsSuccessful();
-        $this->assertJson($client->getResponse()->getContent() ?: '[]');
-    }
-
     public function testMapRendersForAgent(): void
     {
         $client = static::createClient();
@@ -100,38 +73,6 @@ class MapControllerTest extends WebTestCase
         }
 
         $client->request(Request::METHOD_GET, '/map/agent-info/'.$agent->getId());
-        self::assertResponseIsSuccessful();
-    }
-
-    public function testMap2RendersForAgent(): void
-    {
-        $client = static::createClient();
-        $user = $this->getAuthenticatedUser();
-        if (!$user instanceof User) {
-            $this->markTestSkipped('No user found in database');
-        }
-
-        $client->loginUser($user);
-        $client->request(Request::METHOD_GET, '/map2');
-        self::assertResponseIsSuccessful();
-    }
-
-    public function testMap2AgentInfoForEnlAgent(): void
-    {
-        $client = static::createClient();
-        $user = $this->getAuthenticatedUser();
-        if (!$user instanceof User) {
-            $this->markTestSkipped('No user found in database');
-        }
-
-        $client->loginUser($user);
-
-        $agent = $this->getFirstAgent();
-        if (!$agent instanceof Agent) {
-            $this->markTestSkipped('No agent found in database');
-        }
-
-        $client->request(Request::METHOD_GET, '/map2/agent-info/'.$agent->getId());
         self::assertResponseIsSuccessful();
     }
 

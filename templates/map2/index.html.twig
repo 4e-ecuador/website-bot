@@ -1,7 +1,0 @@
-{% extends 'base-map.html.twig' %}
-
-{% block title %}{{ 'Agents Map'|trans }}{% endblock %}
-
-{% block body %}
-    {{ ux_map(map, { 'data-controller': 'map2', id: 'map' }) }}
-{% endblock %}

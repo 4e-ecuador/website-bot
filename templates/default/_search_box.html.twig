@@ -42,8 +42,8 @@
                     {% if not app.user.agent.hasNotifyUploadStats and not app.user.agent.hasNotifyStatsResult and not app.user.agent.hasNotifyEvents %}
                         <b>{{ 'Connect to Telegram'|trans }}</b>
                         <div class="alert-warning">
-                            {{ 'You are connected to Telegram but have not enabled notifications. You may do this {link}.'
-                            |trans({'link': '<a href="'~path('app_account')~'#telegram">'~'account.link.text'|trans~'</a>'})|raw }}
+                            {{ 'You are connected to Telegram but have not enabled notifications. You may do this <link>{link_text}</link>.'
+                            |trans_html({link: {tag: 'a', attr: {href: path('app_account') ~ '#telegram'}}}, {'link_text': 'account.link.text'|trans}) }}
                         </div>
                     {% endif %}
                 {% endif %}

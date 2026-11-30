@@ -16,7 +16,7 @@
     <div class="tab-content" id="nav-tabContent">
         <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
             <form method="post">
-                <label for="csv">{{ 'Use the copy stats button {img} from your ingress profile and paste it here.'|trans({'img':'<img src="'~ asset('images/ico/profile-copy.jpg') ~'" alt="Copy profile">'})|raw }}</label>
+                <label for="csv">{{ 'Use the copy stats button <img/> from your ingress profile and paste it here.'|trans_html({img: {tag: 'img', attr: {src: asset('images/ico/profile-copy.jpg'), alt: 'Copy profile'}}}) }}</label>
                 <textarea class="form-control" name="csv" id="csv" required="required" cols="80" rows="5"></textarea>
                 <input type="hidden" name="type" value="prime">
                 <button class="btn btn-outline-success">{{ 'Submit'|trans }}</button>
@@ -24,7 +24,7 @@
         </div>
         <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
             <form method="post">
-                <label for="csvStats">{{ 'Use the export function from {agentstats}'|trans({'agentstats': '<a href="https://www.agent-stats.com/">agent-stats.com</a>'})|raw }}</label>
+                <label for="csvStats">{{ 'Use the export function from <link>agent-stats.com</link>'|trans_html({link: {tag: 'a', attr: {href: 'https://www.agent-stats.com/'}}}) }}</label>
                 <textarea class="form-control" name="csv" id="csvStats" required="required" cols="80"
                           rows="5"></textarea>
                 <input type="hidden" name="type" value="agentstats">

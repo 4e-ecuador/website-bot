@@ -10,7 +10,7 @@
         <div class="col-sm-10">
             <h1>{{ 'My Profile'|trans }}</h1>
             <h3>
-                {{ 'Agent: {agent_name}'|trans({'{agent_name}': '<code>'~agent.nickname~'</code>' })|raw }}
+                {{ 'Agent: <code>{agent_name}</code>'|trans_html({code: {tag: 'code'}}, {'agent_name': agent.nickname}) }}
             </h3>
         </div>
     </div>

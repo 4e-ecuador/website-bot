@@ -13,7 +13,7 @@
     </a>
     <h1>{{ 'Statistics'|trans }}</h1>
     <p>
-        {{ 'Agent: {agent_name}'|trans({'agent_name': '<code>' ~ agent.nickname ~'</code>'})|raw }}
+        {{ 'Agent: <code>{agent_name}</code>'|trans_html({code: {tag: 'code'}}, {'agent_name': agent.nickname}) }}
         {% if latest %}
             <span class="agent-level">{{ latest.level }}</span>
             {% if latest.recursions %}

@@ -1,8 +1,8 @@
 agents.in.database: "{count, plural,\n  =0 {The database is empty :(}\n  one {There is only one agent in our database}\n  other {We have # agents in our database.}\n}"
-'Agent: {agent_name}': 'Agent: {agent_name}'
+'Agent: <code>{agent_name}</code>': 'Agent: <code>{agent_name}</code>'
 'Latest Update: {last_update}': 'Latest Update: {last_update}'
-'Use the export function from {agentstats}': 'Use the export function from {agentstats}'
-'Use the copy stats button {img} from your ingress profile and paste it here.': 'Use the copy stats button {img} from your ingress profile and paste it here.'
+'Use the export function from <link>agent-stats.com</link>': 'Use the export function from <link>agent-stats.com</link>'
+'Use the copy stats button <img/> from your ingress profile and paste it here.': 'Use the copy stats button <img/> from your ingress profile and paste it here.'
 announce.header: '*A N N O U N C E M E N T*'
 new.medal.text.1: "{medals, plural,\n    =0    {No medals...}\n    one   {¡Agent @{agent} obtained a new medal!}\n    other {¡Agent @{agent} obtained # new medals!}\n}"
 new.medal.text.2: 'Medal {medal} {level} {double}'
@@ -143,7 +143,7 @@ notify.events.head.fs: __notify.events.head.fs
 notify.events.events.fs: __notify.events.events.fs
 notify.events.events.fs.extra: __notify.events.events.fs.extra
 notify.upload.reminder: __notify.upload.reminder
-'You are connected to Telegram but have not enabled notifications. You may do this {link}.': 'You are connected to Telegram but have not enabled notifications. You may do this {link}.'
+'You are connected to Telegram but have not enabled notifications. You may do this <link>{link_text}</link>.': 'You are connected to Telegram but have not enabled notifications. You may do this <link>{link_text}</link>.'
 account.link.text: here
 notify.events.days.remaining: __notify.events.days.remaining
 'Stats upload successful!': 'Stats upload successful!'

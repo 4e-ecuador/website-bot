@@ -26,6 +26,7 @@ security:
                 use_referer: true
             logout:
                 path: app_logout
+                enable_csrf: true
             remember_me:
                 secret: '%kernel.secret%'
                 always_remember_me: true

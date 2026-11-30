@@ -133,7 +133,7 @@ class UserControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
 
         // The edit page has delete form first, edit form last
-        $form = $crawler->filter('form')->last()->form();
+        $form = $crawler->filter('#main-container form')->last()->form();
         $client->submit($form);
 
         // Redirects to user index (with optional id param)

@@ -66,7 +66,7 @@ class AccountControllerTest extends WebTestCase
         $crawler = $client->request(Request::METHOD_GET, '/account');
         self::assertResponseIsSuccessful();
 
-        $form = $crawler->filter('form')->first()->form();
+        $form = $crawler->filter('#main-container form')->first()->form();
         $form['agent_account[real_name]'] = 'Test User';
         $client->submit($form);
 

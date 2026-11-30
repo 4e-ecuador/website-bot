@@ -101,7 +101,7 @@ class TestStatControllerTest extends WebTestCase
         $crawler = $client->request(Request::METHOD_GET, '/test/stat/new');
         self::assertResponseIsSuccessful();
 
-        $form = $crawler->filter('form')->eq(0)->form();
+        $form = $crawler->filter('#main-container form')->eq(0)->form();
         $form['test_stat[csv]'] = 'test csv data';
         $client->submit($form);
 
@@ -123,7 +123,7 @@ class TestStatControllerTest extends WebTestCase
         $crawler = $client->request(Request::METHOD_GET, '/test/stat/'.$toEdit->getId().'/edit');
         self::assertResponseIsSuccessful();
 
-        $form = $crawler->filter('form')->eq(0)->form();
+        $form = $crawler->filter('#main-container form')->eq(0)->form();
         $form['test_stat[csv]'] = 'updated csv data';
         $client->submit($form);
 

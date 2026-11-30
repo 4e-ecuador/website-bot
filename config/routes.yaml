@@ -9,7 +9,7 @@
 
 app_logout:
     path: /logout
-    methods: GET
+    methods: POST
 
 controllers:
     resource: routing.controllers

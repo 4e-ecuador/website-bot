@@ -84,7 +84,7 @@ class MapGroupControllerTest extends WebTestCase
         $crawler = $client->request(Request::METHOD_GET, '/map/group/new');
         self::assertResponseIsSuccessful();
 
-        $form = $crawler->filter('form')->eq(0)->form();
+        $form = $crawler->filter('#main-container form')->eq(0)->form();
         $form['map_group[name]'] = 'TestGroupSubmission';
         $client->submit($form);
 
@@ -109,7 +109,7 @@ class MapGroupControllerTest extends WebTestCase
         $crawler = $client->request(Request::METHOD_GET, '/map/group/'.$mapGroup->getId().'/edit');
         self::assertResponseIsSuccessful();
 
-        $form = $crawler->filter('form')->eq(1)->form();
+        $form = $crawler->filter('#main-container form')->eq(1)->form();
         $form['map_group[name]'] = $originalName;
         $client->submit($form);
 

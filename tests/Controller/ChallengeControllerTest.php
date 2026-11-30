@@ -102,7 +102,7 @@ class ChallengeControllerTest extends WebTestCase
         $crawler = $client->request(Request::METHOD_GET, '/challenge/new');
         self::assertResponseIsSuccessful();
 
-        $form = $crawler->filter('form')->eq(0)->form();
+        $form = $crawler->filter('#main-container form')->eq(0)->form();
         $form['challenge[name]'] = 'FormSubmissionChallenge';
         $form['challenge[codeName]'] = 'form-submission-challenge';
         $form['challenge[date_start]'] = '2099-06-15T10:00';
@@ -129,7 +129,7 @@ class ChallengeControllerTest extends WebTestCase
         $crawler = $client->request(Request::METHOD_GET, '/challenge/'.$toEdit->getId().'/edit');
         self::assertResponseIsSuccessful();
 
-        $form = $crawler->filter('form')->eq(0)->form();
+        $form = $crawler->filter('#main-container form')->eq(0)->form();
         $form['challenge[name]'] = 'EditSubmissionChallenge';
         $form['challenge[codeName]'] = 'edit-submission-updated';
         $form['challenge[date_start]'] = '2099-07-01T09:00';

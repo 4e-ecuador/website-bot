@@ -169,9 +169,15 @@
                         <div class="dropdown-divider"></div>
                     {% endif %}
 
-                    <a class="dropdown-item" href="{{ path('app_logout') }}">
-                        <span class="oi oi-account-logout"></span> {{ 'Logout'|trans }}
-                    </a>
+                    {% set logout = logout_form() %}
+                    <form method="post" action="{{ logout.action }}">
+                        {% for name, value in logout.fields %}
+                            <input type="hidden" name="{{ name }}" value="{{ value }}">
+                        {% endfor %}
+                        <button type="submit" class="dropdown-item">
+                            <span class="oi oi-account-logout"></span> {{ 'Logout'|trans }}
+                        </button>
+                    </form>
 
                     </div>
                     </li>

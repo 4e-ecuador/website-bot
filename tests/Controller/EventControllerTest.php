@@ -103,7 +103,7 @@ class EventControllerTest extends WebTestCase
         $crawler = $client->request(Request::METHOD_GET, '/event/new');
         self::assertResponseIsSuccessful();
 
-        $form = $crawler->filter('form')->eq(0)->form();
+        $form = $crawler->filter('#main-container form')->eq(0)->form();
         $form['event[name]'] = 'FormSubmissionEvent';
         $form['event[eventType]'] = 'ap';
         $form['event[date_start]'] = '2099-06-15T10:00';
@@ -129,7 +129,7 @@ class EventControllerTest extends WebTestCase
         $crawler = $client->request(Request::METHOD_GET, '/event/'.$toEdit->getId().'/edit');
         self::assertResponseIsSuccessful();
 
-        $form = $crawler->filter('form')->eq(0)->form();
+        $form = $crawler->filter('#main-container form')->eq(0)->form();
         $form['event[name]'] = 'EditSubmissionEvent';
         $form['event[eventType]'] = 'hacker';
         $form['event[date_start]'] = '2099-07-01T09:00';

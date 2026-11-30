@@ -145,7 +145,7 @@ class IngressEventControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
 
         // Only one form on the new page
-        $form = $crawler->filter('form')->eq(0)->form();
+        $form = $crawler->filter('#main-container form')->eq(0)->form();
         $form['ingress_event[name]'] = 'Test Event Name';
         $form['ingress_event[type]'] = 'fs';
         $form['ingress_event[link]'] = 'https://example.com';
@@ -167,7 +167,7 @@ class IngressEventControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
 
         // Edit page has delete form first, then the main form (index 1)
-        $form = $crawler->filter('form')->eq(1)->form();
+        $form = $crawler->filter('#main-container form')->eq(1)->form();
         $form['ingress_event[name]'] = 'Updated Event Name';
         $form['ingress_event[type]'] = 'md';
         $form['ingress_event[link]'] = 'https://example.com/updated';

@@ -121,7 +121,7 @@ class HelpControllerTest extends WebTestCase
         $crawler = $client->request(Request::METHOD_GET, '/help/new');
         self::assertResponseIsSuccessful();
 
-        $form = $crawler->filter('form')->eq(0)->form();
+        $form = $crawler->filter('#main-container form')->eq(0)->form();
         $form['help[title]'] = 'Test Help Title';
         $form['help[text]'] = 'Test help body content.';
         $client->submit($form);
@@ -138,7 +138,7 @@ class HelpControllerTest extends WebTestCase
         $crawler = $client->request(Request::METHOD_GET, '/help/'.$help->getId().'/edit');
         self::assertResponseIsSuccessful();
 
-        $form = $crawler->filter('form')->eq(1)->form();
+        $form = $crawler->filter('#main-container form')->eq(1)->form();
         $form['help[title]'] = 'Updated Help Title';
         $form['help[text]'] = 'Updated help body content.';
         $client->submit($form);

@@ -163,7 +163,7 @@ class CommentControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
 
         // The edit page has the edit form first, then the delete form
-        $form = $crawler->filter('form')->first()->form();
+        $form = $crawler->filter('#main-container form')->first()->form();
         $form['comment[text]'] = 'Updated comment text';
         $client->submit($form);
 

@@ -4,18 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A Symfony 7 web application and Telegram bot for the Ingress game community in Ecuador. Manages agents, badges/medals, events, and challenges.
+A Symfony 8 web application and Telegram bot for the Ingress game community in Ecuador. Manages agents, badges/medals, events, and challenges.
 
-- **PHP 8.2+** with Symfony 7.x (MicroKernel)
-- **PostgreSQL 16** via Docker (docker-compose.yaml)
-- **Frontend:** Stimulus JS, Bootstrap 5, Leaflet maps, FullCalendar
+- **PHP 8.5+** with Symfony 8.2 (MicroKernel)
+- **PostgreSQL 17** via Docker (docker-compose.yaml)
+- **Frontend:** AssetMapper with importmap (no Node build), Stimulus JS, Bootstrap 5, Leaflet maps, FullCalendar
 
 ## Commands
 
 ### Development Setup
 ```bash
 composer install
-yarn && yarn dev
 docker-compose up -d              # PostgreSQL database
 symfony server:start -d
 ```
@@ -71,8 +70,8 @@ Controller → Service → Repository → Entity
 
 ## Code Quality
 
-- **PHPStan level 7** with Symfony and Doctrine extensions
-- **Rector** for code modernization (Symfony 6.4 ruleset)
+- **PHPStan level 7** with Symfony and Doctrine extensions; `tests/object-manager.php` lets it validate DQL against the entity mapping
+- **Rector** for code modernization: PHP sets follow the PHP version in `composer.json`, plus Symfony, Doctrine, PHPUnit and Twig sets from the installed versions
 - **Cognitive complexity limits**: 50 per class, 8 per function
 
 ## External Integrations

@@ -48,7 +48,7 @@ class NotifyEventsMessage extends AbstractCustomMessage
             : 'notify.events.head.fs';
 
         $links = $this->buildEventLinks($ingressFS, $useLinks);
-        $lastEvent = $ingressFS[array_key_last($ingressFS)];
+        $lastEvent = array_last($ingressFS);
         $eventDate = $lastEvent->getDateStart();
         $daysRemaining = $eventDate->diff(new DateTime())->days;
 

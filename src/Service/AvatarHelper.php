@@ -29,8 +29,6 @@ class AvatarHelper
             throw new RuntimeException('Failed fetching image');
         }
 
-        curl_close($curl);
-
         $image = imagecreatefromstring((string) $returnValue);
 
         if (!$image) {

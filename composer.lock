@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e9925ee369ad03ee8114608c3fec025c",
+    "content-hash": "ff99fa95f5b6cf2cf3a772363bba9f56",
     "packages": [
         {
             "name": "boshurik/telegram-bot-bundle",
@@ -15900,7 +15900,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.4",
+        "php": ">=8.5",
         "ext-ctype": "*",
         "ext-curl": "*",
         "ext-dom": "*",

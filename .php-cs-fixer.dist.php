@@ -14,7 +14,8 @@ $finder = new PhpCsFixer\Finder()
 return new PhpCsFixer\Config()
     ->setRules([
         '@Symfony' => true,
-        '@PHP8x4Migration' => true,
+        // Follows the PHP version required in composer.json
+        '@autoPHPMigration' => true,
         // Import classes like the Makefile's fully-qualified-name check demands
         'global_namespace_import' => [
             'import_classes' => true,

@@ -36,21 +36,33 @@ class LogviewControllerTest extends WebTestCase
 
     public function testLogviewWithDeployLogFile(): void
     {
-        $projectDir = dirname(__DIR__, 3);
-        $logFile = $projectDir.'/var/log/deploy.log';
+        $client = static::createClient();
+        $logFile = static::getContainer()->getParameter('kernel.cache_dir').'/deploy.log';
         $logContent = ">>>==============\n2024-01-01 12:00:00\nSome log entry\n<<<==============\n";
 
         file_put_contents($logFile, $logContent);
 
         try {
-            $client = static::createClient();
             $client->loginUser($this->getAdminUser());
             $client->request(Request::METHOD_GET, '/admin/logview');
             self::assertResponseIsSuccessful();
+            self::assertSelectorTextContains('body', 'Some log entry');
         } finally {
-            if (file_exists($logFile)) {
-                unlink($logFile);
-            }
+            unlink($logFile);
         }
+    }
+
+    public function testLogviewWithoutDeployLogFile(): void
+    {
+        $client = static::createClient();
+        $logFile = static::getContainer()->getParameter('kernel.cache_dir').'/deploy.log';
+        if (file_exists($logFile)) {
+            unlink($logFile);
+        }
+
+        $client->loginUser($this->getAdminUser());
+        $client->request(Request::METHOD_GET, '/admin/logview');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'No deploy log found');
     }
 }

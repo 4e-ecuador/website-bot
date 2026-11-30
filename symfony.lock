@@ -22,7 +22,13 @@
         "version": "3.3.0"
     },
     "doctrine/deprecations": {
-        "version": "v0.5.3"
+        "version": "1.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "1.0",
+            "ref": "fdd756167454623e21f1d769c5b814b243782a67"
+        }
     },
     "doctrine/doctrine-bundle": {
         "version": "3.4",
@@ -130,7 +136,16 @@
         "version": "2.1.0"
     },
     "jawira/doctrine-diagram-bundle": {
-        "version": "dev-main"
+        "version": "9999999.9999999",
+        "recipe": {
+            "repo": "github.com/symfony/recipes-contrib",
+            "branch": "main",
+            "version": "1.0",
+            "ref": "85fa28662e332ab5da7a48802517e8313500add5"
+        },
+        "files": [
+            "config/packages/doctrine_diagram.yaml"
+        ]
     },
     "knplabs/knp-time-bundle": {
         "version": "v1.19.0"
@@ -547,7 +562,13 @@
         "version": "v6.0.2"
     },
     "symfony/property-info": {
-        "version": "v6.0.2"
+        "version": "8.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "8.2",
+            "ref": "46c0212530169ce92351ce7d58336db04f77c2a6"
+        }
     },
     "symfony/routing": {
         "version": "8.2",

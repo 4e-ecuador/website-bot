@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 security:
     # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
@@ -15,6 +16,7 @@ security:
             security: false
         main:
             lazy: true
+            user_checker_on_refresh: true
             entry_point: App\Security\AppCustomAuthenticator
             custom_authenticators:
                 - App\Security\AppCustomAuthenticator
@@ -29,12 +31,13 @@ security:
                 always_remember_me: true
                 name: 4EREMEMBERME
 
-            # activate different ways to authenticate
+            # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
 
             # https://symfony.com/doc/current/security/impersonating_user.html
             # switch_user: true
 
+    # Note: Only the *first* matching rule is applied
     access_control:
          - { path: ^/db, roles: ROLE_ADMIN }
 #         - { path: ^/, requires_channel: https }
@@ -45,13 +48,3 @@ security:
         ROLE_AGENT: ROLE_INTRO_AGENT
         ROLE_EDITOR: ROLE_AGENT
         ROLE_ADMIN: ROLE_EDITOR
-when@test:
-    security:
-        password_hashers:
-            # Password hashers are resource-intensive by design to ensure security.
-            # In tests, it's safe to reduce their cost to improve performance.
-            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
-                algorithm: auto
-                cost: 4 # Lowest possible value for bcrypt
-                time_cost: 3 # Lowest possible value for argon
-                memory_cost: 10 # Lowest possible value for argon

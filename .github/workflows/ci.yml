@@ -140,8 +140,23 @@ jobs:
                   done
 
             # Catch Symfony-specific problems like unknown routes, templates and services.
+            # The Language Tools are downloaded from GitHub on first use. The token
+            # avoids anonymous rate limits; the loop retries only a failed download.
             - name: Symfony diagnostics
-              run: symfony lsp:check --format=github
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  log="$RUNNER_TEMP/lsp-check.log"
+                  for attempt in 1 2 3; do
+                    status=0
+                    symfony lsp:check --format=github > "$log" 2>&1 || status=$?
+                    cat "$log"
+                    if [ "$status" -eq 0 ]; then exit 0; fi
+                    if ! grep -q 'unable to resolve the latest stable Symfony Language Tools release' "$log"; then exit "$status"; fi
+                    echo "Language Tools download failed (attempt $attempt), retrying in 30s"
+                    sleep 30
+                  done
+                  exit 1
 
             # Make sure production assets can be compiled.
             - name: Compile assets

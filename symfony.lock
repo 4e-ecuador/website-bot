@@ -96,6 +96,9 @@
     "egulias/email-validator": {
         "version": "3.1.2"
     },
+    "elkuku/doctrine-mermaid-bundle": {
+        "version": "v1.0.0"
+    },
     "elkuku/kuku-sf-system-tools-bundle": {
         "version": "1.3"
     },
@@ -134,18 +137,6 @@
     },
     "guzzlehttp/psr7": {
         "version": "2.1.0"
-    },
-    "jawira/doctrine-diagram-bundle": {
-        "version": "9999999.9999999",
-        "recipe": {
-            "repo": "github.com/symfony/recipes-contrib",
-            "branch": "main",
-            "version": "1.0",
-            "ref": "85fa28662e332ab5da7a48802517e8313500add5"
-        },
-        "files": [
-            "config/packages/doctrine_diagram.yaml"
-        ]
     },
     "knplabs/knp-time-bundle": {
         "version": "v1.19.0"

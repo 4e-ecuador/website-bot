@@ -1763,30 +1763,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     controller_paths?: list<scalar|Param|null>,
  *     controllers_json?: scalar|Param|null, // Default: "%kernel.project_dir%/assets/controllers.json"
  * }
- * @psalm-type DoctrineDiagramConfig = array{
- *     er?: array{
- *         filename?: scalar|Param|null, // Default: "%kernel.project_dir%/er"
- *         size?: "mini"|"midi"|"maxi"|Param, // Default: "midi"
- *         theme?: scalar|Param|null, // Default: "_none_"
- *         connection?: scalar|Param|null, // Default: null
- *         include?: list<scalar|Param|null>,
- *         exclude?: list<scalar|Param|null>,
- *     },
- *     class?: array{
- *         filename?: scalar|Param|null, // Default: "%kernel.project_dir%/class"
- *         size?: "mini"|"midi"|"maxi"|Param, // Default: "midi"
- *         theme?: scalar|Param|null, // Default: "_none_"
- *         em?: scalar|Param|null, // Default: null
- *         include?: list<scalar|Param|null>,
- *         exclude?: list<scalar|Param|null>,
- *     },
- *     convert?: array{
- *         format?: "puml"|"png"|"svg"|Param, // Default: "svg"
- *         converter?: "auto"|"jar"|"server"|Param, // Default: "auto"
- *         jar?: scalar|Param|null, // Default: null
- *         server?: scalar|Param|null, // Default: "http://www.plantuml.com/plantuml"
- *     },
- * }
  * @psalm-type UxMapConfig = array{
  *     renderer?: scalar|Param|null, // Default: null
  *     google_maps?: array{
@@ -1804,6 +1780,14 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         base_template?: scalar|Param|null, // The template the pages extend. It needs a "title" and a "body" block. // Default: "base.html.twig"
  *         deploy_log?: scalar|Param|null, // The log file bin/deploy writes to. // Default: "%kernel.project_dir%/var/log/deploy.log"
  *     },
+ * }
+ * @psalm-type KukuDoctrineMermaidConfig = array{
+ *     entity_manager?: scalar|Param|null, // The entity manager to read. Null is the default one. // Default: null
+ *     exclude?: list<scalar|Param|null>,
+ *     title?: scalar|Param|null, // A title above the diagram. // Default: null
+ *     direction?: null|"TB"|"BT"|"LR"|"RL"|Param, // The layout direction. Null lets Mermaid choose (top to bottom). // Default: null
+ *     theme?: null|"default"|"neutral"|"dark"|"forest"|"base"|Param, // The Mermaid theme. Null lets GitHub follow the reader's light or dark mode. // Default: null
+ *     output?: scalar|Param|null, // Where "doctrine:mermaid" writes the diagram. A .md file gets it between its marker comments; null prints it. // Default: null
  * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
@@ -1866,9 +1850,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         nelmio_cors?: NelmioCorsConfig,
  *         calendar?: CalendarConfig,
  *         stimulus?: StimulusConfig,
- *         doctrine_diagram?: DoctrineDiagramConfig,
  *         ux_map?: UxMapConfig,
  *         kuku_sf_system_tools?: KukuSfSystemToolsConfig,
+ *         kuku_doctrine_mermaid?: KukuDoctrineMermaidConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -1931,7 +1915,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         nelmio_cors?: NelmioCorsConfig,
  *         calendar?: CalendarConfig,
  *         stimulus?: StimulusConfig,
- *         doctrine_diagram?: DoctrineDiagramConfig,
  *         ux_map?: UxMapConfig,
  *         kuku_sf_system_tools?: KukuSfSystemToolsConfig,
  *     },

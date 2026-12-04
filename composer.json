@@ -62,9 +62,9 @@
     },
     "require-dev": {
         "dbrekelmans/bdi": "^1.4",
+        "elkuku/doctrine-mermaid-bundle": "^1.0",
         "elkuku/symfony-utils": "^0.6",
         "friendsofphp/php-cs-fixer": "^3.95",
-        "jawira/doctrine-diagram-bundle": "^2.0",
         "phpstan/extension-installer": "^1.1",
         "phpstan/phpstan": "^2",
         "phpstan/phpstan-doctrine": "^2",
@@ -153,6 +153,9 @@
             "composer outdated",
             "echo 'Check for outdated Recipes:'",
             "composer recipes:update"
+        ],
+        "db-diagram": [
+            "symfony console doctrine:mermaid"
         ]
     },
     "conflict": {

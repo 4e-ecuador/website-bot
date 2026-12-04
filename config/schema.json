@@ -2268,168 +2268,6 @@
                 },
                 "additionalProperties": false
             },
-            "doctrine_diagram": {
-                "$ref": "#/$defs/types/object_null",
-                "properties": {
-                    "er": {
-                        "$ref": "#/$defs/types/object_null",
-                        "properties": {
-                            "filename": {
-                                "$ref": "#/$defs/types/scalar",
-                                "default": "%kernel.project_dir%/er"
-                            },
-                            "size": {
-                                "anyOf": [
-                                    {
-                                        "enum": [
-                                            "mini",
-                                            "midi",
-                                            "maxi"
-                                        ]
-                                    },
-                                    {
-                                        "$ref": "#/$defs/types/param"
-                                    }
-                                ],
-                                "default": "midi"
-                            },
-                            "theme": {
-                                "$ref": "#/$defs/types/scalar",
-                                "default": "_none_"
-                            },
-                            "connection": {
-                                "$ref": "#/$defs/types/scalar",
-                                "default": null
-                            },
-                            "include": {
-                                "$ref": "#/$defs/types/array_null",
-                                "items": {
-                                    "$ref": "#/$defs/types/scalar"
-                                }
-                            },
-                            "exclude": {
-                                "$ref": "#/$defs/types/array_null",
-                                "items": {
-                                    "$ref": "#/$defs/types/scalar"
-                                }
-                            }
-                        },
-                        "additionalProperties": false,
-                        "default": {
-                            "filename": "%kernel.project_dir%/er",
-                            "size": "midi",
-                            "theme": "_none_",
-                            "connection": null,
-                            "include": [],
-                            "exclude": []
-                        }
-                    },
-                    "class": {
-                        "$ref": "#/$defs/types/object_null",
-                        "properties": {
-                            "filename": {
-                                "$ref": "#/$defs/types/scalar",
-                                "default": "%kernel.project_dir%/class"
-                            },
-                            "size": {
-                                "anyOf": [
-                                    {
-                                        "enum": [
-                                            "mini",
-                                            "midi",
-                                            "maxi"
-                                        ]
-                                    },
-                                    {
-                                        "$ref": "#/$defs/types/param"
-                                    }
-                                ],
-                                "default": "midi"
-                            },
-                            "theme": {
-                                "$ref": "#/$defs/types/scalar",
-                                "default": "_none_"
-                            },
-                            "em": {
-                                "$ref": "#/$defs/types/scalar",
-                                "default": null
-                            },
-                            "include": {
-                                "$ref": "#/$defs/types/array_null",
-                                "items": {
-                                    "$ref": "#/$defs/types/scalar"
-                                }
-                            },
-                            "exclude": {
-                                "$ref": "#/$defs/types/array_null",
-                                "items": {
-                                    "$ref": "#/$defs/types/scalar"
-                                }
-                            }
-                        },
-                        "additionalProperties": false,
-                        "default": {
-                            "filename": "%kernel.project_dir%/class",
-                            "size": "midi",
-                            "theme": "_none_",
-                            "em": null,
-                            "include": [],
-                            "exclude": []
-                        }
-                    },
-                    "convert": {
-                        "$ref": "#/$defs/types/object_null",
-                        "properties": {
-                            "format": {
-                                "anyOf": [
-                                    {
-                                        "enum": [
-                                            "puml",
-                                            "png",
-                                            "svg"
-                                        ]
-                                    },
-                                    {
-                                        "$ref": "#/$defs/types/param"
-                                    }
-                                ],
-                                "default": "svg"
-                            },
-                            "converter": {
-                                "anyOf": [
-                                    {
-                                        "enum": [
-                                            "auto",
-                                            "jar",
-                                            "server"
-                                        ]
-                                    },
-                                    {
-                                        "$ref": "#/$defs/types/param"
-                                    }
-                                ],
-                                "default": "auto"
-                            },
-                            "jar": {
-                                "$ref": "#/$defs/types/scalar",
-                                "default": null
-                            },
-                            "server": {
-                                "$ref": "#/$defs/types/scalar",
-                                "default": "http://www.plantuml.com/plantuml"
-                            }
-                        },
-                        "additionalProperties": false,
-                        "default": {
-                            "format": "svg",
-                            "converter": "auto",
-                            "jar": null,
-                            "server": "http://www.plantuml.com/plantuml"
-                        }
-                    }
-                },
-                "additionalProperties": false
-            },
             "doctrine_migrations": {
                 "$ref": "#/$defs/types/object_null",
                 "properties": {
@@ -4447,6 +4285,74 @@
                     },
                     "scoped_clients": []
                 }
+            },
+            "kuku_doctrine_mermaid": {
+                "$ref": "#/$defs/types/object_null",
+                "properties": {
+                    "entity_manager": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null,
+                        "description": "The entity manager to read. Null is the default one."
+                    },
+                    "exclude": {
+                        "$ref": "#/$defs/types/array_null",
+                        "items": {
+                            "$ref": "#/$defs/types/scalar"
+                        },
+                        "description": "Tables to leave out of the diagram."
+                    },
+                    "title": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null,
+                        "description": "A title above the diagram."
+                    },
+                    "direction": {
+                        "anyOf": [
+                            {
+                                "enum": [
+                                    null,
+                                    "TB",
+                                    "BT",
+                                    "LR",
+                                    "RL"
+                                ]
+                            },
+                            {
+                                "$ref": "#/$defs/types/param"
+                            }
+                        ],
+                        "default": null,
+                        "description": "The layout direction. Null lets Mermaid choose (top to bottom)."
+                    },
+                    "theme": {
+                        "anyOf": [
+                            {
+                                "enum": [
+                                    null,
+                                    "default",
+                                    "neutral",
+                                    "dark",
+                                    "forest",
+                                    "base"
+                                ]
+                            },
+                            {
+                                "$ref": "#/$defs/types/param"
+                            }
+                        ],
+                        "default": null,
+                        "description": "The Mermaid theme. Null lets GitHub follow the reader's light or dark mode."
+                    },
+                    "output": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": null,
+                        "description": "Where \"doctrine:mermaid\" writes the diagram. A .md file gets it between its marker comments; null prints it.",
+                        "examples": [
+                            "%kernel.project_dir%/README.md"
+                        ]
+                    }
+                },
+                "additionalProperties": false
             },
             "kuku_sf_system_tools": {
                 "$ref": "#/$defs/types/object_null",
@@ -10862,9 +10768,6 @@
                 "doctrine": {
                     "$ref": "#/$defs/nodes/doctrine"
                 },
-                "doctrine_diagram": {
-                    "$ref": "#/$defs/nodes/doctrine_diagram"
-                },
                 "doctrine_migrations": {
                     "$ref": "#/$defs/nodes/doctrine_migrations"
                 },
@@ -10875,6 +10778,9 @@
                     "$ref": "#/$defs/nodes/http_client"
                 },
                 "imports": true,
+                "kuku_doctrine_mermaid": {
+                    "$ref": "#/$defs/nodes/kuku_doctrine_mermaid"
+                },
                 "kuku_sf_system_tools": {
                     "$ref": "#/$defs/nodes/kuku_sf_system_tools"
                 },
@@ -10960,9 +10866,6 @@
                 },
                 "doctrine": {
                     "$ref": "#/$defs/nodes/doctrine"
-                },
-                "doctrine_diagram": {
-                    "$ref": "#/$defs/nodes/doctrine_diagram"
                 },
                 "doctrine_migrations": {
                     "$ref": "#/$defs/nodes/doctrine_migrations"

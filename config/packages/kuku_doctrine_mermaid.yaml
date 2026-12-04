@@ -1,0 +1,6 @@
+# https://github.com/elkuku/DoctrineMermaidBundle
+# Update the diagram with: composer db-diagram
+when@dev:
+    kuku_doctrine_mermaid:
+        output: '%kernel.project_dir%/readme.md'
+        title: Database

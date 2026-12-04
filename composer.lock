@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "37546f02ed527832a247d101d864d43b",
+    "content-hash": "8f3b52009e69adae5e2d38008c3115f0",
     "packages": [
         {
             "name": "boshurik/telegram-bot-bundle",
@@ -10305,6 +10305,75 @@
             "published-time": "2025-11-03T11:32:31+00:00"
         },
         {
+            "name": "elkuku/doctrine-mermaid-bundle",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/elkuku/DoctrineMermaidBundle.git",
+                "reference": "8f2a3013b64aff732312422887236dcac8787a64"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/elkuku/DoctrineMermaidBundle/zipball/8f2a3013b64aff732312422887236dcac8787a64",
+                "reference": "8f2a3013b64aff732312422887236dcac8787a64",
+                "shasum": ""
+            },
+            "require": {
+                "doctrine/orm": "^3.0",
+                "doctrine/persistence": "^3.1|^4.0",
+                "php": "^8.2",
+                "symfony/config": "^7.2|^8.0",
+                "symfony/console": "^7.2|^8.0",
+                "symfony/dependency-injection": "^7.2|^8.0",
+                "symfony/http-kernel": "^7.2|^8.0"
+            },
+            "require-dev": {
+                "doctrine/doctrine-bundle": "^2.13|^3.0",
+                "php-cs-fixer/shim": "^3",
+                "phpstan/phpstan": "2.3.*",
+                "phpstan/phpstan-phpunit": "^2",
+                "phpstan/phpstan-symfony": "^2",
+                "phpunit/phpunit": "^11.5|^12|^13",
+                "rector/rector": "^2",
+                "symfony/cache": "^7.2|^8.0",
+                "symfony/framework-bundle": "^7.2|^8.0"
+            },
+            "suggest": {
+                "doctrine/doctrine-bundle": "Registers the entity managers the command reads"
+            },
+            "type": "symfony-bundle",
+            "autoload": {
+                "psr-4": {
+                    "KuKu\\DoctrineMermaidBundle\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "WTFPL"
+            ],
+            "authors": [
+                {
+                    "name": "Nikolai Plath",
+                    "email": "der.el.kuku@gmail.com"
+                }
+            ],
+            "description": "Generate a Mermaid ER diagram from your Doctrine entities, ready for GitHub markdown",
+            "keywords": [
+                "database",
+                "diagram",
+                "doctrine",
+                "erd",
+                "mermaid",
+                "symfony-bundle"
+            ],
+            "support": {
+                "issues": "https://github.com/elkuku/DoctrineMermaidBundle/issues",
+                "source": "https://github.com/elkuku/DoctrineMermaidBundle/tree/v1.0.0"
+            },
+            "time": "2026-12-04T15:42:32+00:00",
+            "published-time": "2026-12-04T15:58:16+00:00"
+        },
+        {
             "name": "elkuku/symfony-utils",
             "version": "0.6.2",
             "source": {
@@ -10658,456 +10727,6 @@
             ],
             "time": "2026-12-03T17:54:29+00:00",
             "published-time": "2026-12-03T17:54:39+00:00"
-        },
-        {
-            "name": "jawira/db-draw",
-            "version": "v2.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/jawira/db-draw.git",
-                "reference": "f13f05f7b00e4a5d7189c9aa45722da31df9cef7"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/jawira/db-draw/zipball/f13f05f7b00e4a5d7189c9aa45722da31df9cef7",
-                "reference": "f13f05f7b00e4a5d7189c9aa45722da31df9cef7",
-                "shasum": ""
-            },
-            "require": {
-                "doctrine/dbal": "^3.3 || ^4.0",
-                "jawira/doctrine-diagram-contracts": "^v2.0",
-                "jawira/the-lost-functions": "^v1.1",
-                "php": "^8.2"
-            },
-            "require-dev": {
-                "ext-dom": "*",
-                "ext-mbstring": "*",
-                "ext-xml": "*",
-                "friendsofphp/php-cs-fixer": "^3.64",
-                "jawira/plantuml": "^v1.2026",
-                "jawira/plantuml-client": "^v1.0",
-                "jawira/skeleton": "^v2.24",
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Jawira\\DbDraw\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jawira Portugal"
-                }
-            ],
-            "description": "📐 Takes a DoctrineORM connection and generates a database diagram in .puml format",
-            "homepage": "https://jawira.github.io/db-draw/",
-            "keywords": [
-                "database",
-                "db",
-                "dbal",
-                "diagram",
-                "doctrine"
-            ],
-            "support": {
-                "issues": "https://github.com/jawira/db-draw/issues",
-                "source": "https://github.com/jawira/db-draw/tree/v2.0.0"
-            },
-            "time": "2026-06-25T17:17:27+00:00",
-            "published-time": "2026-06-26T17:54:29+00:00"
-        },
-        {
-            "name": "jawira/doctrine-diagram-bundle",
-            "version": "v2.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/jawira/doctrine-diagram-bundle.git",
-                "reference": "1ed2a1776cde782d9ffdb3715f019bad59f61df4"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/jawira/doctrine-diagram-bundle/zipball/1ed2a1776cde782d9ffdb3715f019bad59f61df4",
-                "reference": "1ed2a1776cde782d9ffdb3715f019bad59f61df4",
-                "shasum": ""
-            },
-            "require": {
-                "doctrine/doctrine-bundle": "^2.5 || ^3.0",
-                "doctrine/orm": "^2.9 || ^3.0",
-                "jawira/db-draw": "^2.0",
-                "jawira/doctrine-diagram-contracts": "^2.0",
-                "jawira/entity-draw": "^2.0",
-                "jawira/plantuml-client": "^1.0",
-                "jawira/plantuml-to-image": "^1.1",
-                "php": "^8.2",
-                "symfony/config": "^7.0 || ^8.0",
-                "symfony/console": "^7.0 || ^8.0",
-                "symfony/dependency-injection": "^7.0 || ^8.0",
-                "symfony/filesystem": "^7.0 || ^8.0",
-                "symfony/http-kernel": "^7.0 || ^8.0"
-            },
-            "require-dev": {
-                "ergebnis/composer-normalize": "^2.42",
-                "friendsofphp/php-cs-fixer": "^3.54",
-                "jawira/plantuml": "^1.2024.4",
-                "jawira/skeleton": "^2.22",
-                "phpstan/extension-installer": "^1.3.1",
-                "phpstan/phpstan": "*",
-                "phpstan/phpstan-symfony": "*"
-            },
-            "suggest": {
-                "jawira/plantuml": "Install PlantUML executable/jar with Composer."
-            },
-            "type": "symfony-bundle",
-            "autoload": {
-                "psr-4": {
-                    "Jawira\\DoctrineDiagramBundle\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jawira Portugal",
-                    "homepage": "https://jawira.com"
-                }
-            ],
-            "description": "📐 Symfony Bundle to generate database diagrams",
-            "homepage": "https://github.com/jawira/doctrine-diagram-bundle",
-            "keywords": [
-                "database",
-                "dev",
-                "diagram",
-                "doctrine",
-                "symfony-bundle",
-                "uml"
-            ],
-            "support": {
-                "docs": "https://jawira.github.io/doctrine-diagram-bundle",
-                "issues": "https://github.com/jawira/doctrine-diagram-bundle/issues",
-                "source": "https://github.com/jawira/doctrine-diagram-bundle/tree/v2.0.1"
-            },
-            "time": "2026-10-21T08:28:10+00:00",
-            "published-time": "2026-10-21T08:32:38+00:00"
-        },
-        {
-            "name": "jawira/doctrine-diagram-contracts",
-            "version": "v2.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/jawira/doctrine-diagram-contracts.git",
-                "reference": "4c0aba4e182bc8786fe32739e463357e22a7b5c6"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/jawira/doctrine-diagram-contracts/zipball/4c0aba4e182bc8786fe32739e463357e22a7b5c6",
-                "reference": "4c0aba4e182bc8786fe32739e463357e22a7b5c6",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.2"
-            },
-            "require-dev": {
-                "friendsofphp/php-cs-fixer": "^3.95.5",
-                "jawira/skeleton": "^2.31"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Jawira\\DoctrineDiagramContracts\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jawira Portugal",
-                    "email": "dev@tugal.be"
-                }
-            ],
-            "description": "📐 Generic abstractions related to Doctrine Diagram Bundle",
-            "support": {
-                "issues": "https://github.com/jawira/doctrine-diagram-contracts/issues",
-                "source": "https://github.com/jawira/doctrine-diagram-contracts/tree/v2.0.0"
-            },
-            "time": "2026-06-10T21:40:52+00:00",
-            "published-time": "2026-06-10T21:42:22+00:00"
-        },
-        {
-            "name": "jawira/entity-draw",
-            "version": "v2.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/jawira/entity-draw.git",
-                "reference": "be894aab924b5029d11f96054933cc751840d408"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/jawira/entity-draw/zipball/be894aab924b5029d11f96054933cc751840d408",
-                "reference": "be894aab924b5029d11f96054933cc751840d408",
-                "shasum": ""
-            },
-            "require": {
-                "doctrine/orm": "^2.9 || ^3.0",
-                "jawira/doctrine-diagram-contracts": "^v2.0",
-                "php": "^8.2"
-            },
-            "require-dev": {
-                "friendsofphp/php-cs-fixer": "^3.95",
-                "jawira/annotation-updater": "^1.1",
-                "jawira/skeleton": "^2.33",
-                "phpunit/phpunit": "^11.5.57",
-                "vimeo/psalm": "^7.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Jawira\\EntityDraw\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jawira Portugal"
-                }
-            ],
-            "description": "This library generates class diagrams from your Doctrine ORM entities.",
-            "support": {
-                "issues": "https://github.com/jawira/entity-draw/issues",
-                "source": "https://github.com/jawira/entity-draw/tree/v2.0.1"
-            },
-            "time": "2026-11-10T19:44:11+00:00",
-            "published-time": "2026-11-10T19:45:26+00:00"
-        },
-        {
-            "name": "jawira/plantuml-client",
-            "version": "v1.1.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/jawira/plantuml-client.git",
-                "reference": "c486f3e6ce1ef81ef64c84cec7675715716d93fd"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/jawira/plantuml-client/zipball/c486f3e6ce1ef81ef64c84cec7675715716d93fd",
-                "reference": "c486f3e6ce1ef81ef64c84cec7675715716d93fd",
-                "shasum": ""
-            },
-            "require": {
-                "jawira/plantuml-encoding": "^1.0",
-                "php": "^8.2"
-            },
-            "require-dev": {
-                "ext-fileinfo": "*",
-                "friendsofphp/php-cs-fixer": "^3.95",
-                "jawira/annotation-updater": "^1.1",
-                "jawira/skeleton": "^2.33",
-                "phpstan/phpstan": "^2.2",
-                "phpunit/phpunit": "^11.5"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Jawira\\PlantUmlClient\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jawira Portugal",
-                    "email": "dev@tugal.be"
-                }
-            ],
-            "description": "Convert PlantUML diagrams into images.",
-            "keywords": [
-                "diagram",
-                "image",
-                "plantuml",
-                "uml"
-            ],
-            "support": {
-                "issues": "https://github.com/jawira/plantuml-client/issues",
-                "source": "https://github.com/jawira/plantuml-client/tree/v1.1.1"
-            },
-            "time": "2026-09-29T18:29:42+00:00",
-            "published-time": "2026-09-29T18:30:55+00:00"
-        },
-        {
-            "name": "jawira/plantuml-encoding",
-            "version": "v1.1.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/jawira/plantuml-encoding.git",
-                "reference": "fe8bce2d7ff5bb5cccf374349999cef7d6246a32"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/jawira/plantuml-encoding/zipball/fe8bce2d7ff5bb5cccf374349999cef7d6246a32",
-                "reference": "fe8bce2d7ff5bb5cccf374349999cef7d6246a32",
-                "shasum": ""
-            },
-            "require": {
-                "ext-zlib": "*",
-                "php": ">=7.4"
-            },
-            "require-dev": {
-                "phpstan/phpstan": "^2"
-            },
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "src/plantuml_functions.php"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jawira Portugal",
-                    "homepage": "https://jawira.com"
-                }
-            ],
-            "description": "PlantUML encoding functions",
-            "keywords": [
-                "encodep",
-                "encoding",
-                "functions",
-                "plantuml",
-                "uml"
-            ],
-            "support": {
-                "issues": "https://github.com/jawira/plantuml-encoding/issues",
-                "source": "https://github.com/jawira/plantuml-encoding/tree/v1.1.1"
-            },
-            "time": "2024-12-22T17:49:30+00:00",
-            "published-time": "2024-12-22T17:52:34+00:00"
-        },
-        {
-            "name": "jawira/plantuml-to-image",
-            "version": "v1.2.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/jawira/plantuml-to-image.git",
-                "reference": "7e0737512b4e51effc08d82e34a7a84a53b65683"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/jawira/plantuml-to-image/zipball/7e0737512b4e51effc08d82e34a7a84a53b65683",
-                "reference": "7e0737512b4e51effc08d82e34a7a84a53b65683",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.2",
-                "symfony/process": "^7 || ^8"
-            },
-            "require-dev": {
-                "ext-libxml": "*",
-                "ext-simplexml": "*",
-                "friendsofphp/php-cs-fixer": "^3.95.29",
-                "jawira/annotation-updater": "^1.1",
-                "jawira/plantuml": "^1.2026.9",
-                "jawira/skeleton": "^2.33",
-                "jawira/the-lost-functions": "^1.8.0",
-                "phpunit/phpunit": "^10.5.66",
-                "vimeo/psalm": "^7.1.0"
-            },
-            "suggest": {
-                "jawira/plantuml": "Provides PlantUml (jar and executable)"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Jawira\\PlantUmlToImage\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jawira Portugal",
-                    "email": "dev@tugal.be"
-                }
-            ],
-            "description": "PlantUml wrapper to convert puml diagrams to images.",
-            "support": {
-                "issues": "https://github.com/jawira/plantuml-to-image/issues",
-                "source": "https://github.com/jawira/plantuml-to-image/tree/v1.2.1"
-            },
-            "time": "2026-11-08T10:23:00+00:00",
-            "published-time": "2026-11-08T10:25:13+00:00"
-        },
-        {
-            "name": "jawira/the-lost-functions",
-            "version": "v1.8.0",
-            "source": {
-                "type": "git",
-                "url": "https://gitlab.com/jawira/the-lost-functions.git",
-                "reference": "eda63129bab2f668dc38ca81c4664247c50ca36a"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/jawira%2Fthe-lost-functions/repository/archive.zip?sha=eda63129bab2f668dc38ca81c4664247c50ca36a",
-                "reference": "eda63129bab2f668dc38ca81c4664247c50ca36a",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.2"
-            },
-            "require-dev": {
-                "ergebnis/composer-normalize": "^2",
-                "ext-mbstring": "*",
-                "friendsofphp/php-cs-fixer": "^3",
-                "jawira/skeleton": "^2",
-                "phpunit/phpunit": "^9"
-            },
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "src/functions.php"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Jawira Portugal",
-                    "email": "dev@tugal.be"
-                }
-            ],
-            "description": "Collection of convenience functions.",
-            "keywords": [
-                "Year",
-                "array",
-                "function",
-                "get_class",
-                "is_initialized"
-            ],
-            "support": {
-                "issues": "https://gitlab.com/jawira/the-lost-functions/-/issues",
-                "source": "https://gitlab.com/jawira/the-lost-functions/-/tree/v1.8.0"
-            },
-            "time": "2026-01-16T22:34:21+00:00",
-            "published-time": "2026-01-16T22:36:29+00:00"
         },
         {
             "name": "myclabs/deep-copy",

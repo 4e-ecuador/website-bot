@@ -2,5 +2,5 @@
 # Update the diagram with: composer db-diagram
 when@dev:
     kuku_doctrine_mermaid:
-        output: '%kernel.project_dir%/readme.md'
+        output: '%kernel.project_dir%/dev.md'
         title: Database

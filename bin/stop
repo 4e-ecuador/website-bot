@@ -1,26 +1,29 @@
 #!/bin/bash
 #
-# Stop script
+# Stop script: Symfony server and Docker services.
+#
+# Installed by the elkuku/symfony-utils Flex recipe.
+#
+# License: WTFPL
+# Author: Nikolai Plath
 #
 
-check() {
-if ! command -v "$1" &> /dev/null
-then
-    echo "ERROR: Command '$1' could not be found on your system :("
-    exit 1
-fi
-}
-
-check "docker-compose"
-check "symfony"
-
-DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && cd .. && pwd )"
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && cd .. && pwd)"
 cd "$DIR" || exit 1
 
-echo "Stopping dev env in $DIR ..."
+# In a project, functions.sh sits next to this script in bin/.
+# shellcheck source=functions.sh
+. ./bin/functions.sh
 
-docker-compose stop
+checkIsInstalled symfony
+
+echo "⭕️ Stopping dev env in $DIR ..."
 
 symfony server:stop
 
-echo "bye =;)"
+if hasComposeFile; then
+  checkDockerCompose
+  docker compose stop
+fi
+
+echo "✨  bye =;) 🤪"

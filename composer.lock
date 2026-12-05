@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8f3b52009e69adae5e2d38008c3115f0",
+    "content-hash": "910e91fa1e278542924d7c2e573b8279",
     "packages": [
         {
             "name": "boshurik/telegram-bot-bundle",
@@ -10375,20 +10375,20 @@
         },
         {
             "name": "elkuku/symfony-utils",
-            "version": "0.6.2",
+            "version": "0.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elkuku/symfony-utils.git",
-                "reference": "81756fb1f7d12ff180fb5a5865453486b8edc37f"
+                "reference": "dd9488e6a1fdd6ebd7ebae806ccd3a8022b8fed7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elkuku/symfony-utils/zipball/81756fb1f7d12ff180fb5a5865453486b8edc37f",
-                "reference": "81756fb1f7d12ff180fb5a5865453486b8edc37f",
+                "url": "https://api.github.com/repos/elkuku/symfony-utils/zipball/dd9488e6a1fdd6ebd7ebae806ccd3a8022b8fed7",
+                "reference": "dd9488e6a1fdd6ebd7ebae806ccd3a8022b8fed7",
                 "shasum": ""
             },
             "require": {
-                "php": ">=8.1"
+                "php": ">=8.5"
             },
             "conflict": {
                 "doctrine/doctrine-bundle": "<2.5 || >=4.0",
@@ -10437,10 +10437,10 @@
             "description": "Various Symfony Utilities",
             "support": {
                 "issues": "https://github.com/elkuku/symfony-utils/issues",
-                "source": "https://github.com/elkuku/symfony-utils/tree/0.6.2"
+                "source": "https://github.com/elkuku/symfony-utils/tree/0.7.0"
             },
-            "time": "2026-12-03T18:41:57+00:00",
-            "published-time": "2026-12-03T18:52:14+00:00"
+            "time": "2026-12-05T18:32:09+00:00",
+            "published-time": "2026-12-05T18:32:21+00:00"
         },
         {
             "name": "ergebnis/agent-detector",

@@ -63,7 +63,7 @@
     "require-dev": {
         "dbrekelmans/bdi": "^1.4",
         "elkuku/doctrine-mermaid-bundle": "^1.0",
-        "elkuku/symfony-utils": "^0.6",
+        "elkuku/symfony-utils": "^0.7",
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/extension-installer": "^1.1",
         "phpstan/phpstan": "^2",
@@ -165,7 +165,8 @@
         "symfony": {
             "allow-contrib": true,
             "require": "8.*",
-            "docker": true
+            "docker": true,
+            "endpoint": ["https://api.github.com/repos/elkuku/recipes/contents/index.json?ref=flex/main", "flex://defaults"]
         }
     }
 }

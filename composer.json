@@ -19,6 +19,7 @@
         "doctrine/doctrine-migrations-bundle": "^4",
         "doctrine/orm": "^3",
         "elkuku/kuku-sf-system-tools-bundle": "^1.4",
+        "elkuku/symfony-utils": "^0.8",
         "google/apiclient": "^2.13",
         "knplabs/knp-time-bundle": "^2.0",
         "league/csv": "^9.8",
@@ -63,7 +64,6 @@
     "require-dev": {
         "dbrekelmans/bdi": "^1.4",
         "elkuku/doctrine-mermaid-bundle": "^1.0",
-        "elkuku/symfony-utils": "^0.8",
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/extension-installer": "^1.1",
         "phpstan/phpstan": "^2",

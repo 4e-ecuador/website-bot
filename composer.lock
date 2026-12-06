@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4abb5bc02144257c245bd4ce7a3305f2",
+    "content-hash": "d8db2fc9ade1a4d507fdca14a486f569",
     "packages": [
         {
             "name": "boshurik/telegram-bot-bundle",
@@ -1597,6 +1597,75 @@
             },
             "time": "2026-12-03T19:14:46+00:00",
             "published-time": "2026-12-03T19:27:26+00:00"
+        },
+        {
+            "name": "elkuku/symfony-utils",
+            "version": "0.8.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/elkuku/symfony-utils.git",
+                "reference": "88fbf5c0eca815e3687ffb4cb0ba6a5db9f86f26"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/elkuku/symfony-utils/zipball/88fbf5c0eca815e3687ffb4cb0ba6a5db9f86f26",
+                "reference": "88fbf5c0eca815e3687ffb4cb0ba6a5db9f86f26",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.5"
+            },
+            "conflict": {
+                "doctrine/doctrine-bundle": "<2.5 || >=4.0",
+                "doctrine/orm": "<2.11 || >=3.0 <3.1 || >=4.0",
+                "symfony/browser-kit": "<6.0 || >=9.0",
+                "symfony/console": "<6.0 || >=9.0",
+                "symfony/framework-bundle": "<6.0 || >=9.0",
+                "symfony/security-core": "<6.0 || >=9.0"
+            },
+            "require-dev": {
+                "doctrine/doctrine-bundle": "^3.0",
+                "doctrine/orm": "^3.1",
+                "php-cs-fixer/shim": "^3.88",
+                "phpstan/phpstan": "^2.0",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpunit/phpunit": "^13.0",
+                "symfony/browser-kit": "^8.0",
+                "symfony/console": "^8.0",
+                "symfony/framework-bundle": "^8.0",
+                "symfony/security-core": "^8.0"
+            },
+            "suggest": {
+                "doctrine/doctrine-bundle": "For UserAdminBaseCommand",
+                "doctrine/orm": "For UserAdminBaseCommand",
+                "symfony/browser-kit": "For ControllerBaseTest",
+                "symfony/console": "For UserAdminBaseCommand",
+                "symfony/framework-bundle": "For ControllerBaseTest",
+                "symfony/security-core": "For UserAdminBaseCommand"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Elkuku\\SymfonyUtils\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "WTFPL"
+            ],
+            "authors": [
+                {
+                    "name": "Nikolai Plath",
+                    "email": "der.el.kuku@gmail.com"
+                }
+            ],
+            "description": "Various Symfony Utilities",
+            "support": {
+                "issues": "https://github.com/elkuku/symfony-utils/issues",
+                "source": "https://github.com/elkuku/symfony-utils/tree/0.8.0"
+            },
+            "time": "2026-12-05T19:31:06+00:00",
+            "published-time": "2026-12-05T19:33:56+00:00"
         },
         {
             "name": "firebase/php-jwt",
@@ -10372,75 +10441,6 @@
             },
             "time": "2026-12-04T15:42:32+00:00",
             "published-time": "2026-12-04T15:58:16+00:00"
-        },
-        {
-            "name": "elkuku/symfony-utils",
-            "version": "0.8.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/elkuku/symfony-utils.git",
-                "reference": "88fbf5c0eca815e3687ffb4cb0ba6a5db9f86f26"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/elkuku/symfony-utils/zipball/88fbf5c0eca815e3687ffb4cb0ba6a5db9f86f26",
-                "reference": "88fbf5c0eca815e3687ffb4cb0ba6a5db9f86f26",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.5"
-            },
-            "conflict": {
-                "doctrine/doctrine-bundle": "<2.5 || >=4.0",
-                "doctrine/orm": "<2.11 || >=3.0 <3.1 || >=4.0",
-                "symfony/browser-kit": "<6.0 || >=9.0",
-                "symfony/console": "<6.0 || >=9.0",
-                "symfony/framework-bundle": "<6.0 || >=9.0",
-                "symfony/security-core": "<6.0 || >=9.0"
-            },
-            "require-dev": {
-                "doctrine/doctrine-bundle": "^3.0",
-                "doctrine/orm": "^3.1",
-                "php-cs-fixer/shim": "^3.88",
-                "phpstan/phpstan": "^2.0",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpunit/phpunit": "^13.0",
-                "symfony/browser-kit": "^8.0",
-                "symfony/console": "^8.0",
-                "symfony/framework-bundle": "^8.0",
-                "symfony/security-core": "^8.0"
-            },
-            "suggest": {
-                "doctrine/doctrine-bundle": "For UserAdminBaseCommand",
-                "doctrine/orm": "For UserAdminBaseCommand",
-                "symfony/browser-kit": "For ControllerBaseTest",
-                "symfony/console": "For UserAdminBaseCommand",
-                "symfony/framework-bundle": "For ControllerBaseTest",
-                "symfony/security-core": "For UserAdminBaseCommand"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Elkuku\\SymfonyUtils\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "WTFPL"
-            ],
-            "authors": [
-                {
-                    "name": "Nikolai Plath",
-                    "email": "der.el.kuku@gmail.com"
-                }
-            ],
-            "description": "Various Symfony Utilities",
-            "support": {
-                "issues": "https://github.com/elkuku/symfony-utils/issues",
-                "source": "https://github.com/elkuku/symfony-utils/tree/0.8.0"
-            },
-            "time": "2026-12-05T19:31:06+00:00",
-            "published-time": "2026-12-05T19:33:56+00:00"
         },
         {
             "name": "ergebnis/agent-detector",

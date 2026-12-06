@@ -19,7 +19,7 @@
         "doctrine/doctrine-migrations-bundle": "^4",
         "doctrine/orm": "^3",
         "elkuku/kuku-sf-system-tools-bundle": "^1.4",
-        "elkuku/symfony-utils": "^0.8",
+        "elkuku/symfony-utils": "^0.9",
         "google/apiclient": "^2.13",
         "knplabs/knp-time-bundle": "^2.0",
         "league/csv": "^9.8",

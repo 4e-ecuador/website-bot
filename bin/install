@@ -1,53 +1,25 @@
 #!/bin/bash
 #
-# Install script: dependencies, Docker services, database, fixtures, server.
+# Sets up the project: dependencies, Docker services, database, fixtures, Symfony server.
 #
-# Installed by the elkuku/symfony-utils Flex recipe.
-#
-# License: WTFPL
-# Author: Nikolai Plath
+# Installed by the elkuku/symfony-utils Flex recipe. Don't edit it here: it runs the script from
+# the package, which "composer update" keeps up to date.
 #
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && cd .. && pwd)"
-cd "$DIR" || exit 1
+SCRIPT="$DIR/vendor/elkuku/symfony-utils/resources/scripts/install"
 
-# In a project, functions.sh sits next to this script in bin/.
-# shellcheck source=functions.sh
-. ./bin/functions.sh
-
-checkIsInstalled composer
-checkIsInstalled symfony
-
-echo "🚀 Setting up dev env in $DIR ..."
-
-composer install || exit 1
-
-startServices
-
-if hasConsoleCommand doctrine:database; then
-  waitForDatabase
-fi
-
-if hasConsoleCommand doctrine:migrations; then
-  # Loading fixtures purges the database, so only do it when no migration had run before.
-  EXECUTED_BEFORE=$(executedMigrations)
-
-  symfony console doctrine:migrations:migrate -n --allow-no-migration || exit 1
-
-  if hasConsoleCommand doctrine:fixtures; then
-    if [ "$EXECUTED_BEFORE" = "0" ]; then
-      echo "Fresh database, loading fixtures ..."
-      symfony console doctrine:fixtures:load -n || exit 1
-    elif [ -z "$EXECUTED_BEFORE" ]; then
-      echo "⚠️  Could not check the database state, skipping fixtures. Load them with: symfony console doctrine:fixtures:load"
-    else
-      echo "Database already set up, skipping fixtures."
-    fi
+# A fresh clone has no vendor folder yet.
+if [ ! -f "$SCRIPT" ]; then
+  if ! command -v composer &> /dev/null; then
+    echo "❌ ERROR: Command 'composer' could not be found on your system :("
+    exit 1
+  fi
+  (cd "$DIR" && composer install) || exit 1
+  if [ ! -f "$SCRIPT" ]; then
+    echo "❌ ERROR: $SCRIPT is missing. Is elkuku/symfony-utils in composer.json?"
+    exit 1
   fi
 fi
 
-symfony server:start -d
-
-symfony open:local
-
-echo "✨  hF =;) 🤪"
+SYMFONY_UTILS_PROJECT_DIR="$DIR" exec bash "$SCRIPT" "$@"

@@ -1,142 +1,44 @@
 #!/bin/bash
 #
-# Deploy script: run it on the server, in the project folder, after updating the code.
+# Deploys the project: run it on the server after updating the code.
 #
-# Installed by the elkuku/symfony-utils Flex recipe.
+# Installed by the elkuku/symfony-utils Flex recipe. Don't edit it here: it runs the script from
+# the package, which "composer update" keeps up to date. Project-specific steps go into
+# bin/deploy.pre, bin/deploy.pre-migrate and bin/deploy.post, server settings into bin/deploy.env;
+# see the readme of elkuku/symfony-utils.
 #
-# Uses "php" and "composer" from the PATH. For hosts with several PHP versions, e.g. Plesk,
-# put the paths into bin/deploy.env (committed in the project, never touched by the recipe):
-#   PHP_BIN=/opt/plesk/php/8.5/bin/php
-#   COMPOSER_BIN=/usr/lib/plesk-9.0/composer.phar
-# or set them as environment variables. (Don't use COMPOSER for this: Composer reads that
-# variable as the name of the composer.json file.)
-#
-# A deploy without a .git folder, e.g. by the Plesk Git extension, can't tell which commit it
-# runs. Set DEPLOY_GIT_DIR in bin/deploy.env to the Git repository the code comes from, and the
-# script writes the commit of its HEAD to sha.txt:
-#   DEPLOY_GIT_DIR="$HOME/git/<project>.git"
-#
-# If public/index.php requires bin/maintenance.php, the site shows the maintenance page during
-# the deploy. It goes off at the end, but only if "bin/console about" works; if a step fails,
-# it stays on. If maintenance mode was turned on with bin/maintenance before, it stays on.
-#
-# Project-specific steps go into executable scripts (committed in the project, never touched
-# by the recipe), which run in the project folder with APP_ENV, PHP_BIN and COMPOSER_BIN set:
-#   bin/deploy.pre   before "composer install", e.g. to back up the database
-#   bin/deploy.post  after the migrations, e.g. to restart workers
-# If one of them fails, the deploy stops with an error.
-#
-# License: WTFPL
-# Author: Nikolai Plath
+# It runs a copy of the script: "composer install" may replace the package during the deploy.
+# So a new version of the script takes effect with the deploy after the one that installs it.
 #
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && cd .. && pwd)"
 cd "$DIR" || exit 1
+SCRIPT=vendor/elkuku/symfony-utils/resources/scripts/deploy
 
-# Project-specific settings, see above.
-if [ -f bin/deploy.env ]; then
-  # shellcheck source=/dev/null
-  . bin/deploy.env
-fi
-
-# Composer's post-install scripts (cache:clear) and the console must run in prod:
-# the dev-only bundles are gone after "composer install --no-dev".
-export APP_ENV=prod
-export APP_DEBUG=0
-
-PHP_BIN="${PHP_BIN:-php}"
-COMPOSER_BIN="${COMPOSER_BIN:-$(command -v composer)}"
-# For the deploy.pre/deploy.post hooks.
-export PHP_BIN COMPOSER_BIN
-
-if [ -z "$COMPOSER_BIN" ]; then
-  echo "❌ ERROR: Composer could not be found. Set COMPOSER_BIN to its path."
-  exit 1
-fi
-
-function console {
-  "$PHP_BIN" bin/console "$@"
-}
-
-function hasConsoleCommand {
-  console list "$1" &> /dev/null
-}
-
-# Runs the project's hook bin/deploy.<name>, if there is one.
-function runHook {
-  local hook="bin/deploy.$1"
-
-  [ -e "$hook" ] || return 0
-
-  if [ ! -x "$hook" ]; then
-    echo "❌ ERROR: $hook is not executable."
+# The first deploy has no vendor folder yet.
+if [ ! -f "$SCRIPT" ]; then
+  if [ -f bin/deploy.env ]; then
+    # shellcheck source=/dev/null
+    . bin/deploy.env
+  fi
+  PHP_BIN="${PHP_BIN:-php}"
+  COMPOSER_BIN="${COMPOSER_BIN:-$(command -v composer)}"
+  if [ -z "$COMPOSER_BIN" ]; then
+    echo "❌ ERROR: Composer could not be found. Set COMPOSER_BIN to its path."
     exit 1
   fi
 
-  echo "**** Running $hook ..."
-  if ! "./$hook"; then
-    echo "❌ ERROR: $hook failed."
+  echo "**** $SCRIPT is missing, installing composer dependencies ..."
+  APP_ENV=prod APP_DEBUG=0 "$PHP_BIN" "$COMPOSER_BIN" install --no-dev --optimize-autoloader || exit 1
+  if [ ! -f "$SCRIPT" ]; then
+    echo "❌ ERROR: $SCRIPT is missing. Is elkuku/symfony-utils in the \"require\" section of composer.json?"
     exit 1
   fi
-}
-
-echo ">>>============================================================================="
-date
-
-if [ -n "$DEPLOY_GIT_DIR" ]; then
-  echo "**** Writing sha.txt ..."
-  if sha=$(git --git-dir="$DEPLOY_GIT_DIR" rev-parse HEAD 2>&1); then
-    echo "$sha" > sha.txt
-    echo "$sha"
-  else
-    # Not a reason to stop the deploy: only the version display is missing.
-    echo "⚠ WARNING: Could not read the commit from $DEPLOY_GIT_DIR: $sha"
-  fi
 fi
 
-# Maintenance mode, see bin/maintenance.php. The marker tells a lock file left behind by a failed
-# deploy from one written by bin/maintenance.
-MAINTENANCE_LOCK=var/maintenance.lock
-MAINTENANCE_MARKER="# Set by bin/deploy."
-maintenanceByDeploy=false
-if grep -q 'bin/maintenance.php' public/index.php 2> /dev/null; then
-  if [ -f "$MAINTENANCE_LOCK" ] && ! grep -qF "$MAINTENANCE_MARKER" "$MAINTENANCE_LOCK"; then
-    echo "**** Maintenance mode was turned on with bin/maintenance, it stays on."
-  else
-    echo "**** Turning maintenance mode on ..."
-    mkdir -p var || exit 1
-    echo "$MAINTENANCE_MARKER $(date -Iseconds)" > "$MAINTENANCE_LOCK" || exit 1
-    maintenanceByDeploy=true
-  fi
-fi
+mkdir -p var || exit 1
+COPY="$(mktemp var/deploy.XXXXXX)" || exit 1
+trap 'rm -f "$COPY"' EXIT
+cp "$SCRIPT" "$COPY" || exit 1
 
-runHook pre
-
-echo "**** Installing composer dependencies ..."
-"$PHP_BIN" "$COMPOSER_BIN" install --no-dev --optimize-autoloader || exit 1
-
-echo "**** Creating prod env file ..."
-"$PHP_BIN" "$COMPOSER_BIN" dump-env prod || exit 1
-
-if hasConsoleCommand asset-map; then
-  echo "**** Compiling assets ..."
-  console asset-map:compile || exit 1
-fi
-
-if hasConsoleCommand doctrine:migrations; then
-  echo "**** Executing db migrations ..."
-  console doctrine:migrations:migrate -n --allow-no-migration || exit 1
-fi
-
-runHook post
-
-if [ "$maintenanceByDeploy" = true ]; then
-  echo "**** Turning maintenance mode off ..."
-  if ! console about > /dev/null; then
-    echo "❌ ERROR: The application doesn't boot. Maintenance mode stays on."
-    exit 1
-  fi
-  rm -f "$MAINTENANCE_LOCK" || exit 1
-fi
-
-echo "<<<============================================================================="
+SYMFONY_UTILS_PROJECT_DIR="$DIR" bash "$COPY" "$@"

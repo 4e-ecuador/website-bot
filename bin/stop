@@ -1,29 +1,17 @@
 #!/bin/bash
 #
-# Stop script: Symfony server and Docker services.
+# Stops the Symfony server and the Docker Compose services.
 #
-# Installed by the elkuku/symfony-utils Flex recipe.
-#
-# License: WTFPL
-# Author: Nikolai Plath
+# Installed by the elkuku/symfony-utils Flex recipe. Don't edit it here: it runs the script from
+# the package, which "composer update" keeps up to date.
 #
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && cd .. && pwd)"
-cd "$DIR" || exit 1
+SCRIPT="$DIR/vendor/elkuku/symfony-utils/resources/scripts/stop"
 
-# In a project, functions.sh sits next to this script in bin/.
-# shellcheck source=functions.sh
-. ./bin/functions.sh
-
-checkIsInstalled symfony
-
-echo "⭕️ Stopping dev env in $DIR ..."
-
-symfony server:stop
-
-if hasComposeFile; then
-  checkDockerCompose
-  docker compose stop
+if [ ! -f "$SCRIPT" ]; then
+  echo "❌ ERROR: $SCRIPT is missing. Run bin/install or composer install first."
+  exit 1
 fi
 
-echo "✨  bye =;) 🤪"
+SYMFONY_UTILS_PROJECT_DIR="$DIR" exec bash "$SCRIPT" "$@"

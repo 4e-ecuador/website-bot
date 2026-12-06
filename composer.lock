@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "910e91fa1e278542924d7c2e573b8279",
+    "content-hash": "4abb5bc02144257c245bd4ce7a3305f2",
     "packages": [
         {
             "name": "boshurik/telegram-bot-bundle",
@@ -10375,16 +10375,16 @@
         },
         {
             "name": "elkuku/symfony-utils",
-            "version": "0.7.0",
+            "version": "0.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elkuku/symfony-utils.git",
-                "reference": "dd9488e6a1fdd6ebd7ebae806ccd3a8022b8fed7"
+                "reference": "88fbf5c0eca815e3687ffb4cb0ba6a5db9f86f26"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elkuku/symfony-utils/zipball/dd9488e6a1fdd6ebd7ebae806ccd3a8022b8fed7",
-                "reference": "dd9488e6a1fdd6ebd7ebae806ccd3a8022b8fed7",
+                "url": "https://api.github.com/repos/elkuku/symfony-utils/zipball/88fbf5c0eca815e3687ffb4cb0ba6a5db9f86f26",
+                "reference": "88fbf5c0eca815e3687ffb4cb0ba6a5db9f86f26",
                 "shasum": ""
             },
             "require": {
@@ -10437,10 +10437,10 @@
             "description": "Various Symfony Utilities",
             "support": {
                 "issues": "https://github.com/elkuku/symfony-utils/issues",
-                "source": "https://github.com/elkuku/symfony-utils/tree/0.7.0"
+                "source": "https://github.com/elkuku/symfony-utils/tree/0.8.0"
             },
-            "time": "2026-12-05T18:32:09+00:00",
-            "published-time": "2026-12-05T18:32:21+00:00"
+            "time": "2026-12-05T19:31:06+00:00",
+            "published-time": "2026-12-05T19:33:56+00:00"
         },
         {
             "name": "ergebnis/agent-detector",

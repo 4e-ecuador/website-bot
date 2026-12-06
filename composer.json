@@ -63,7 +63,7 @@
     "require-dev": {
         "dbrekelmans/bdi": "^1.4",
         "elkuku/doctrine-mermaid-bundle": "^1.0",
-        "elkuku/symfony-utils": "^0.7",
+        "elkuku/symfony-utils": "^0.8",
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/extension-installer": "^1.1",
         "phpstan/phpstan": "^2",

@@ -5,6 +5,9 @@
 * A Symfony web site
 * A Telegram bot
 
+Project page: [4e-ecuador.github.io/website-bot](https://4e-ecuador.github.io/website-bot/), with the [code coverage report](https://4e-ecuador.github.io/website-bot/coverage/) of the latest `master`.
+It is published by the GitHub Pages workflow after CI passes on `master`.
+
 ## Setup
 
 1. `git clone` this repository
@@ -24,6 +27,28 @@ NOTE: If you deploy the site with a database dump, omit the steps `7` and `8` an
 e.g.: `docker cp backups/dump.sql website-bot_database_1:/dump.sql`
 * 8 `docker exec -it <container_name> psql -U <database_owner> -d <database_name> -f <path_to_dump>`<br>
 e.g.: `docker exec -it website-bot_database_1 psql -U main -d main -f /dump.sql`
+
+## Deployment
+
+Push to the `elkuku.dev` git remote (Plesk); `bin/deploy` runs on the server after each pull. It turns maintenance
+mode on, runs the project hook `bin/deploy.pre` (removes the prod cache), `composer install`, the asset compiler and
+the migrations, and turns maintenance mode off again, but only if `bin/console about` succeeds. If a step fails,
+the site stays in maintenance mode; fix the problem and deploy again.
+
+While maintenance mode is on, `public/index.php` answers every request with the static page
+`templates/maintenance.html` (Spanish, English and German at once) and status 503, except requests from the
+IP addresses or CIDR ranges given to `on`, e.g. your own, to check the site. Turn it on or off by hand, or show its status:
+
+```shell
+bin/maintenance on [IP|CIDR ...]
+bin/maintenance off
+bin/maintenance status
+```
+
+If maintenance mode was turned on with `bin/maintenance`, `bin/deploy` leaves it on.
+`bin/deploy`, `bin/maintenance` and `bin/maintenance.php` come from [elkuku/symfony-utils](https://github.com/elkuku/symfony-utils);
+don't edit them here. After updating that package, get its new scripts with
+`composer recipes:install elkuku/symfony-utils --force --reset`.
 
 ## Credits
 

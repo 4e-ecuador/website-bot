@@ -16,9 +16,13 @@
 # script writes the commit of its HEAD to sha.txt:
 #   DEPLOY_GIT_DIR="$HOME/git/<project>.git"
 #
+# If public/index.php requires bin/maintenance.php, the site shows the maintenance page during
+# the deploy. It goes off at the end, but only if "bin/console about" works; if a step fails,
+# it stays on. If maintenance mode was turned on with bin/maintenance before, it stays on.
+#
 # Project-specific steps go into executable scripts (committed in the project, never touched
 # by the recipe), which run in the project folder with APP_ENV, PHP_BIN and COMPOSER_BIN set:
-#   bin/deploy.pre   before "composer install", e.g. to turn on a maintenance page
+#   bin/deploy.pre   before "composer install", e.g. to back up the database
 #   bin/deploy.post  after the migrations, e.g. to restart workers
 # If one of them fails, the deploy stops with an error.
 #
@@ -90,6 +94,22 @@ if [ -n "$DEPLOY_GIT_DIR" ]; then
   fi
 fi
 
+# Maintenance mode, see bin/maintenance.php. The marker tells a lock file left behind by a failed
+# deploy from one written by bin/maintenance.
+MAINTENANCE_LOCK=var/maintenance.lock
+MAINTENANCE_MARKER="# Set by bin/deploy."
+maintenanceByDeploy=false
+if grep -q 'bin/maintenance.php' public/index.php 2> /dev/null; then
+  if [ -f "$MAINTENANCE_LOCK" ] && ! grep -qF "$MAINTENANCE_MARKER" "$MAINTENANCE_LOCK"; then
+    echo "**** Maintenance mode was turned on with bin/maintenance, it stays on."
+  else
+    echo "**** Turning maintenance mode on ..."
+    mkdir -p var || exit 1
+    echo "$MAINTENANCE_MARKER $(date -Iseconds)" > "$MAINTENANCE_LOCK" || exit 1
+    maintenanceByDeploy=true
+  fi
+fi
+
 runHook pre
 
 echo "**** Installing composer dependencies ..."
@@ -109,5 +129,14 @@ if hasConsoleCommand doctrine:migrations; then
 fi
 
 runHook post
+
+if [ "$maintenanceByDeploy" = true ]; then
+  echo "**** Turning maintenance mode off ..."
+  if ! console about > /dev/null; then
+    echo "❌ ERROR: The application doesn't boot. Maintenance mode stays on."
+    exit 1
+  fi
+  rm -f "$MAINTENANCE_LOCK" || exit 1
+fi
 
 echo "<<<============================================================================="

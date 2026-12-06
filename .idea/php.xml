@@ -273,6 +273,7 @@
       <path value="$PROJECT_DIR$/vendor/symfony/polyfill-php82" />
       <path value="$PROJECT_DIR$/vendor/symfony/polyfill-php81" />
       <path value="$PROJECT_DIR$/vendor/elkuku/kuku-sf-system-tools-bundle" />
+      <path value="$PROJECT_DIR$/vendor/elkuku/doctrine-mermaid-bundle" />
     </include_path>
   </component>
   <component name="PhpProjectSharedConfiguration" php_language_level="8.5" />

@@ -51,3 +51,6 @@ phpstan.neon
 # Diagrams from doctrine:diagram (config/packages/doctrine_diagram.yaml)
 /er.*
 /class.*
+
+# The deployed commit, written by bin/deploy
+/sha.txt

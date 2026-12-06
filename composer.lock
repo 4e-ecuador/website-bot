@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7793edba7b21a160773eddb97a818872",
+    "content-hash": "afc068ebb8ca5d0529d5eebfad0c3c40",
     "packages": [
         {
             "name": "boshurik/telegram-bot-bundle",
@@ -1533,83 +1533,17 @@
             "published-time": "2026-11-22T22:05:57+00:00"
         },
         {
-            "name": "elkuku/kuku-sf-system-tools-bundle",
-            "version": "1.7.5",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/elkuku/SFSystemToolsBundle.git",
-                "reference": "cd1cdf9a6718b446c610050468d7eeba9920b5a2"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/elkuku/SFSystemToolsBundle/zipball/cd1cdf9a6718b446c610050468d7eeba9920b5a2",
-                "reference": "cd1cdf9a6718b446c610050468d7eeba9920b5a2",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.2",
-                "symfony/config": "^7.2|^8.0",
-                "symfony/dependency-injection": "^7.2|^8.0",
-                "symfony/framework-bundle": "^7.2|^8.0",
-                "symfony/http-kernel": "^7.2|^8.0"
-            },
-            "require-dev": {
-                "php-cs-fixer/shim": "^3",
-                "phpstan/phpstan": "^2",
-                "phpstan/phpstan-phpunit": "^2",
-                "phpstan/phpstan-symfony": "^2",
-                "phpunit/phpunit": "^13",
-                "rector/rector": "^2",
-                "symfony/browser-kit": "^7.2|^8.0",
-                "symfony/console": "^7.2|^8.0",
-                "symfony/css-selector": "^7.2|^8.0",
-                "symfony/security-bundle": "^7.2|^8.0",
-                "symfony/twig-bundle": "^7.2|^8.0",
-                "symfony/yaml": "^7.2|^8.0",
-                "symplify/config-transformer": "^12.4",
-                "tomasvotruba/cognitive-complexity": "^1.3"
-            },
-            "suggest": {
-                "symfony/console": "For the About page",
-                "symfony/security-bundle": "For the About and deploy log pages",
-                "symfony/twig-bundle": "For the About and deploy log pages"
-            },
-            "type": "symfony-bundle",
-            "autoload": {
-                "psr-4": {
-                    "KuKu\\SFSystemToolsBundle\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "WTFPL"
-            ],
-            "authors": [
-                {
-                    "name": "Nikolai Plath",
-                    "email": "der.el.kuku@gmail.com"
-                }
-            ],
-            "description": "System tools for Symfony",
-            "support": {
-                "issues": "https://github.com/elkuku/SFSystemToolsBundle/issues",
-                "source": "https://github.com/elkuku/SFSystemToolsBundle/tree/1.7.5"
-            },
-            "time": "2026-12-03T19:14:46+00:00",
-            "published-time": "2026-12-03T19:27:26+00:00"
-        },
-        {
             "name": "elkuku/symfony-utils",
-            "version": "0.9.0",
+            "version": "0.10.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elkuku/symfony-utils.git",
-                "reference": "ce831311a0db6f152a28114c31ffbebe1a0c3d6a"
+                "reference": "647744c8e6e6b99b9d84296c3e6aaeab2df81fbd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elkuku/symfony-utils/zipball/ce831311a0db6f152a28114c31ffbebe1a0c3d6a",
-                "reference": "ce831311a0db6f152a28114c31ffbebe1a0c3d6a",
+                "url": "https://api.github.com/repos/elkuku/symfony-utils/zipball/647744c8e6e6b99b9d84296c3e6aaeab2df81fbd",
+                "reference": "647744c8e6e6b99b9d84296c3e6aaeab2df81fbd",
                 "shasum": ""
             },
             "require": {
@@ -1619,9 +1553,15 @@
                 "doctrine/doctrine-bundle": "<2.5 || >=4.0",
                 "doctrine/orm": "<2.11 || >=3.0 <3.1 || >=4.0",
                 "symfony/browser-kit": "<6.0 || >=9.0",
+                "symfony/config": "<7.2 || >=9.0",
                 "symfony/console": "<6.0 || >=9.0",
-                "symfony/framework-bundle": "<6.0 || >=9.0",
-                "symfony/security-core": "<6.0 || >=9.0"
+                "symfony/dependency-injection": "<7.2 || >=9.0",
+                "symfony/framework-bundle": "<7.2 || >=9.0",
+                "symfony/http-kernel": "<7.2 || >=9.0",
+                "symfony/security-bundle": "<7.2 || >=9.0",
+                "symfony/security-core": "<6.0 || >=9.0",
+                "symfony/twig-bundle": "<7.2 || >=9.0",
+                "symfony/web-profiler-bundle": "<7.2 || >=9.0"
             },
             "require-dev": {
                 "doctrine/doctrine-bundle": "^3.0",
@@ -1632,18 +1572,26 @@
                 "phpunit/phpunit": "^13.0",
                 "symfony/browser-kit": "^8.0",
                 "symfony/console": "^8.0",
+                "symfony/css-selector": "^8.0",
                 "symfony/framework-bundle": "^8.0",
-                "symfony/security-core": "^8.0"
+                "symfony/security-bundle": "^8.0",
+                "symfony/security-core": "^8.0",
+                "symfony/twig-bundle": "^8.0",
+                "symfony/web-profiler-bundle": "^8.0",
+                "symfony/yaml": "^8.0"
             },
             "suggest": {
-                "doctrine/doctrine-bundle": "For UserAdminBaseCommand",
+                "doctrine/doctrine-bundle": "For UserAdminBaseCommand and the database facts of the system pages",
                 "doctrine/orm": "For UserAdminBaseCommand",
                 "symfony/browser-kit": "For ControllerBaseTest",
-                "symfony/console": "For UserAdminBaseCommand",
-                "symfony/framework-bundle": "For ControllerBaseTest",
-                "symfony/security-core": "For UserAdminBaseCommand"
+                "symfony/console": "For UserAdminBaseCommand and the About page",
+                "symfony/framework-bundle": "For the bundle (system info, About and deploy log pages, Git info) and ControllerBaseTest",
+                "symfony/security-bundle": "For the About and deploy log pages",
+                "symfony/security-core": "For UserAdminBaseCommand",
+                "symfony/twig-bundle": "For the About and deploy log pages and the git_commit() Twig function",
+                "symfony/web-profiler-bundle": "For the Git panel of the profiler toolbar"
             },
-            "type": "library",
+            "type": "symfony-bundle",
             "autoload": {
                 "psr-4": {
                     "Elkuku\\SymfonyUtils\\": "src/"
@@ -1659,13 +1607,13 @@
                     "email": "der.el.kuku@gmail.com"
                 }
             ],
-            "description": "Various Symfony Utilities",
+            "description": "Various Symfony Utilities: scripts, maintenance mode, system pages and Git info",
             "support": {
                 "issues": "https://github.com/elkuku/symfony-utils/issues",
-                "source": "https://github.com/elkuku/symfony-utils/tree/0.9.0"
+                "source": "https://github.com/elkuku/symfony-utils/tree/0.10.2"
             },
-            "time": "2026-12-06T16:29:44+00:00",
-            "published-time": "2026-12-06T16:30:58+00:00"
+            "time": "2026-12-06T17:48:52+00:00",
+            "published-time": "2026-12-06T17:48:59+00:00"
         },
         {
             "name": "firebase/php-jwt",

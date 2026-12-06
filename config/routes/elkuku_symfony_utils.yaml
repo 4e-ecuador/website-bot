@@ -1,0 +1,11 @@
+# elkuku/symfony-utils, see https://github.com/elkuku/symfony-utils#bundle
+
+# /system/info/: versions as JSON for monitoring, see config/packages/elkuku_symfony_utils.yaml.
+elkuku_symfony_utils_info:
+  resource: '@ElkukuSymfonyUtilsBundle/config/routes.yaml'
+  prefix: /system/info
+
+# /admin/about and /admin/logview, for admins.
+elkuku_symfony_utils_admin:
+  resource: '@ElkukuSymfonyUtilsBundle/config/routes/admin.yaml'
+  prefix: /admin

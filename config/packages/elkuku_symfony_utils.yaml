@@ -1,0 +1,20 @@
+# elkuku/symfony-utils, see https://github.com/elkuku/symfony-utils#bundle
+elkuku_symfony_utils:
+  # What /system/info/ shows. It is public, so only expose what anyone may see.
+  expose_sf_version: true
+  expose_php_version: true
+  expose_db_version: true     # adds db_platform and db_version, needs Doctrine DBAL
+  expose_last_deploy: true    # adds last_deploy, read from admin.deploy_log
+
+  # The About and deploy log pages, see config/routes/elkuku_symfony_utils.yaml.
+  admin:
+    enabled: true
+    role: ROLE_ADMIN
+    base_template: base.html.twig                         # needs a "title" and a "body" block
+    deploy_log: '%kernel.project_dir%/var/log/deploy.log' # where bin/deploy writes its log
+
+when@test:
+  elkuku_symfony_utils:
+    admin:
+      # Keep the tests away from the real var/log/deploy.log.
+      deploy_log: '%kernel.cache_dir%/deploy.log'

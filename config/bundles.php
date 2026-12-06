@@ -18,6 +18,6 @@ return [
     Knp\Bundle\TimeBundle\KnpTimeBundle::class => ['all' => true],
     Symfony\UX\StimulusBundle\StimulusBundle::class => ['all' => true],
     Symfony\UX\Map\UXMapBundle::class => ['all' => true],
-    KuKu\SFSystemToolsBundle\KuKuSFSystemToolsBundle::class => ['all' => true],
     KuKu\DoctrineMermaidBundle\KuKuDoctrineMermaidBundle::class => ['dev' => true],
+    Elkuku\SymfonyUtils\ElkukuSymfonyUtilsBundle::class => ['all' => true],
 ];

@@ -12,6 +12,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<AgentStat>
@@ -46,7 +47,7 @@ class AgentStatRepository extends ServiceEntityRepository
             ->setParameter('datetime', $statEntry->getDatetime())
             ->andWhere('a.agent = :agent')
             ->setParameter('agent', $statEntry->getAgent())
-            ->orderBy('a.datetime', 'DESC')
+            ->orderBy('a.datetime', SortDirection::Descending)
             ->setMaxResults(1)
             ->getQuery()
             ->getResult();
@@ -66,7 +67,7 @@ class AgentStatRepository extends ServiceEntityRepository
             ->setParameter('startDate', $startDate)
             ->andWhere('a.datetime <= :endDate')
             ->setParameter('endDate', $endDate)
-            ->orderBy('a.datetime', 'ASC')
+            ->orderBy('a.datetime', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
@@ -84,7 +85,7 @@ class AgentStatRepository extends ServiceEntityRepository
             ->setParameter('startDate', $startDate)
             ->andWhere('a.datetime <= :endDate')
             ->setParameter('endDate', $endDate)
-            ->orderBy('a.datetime', 'ASC')
+            ->orderBy('a.datetime', SortDirection::Ascending)
             ->andWhere('a.agent = :agent')
             ->setParameter('agent', $agent)
             ->getQuery()
@@ -211,7 +212,7 @@ class AgentStatRepository extends ServiceEntityRepository
     public function findAllDateDesc(): array
     {
         return $this->createQueryBuilder('a')
-            ->orderBy('a.datetime', 'DESC')
+            ->orderBy('a.datetime', SortDirection::Descending)
             ->getQuery()
             ->getResult();
     }

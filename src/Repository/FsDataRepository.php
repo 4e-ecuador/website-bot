@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\FsData;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<FsData>
@@ -40,7 +41,7 @@ class FsDataRepository extends ServiceEntityRepository
     public function findLatest(): array
     {
         return $this->createQueryBuilder('f')
-            ->orderBy('f.createdAt', 'DESC')
+            ->orderBy('f.createdAt', SortDirection::Descending)
             ->setMaxResults(1)
             ->getQuery()
             ->getResult();

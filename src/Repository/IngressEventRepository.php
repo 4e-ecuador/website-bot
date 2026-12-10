@@ -11,6 +11,7 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<IngressEvent>
@@ -32,7 +33,7 @@ class IngressEventRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('i')
             ->andWhere('i.date_start >= :val')
             ->setParameter('val', new DateTime()->format('Y-m-d)'))
-            ->orderBy('i.id', 'ASC')
+            ->orderBy('i.id', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
@@ -47,7 +48,7 @@ class IngressEventRepository extends ServiceEntityRepository
             ->andWhere('i.type = :type')
             ->setParameter('val', new DateTime()->format('Y-m-d)'))
             ->setParameter('type', 'fs')
-            ->orderBy('i.name', 'ASC')
+            ->orderBy('i.name', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
@@ -62,7 +63,7 @@ class IngressEventRepository extends ServiceEntityRepository
             ->andWhere('i.type = :type')
             ->setParameter('val', new DateTime()->format('Y-m-d)'))
             ->setParameter('type', 'md')
-            ->orderBy('i.name', 'ASC')
+            ->orderBy('i.name', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
@@ -73,7 +74,7 @@ class IngressEventRepository extends ServiceEntityRepository
     public function findAllByDate(): array
     {
         return $this->createQueryBuilder('i')
-            ->orderBy('i.date_start', 'DESC')
+            ->orderBy('i.date_start', SortDirection::Descending)
             ->getQuery()
             ->getResult();
     }

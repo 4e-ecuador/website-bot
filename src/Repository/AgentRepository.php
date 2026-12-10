@@ -11,6 +11,7 @@ use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<Agent>
@@ -85,7 +86,7 @@ class AgentRepository extends ServiceEntityRepository
         $query = $this->createQueryBuilder('a')
             ->andWhere('LOWER(a.nickname) LIKE LOWER(:val)')
             ->setParameter('val', '%'.$agentName.'%')
-            ->orderBy('a.nickname', 'ASC')
+            ->orderBy('a.nickname', SortDirection::Ascending)
             ->setMaxResults(10);
 
         if ([] !== $excludes) {
@@ -139,7 +140,7 @@ class AgentRepository extends ServiceEntityRepository
     public function findAllAlphabetical(): array
     {
         return $this->createQueryBuilder('a')
-            ->orderBy('a.nickname', 'ASC')
+            ->orderBy('a.nickname', SortDirection::Ascending)
             ->getQuery()
             ->execute();
     }

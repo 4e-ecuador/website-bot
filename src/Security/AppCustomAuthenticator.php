@@ -2,8 +2,6 @@
 
 namespace App\Security;
 
-use Override;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -15,24 +13,19 @@ use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
 use Symfony\Component\Security\Http\Util\TargetPathTrait;
-use UnexpectedValueException;
 
+/**
+ * Password-less login for development: signs in as any existing user.
+ *
+ * Only registered on the firewall in the dev and test environments, see config/packages/security.yaml.
+ */
 class AppCustomAuthenticator extends AbstractLoginFormAuthenticator
 {
     use TargetPathTrait;
 
     public function __construct(
         private readonly UrlGeneratorInterface $urlGenerator,
-        #[Autowire(env: 'APP_ENV')]
-        private readonly string $appEnv
     ) {
-    }
-
-    #[Override]
-    public function supports(Request $request): bool
-    {
-        return 'app_login' === $request->attributes->get('_route')
-            && $request->isMethod('POST');
     }
 
     protected function getLoginUrl(Request $request): string
@@ -42,10 +35,6 @@ class AppCustomAuthenticator extends AbstractLoginFormAuthenticator
 
     public function authenticate(Request $request): Passport
     {
-        if (false === in_array($this->appEnv, ['dev', 'test'], true)) {
-            throw new UnexpectedValueException('GTFO!');
-        }
-
         $credentials = $this->getCredentials($request);
 
         return new SelfValidatingPassport(

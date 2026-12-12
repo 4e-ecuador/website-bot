@@ -17,13 +17,12 @@ security:
         main:
             lazy: true
             user_checker_on_refresh: true
-            entry_point: App\Security\AppCustomAuthenticator
+            # Sends anonymous users to the login page, whichever logins the environment offers.
+            entry_point_path: app_login
+            # The password-less AppCustomAuthenticator is added for dev and test below.
             custom_authenticators:
-                - App\Security\AppCustomAuthenticator
                 - App\Security\GoogleIdentityAuthenticator
 
-            form_login:
-                use_referer: true
             logout:
                 path: app_logout
                 enable_csrf: true
@@ -48,3 +47,15 @@ security:
         ROLE_AGENT: ROLE_INTRO_AGENT
         ROLE_EDITOR: ROLE_AGENT
         ROLE_ADMIN: ROLE_EDITOR
+
+when@dev:
+    security:
+        firewalls: &form_login_firewalls
+            main:
+                # Signs in as any existing user without a password: never enable it in prod.
+                custom_authenticators:
+                    - App\Security\AppCustomAuthenticator
+
+when@test:
+    security:
+        firewalls: *form_login_firewalls

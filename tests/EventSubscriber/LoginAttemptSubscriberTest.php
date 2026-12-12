@@ -228,7 +228,6 @@ class LoginAttemptSubscriberTest extends TestCase
         // Must be a real instance (not a stub) so that ::class matches in the match() expression
         $authenticator = new AppCustomAuthenticator(
             $this->createStub(UrlGeneratorInterface::class),
-            'test',
         );
 
         $event = $this->createStub(LoginSuccessEvent::class);

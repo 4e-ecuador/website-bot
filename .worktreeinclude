@@ -1,0 +1,4 @@
+# Git-ignored files that Claude Code copies into new worktrees
+.env.local
+.env.test.local
+.claude/settings.local.json

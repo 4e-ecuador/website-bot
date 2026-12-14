@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(make tests)",
+      "Bash(symfony php vendor/bin/phpunit *)",
+      "Bash(make cs)",
+      "Bash(vendor/bin/phpunit *)",
+      "Bash(symfony php bin/phpunit *)",
+      "Bash(vendor/bin/phpstan *)",
+      "Bash(vendor/bin/rector process --dry-run *)",
+      "Bash(vendor/bin/php-cs-fixer check *)",
+      "Bash(vendor/bin/php-cs-fixer fix *)",
+      "Bash(symfony console debug:*)",
+      "Bash(symfony console lint:*)",
+      "Bash(composer check)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "ask": [
+      "Bash(composer require *)",
+      "Bash(composer remove *)",
+      "Bash(composer update *)",
+      "Bash(composer update)",
+      "Bash(symfony console doctrine:migrations:migrate *)",
+      "Bash(symfony console doctrine:migrations:migrate)",
+      "Bash(symfony console doctrine:schema:*)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git push)",
+      "Bash(bin/deploy *)",
+      "Bash(bin/deploy)"
+    ],
+    "deny": [
+      "Read(./.env.local)",
+      "Read(./.env.*.local)"
+    ]
+  }
+}

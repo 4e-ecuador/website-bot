@@ -48,6 +48,12 @@ composer translate                # Extract translations (en, es, de)
 bin/console app:update:badgedata  # Update medal images and CSS
 ```
 
+## Known Pitfalls
+
+- PHPStan: fix the reported error. Never add entries to the baseline or `@phpstan-ignore` comments to make it pass.
+- Migrations: after `doctrine:migrations:diff`, remove the "Auto-generated Migration" docblock, fill in `getDescription()`, and check that the migration contains only the schema changes of the current task.
+- Run PHP and console commands through `symfony php` and `symfony console`. Plain `php` and `bin/console` don't see the env vars of the Docker containers, so database commands fail.
+
 ## Architecture
 
 ### Layered Structure

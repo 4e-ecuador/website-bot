@@ -115,7 +115,7 @@ class IngressEventControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $client->loginUser($this->getUser());
-        $client->request(Request::METHOD_GET, '/ingress/event/announce');
+        $client->request(Request::METHOD_POST, '/ingress/event/announce', ['_token' => 'csrf-token'], server: ['HTTP_ORIGIN' => 'http://localhost']);
         // Redirects to index (no future FS events in fixtures)
         self::assertResponseRedirects('/ingress/event/');
     }
@@ -124,7 +124,7 @@ class IngressEventControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $client->loginUser($this->getUser());
-        $client->request(Request::METHOD_GET, '/ingress/event/announce-fbm');
+        $client->request(Request::METHOD_POST, '/ingress/event/announce-fbm', ['_token' => 'csrf-token'], server: ['HTTP_ORIGIN' => 'http://localhost']);
         self::assertResponseRedirects('/ingress/event/');
     }
 
@@ -132,7 +132,7 @@ class IngressEventControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $client->loginUser($this->getUser());
-        $client->request(Request::METHOD_GET, '/ingress/event/announce-fbm-token');
+        $client->request(Request::METHOD_POST, '/ingress/event/announce-fbm-token', ['_token' => 'csrf-token'], server: ['HTTP_ORIGIN' => 'http://localhost']);
         self::assertResponseRedirects('/ingress/event/');
     }
 
@@ -202,5 +202,16 @@ class IngressEventControllerTest extends WebTestCase
             '_token' => $token,
         ]);
         self::assertResponseRedirects('/ingress/event/');
+    }
+
+    public function testAnnounceRejectsAMissingCsrfToken(): void
+    {
+        $client = static::createClient();
+        $client->loginUser($this->getUser());
+        $client->request(Request::METHOD_POST, '/ingress/event/announce', server: ['HTTP_ORIGIN' => 'http://localhost']);
+        self::assertResponseRedirects('/ingress/event/');
+
+        $client->followRedirect();
+        self::assertSelectorTextContains('body', 'The page has expired');
     }
 }

@@ -3,6 +3,10 @@
 framework:
     secret: '%env(APP_SECRET)%'
 
+    # The delete forms send _method=DELETE.
+    http_method_override: true
+    allowed_http_method_override: ['DELETE']
+
     # Note that the session will be started ONLY if you read or write from it.
     session:
         isolate_attributes: true

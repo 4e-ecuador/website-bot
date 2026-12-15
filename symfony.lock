@@ -426,7 +426,16 @@
         ]
     },
     "symfony/form": {
-        "version": "v6.0.2"
+        "version": "8.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "8.2",
+            "ref": "3432a58fba173e2c80d9e86b50fdd9598fef1335"
+        },
+        "files": [
+            "config/packages/form.yaml"
+        ]
     },
     "symfony/framework-bundle": {
         "version": "8.2",
@@ -601,7 +610,16 @@
         "version": "v6.0.2"
     },
     "symfony/security-csrf": {
-        "version": "v6.0.1"
+        "version": "8.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "8.2",
+            "ref": "939ab3e95126f02c1d7a481abf72c40f810ea1cb"
+        },
+        "files": [
+            "config/packages/csrf_protection.yaml"
+        ]
     },
     "symfony/security-http": {
         "version": "v6.0.2"

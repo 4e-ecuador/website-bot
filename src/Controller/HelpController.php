@@ -117,11 +117,7 @@ class HelpController extends BaseController
         Request $request,
         Help $help
     ): Response {
-        if ($this->isCsrfTokenValid(
-            'delete'.$help->getId(),
-            (string) $request->request->get('_token')
-        )
-        ) {
+        if ($this->isSubmitTokenValid($request)) {
             $this->entityManager->remove($help);
             $this->entityManager->flush();
 

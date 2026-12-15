@@ -11,7 +11,7 @@
 
     <input type="hidden" name="commenter" value="{{ app.user.id }}">
     <input type="hidden" name="_method" value="POST">
-    <input type="hidden" name="_token" value="{{ csrf_token('addcomment' ~ agent.id) }}">
+    {{ include('_/csrf_token.html.twig') }}
     {{ buttons.ok() }}
 </form>
 

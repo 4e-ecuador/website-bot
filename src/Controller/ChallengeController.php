@@ -113,11 +113,7 @@ class ChallengeController extends BaseController
         Request $request,
         Challenge $challenge
     ): Response {
-        if ($this->isCsrfTokenValid(
-            'delete'.$challenge->getId(),
-            (string) $request->request->get('_token')
-        )
-        ) {
+        if ($this->isSubmitTokenValid($request)) {
             $this->entityManager->remove($challenge);
             $this->entityManager->flush();
         }

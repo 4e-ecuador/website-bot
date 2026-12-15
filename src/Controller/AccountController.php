@@ -115,10 +115,16 @@ class AccountController extends BaseController
         );
     }
 
-    #[Route(path: '/account/tg-disconnect', name: 'tg_disconnect', methods: ['GET'])]
+    #[Route(path: '/account/tg-disconnect', name: 'tg_disconnect', methods: ['POST'])]
     #[IsGranted('ROLE_INTRO_AGENT')]
-    public function telegramDisconnect(): RedirectResponse
+    public function telegramDisconnect(Request $request): RedirectResponse
     {
+        if (!$this->isSubmitTokenValid($request)) {
+            $this->addFlash('danger', $this->translator->trans('The page has expired. Reload it and try again.'));
+
+            return $this->redirectToRoute('app_account');
+        }
+
         $agent = $this->getUser()?->getAgent();
         if (!$agent) {
             throw $this->createAccessDeniedException('not allowed');

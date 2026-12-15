@@ -197,3 +197,4 @@ Migrate: __Migrate
 search.result.agent: "{count, plural,\n    =0    {Ningun agente encontrado}\n    =1    {Un agente encontrado}\n    other {# agentes encontrados}\n}"
 search.result.user: "{count, plural,\n    =0    {Ningun usuario encontrado}\n    =1    {Un usuario encontrado}\n    other {# usuarios encontrados}\n}"
 'C.O.R.E {monthsSubscribed} months': 'C.O.R.E: {monthsSubscribed} meses'
+'The page has expired. Reload it and try again.': 'La página caducó. Recárgala e inténtalo de nuevo.'

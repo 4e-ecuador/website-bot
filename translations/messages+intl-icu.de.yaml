@@ -197,3 +197,4 @@ Migrate: __Migrate
 search.result.agent: __search.result.agent
 search.result.user: __search.result.user
 'C.O.R.E {monthsSubscribed} months': 'C.O.R.E: {monthsSubscribed} Monate'
+'The page has expired. Reload it and try again.': 'Die Seite ist abgelaufen. Lade sie neu und versuche es noch einmal.'

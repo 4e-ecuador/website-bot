@@ -146,11 +146,7 @@ class IngressEventController extends BaseController
         Request $request,
         IngressEvent $ingressEvent
     ): Response {
-        if ($this->isCsrfTokenValid(
-            'delete'.$ingressEvent->getId(),
-            (string) $request->request->get('_token')
-        )
-        ) {
+        if ($this->isSubmitTokenValid($request)) {
             $this->entityManager->remove($ingressEvent);
             $this->entityManager->flush();
         }
@@ -158,10 +154,16 @@ class IngressEventController extends BaseController
         return $this->redirectToRoute('ingress_event_index');
     }
 
-    #[Route(path: '/ingress/event/announce', name: 'ingress_event_announce', methods: ['GET'])]
+    #[Route(path: '/ingress/event/announce', name: 'ingress_event_announce', methods: ['POST'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function announceTg(): RedirectResponse
+    public function announceTg(Request $request): RedirectResponse
     {
+        if (!$this->isSubmitTokenValid($request)) {
+            $this->addFlash('danger', 'The page has expired. Reload it and try again.');
+
+            return $this->redirectToRoute('ingress_event_index');
+        }
+
         $message = $this->notifyEventsMessage
             ->setFirstAnnounce(true)
             ->getText();
@@ -215,10 +217,16 @@ class IngressEventController extends BaseController
         return $count;
     }
 
-    #[Route(path: '/ingress/event/announce-fbm', name: 'ingress_event_announce_fbm', methods: ['GET'])]
+    #[Route(path: '/ingress/event/announce-fbm', name: 'ingress_event_announce_fbm', methods: ['POST'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function announceFbm(): RedirectResponse
+    public function announceFbm(Request $request): RedirectResponse
     {
+        if (!$this->isSubmitTokenValid($request)) {
+            $this->addFlash('danger', 'The page has expired. Reload it and try again.');
+
+            return $this->redirectToRoute('ingress_event_index');
+        }
+
         try {
             $message = $this->notifyEventsMessage
                 ->setFirstAnnounce(true)
@@ -239,10 +247,16 @@ class IngressEventController extends BaseController
         return $this->redirectToRoute('ingress_event_index');
     }
 
-    #[Route(path: '/ingress/event/announce-fbm-token', name: 'ingress_event_announce_fbm_token', methods: ['GET'])]
+    #[Route(path: '/ingress/event/announce-fbm-token', name: 'ingress_event_announce_fbm_token', methods: ['POST'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function announceFbmToken(): RedirectResponse
+    public function announceFbmToken(Request $request): RedirectResponse
     {
+        if (!$this->isSubmitTokenValid($request)) {
+            $this->addFlash('danger', 'The page has expired. Reload it and try again.');
+
+            return $this->redirectToRoute('ingress_event_index');
+        }
+
         try {
             $message = $this->notifyEventsMessage
                 ->setFirstAnnounce(true)

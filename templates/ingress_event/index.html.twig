@@ -5,19 +5,22 @@
 {% block title %}IngressEvent index{% endblock %}
 
 {% block body %}
+    <form id="announce-form" method="post">
+        {{ include('_/csrf_token.html.twig') }}
+    </form>
     <div class="float-end btn-group">
         <a class="btn btn-outline-success" href="{{ path('ingress_event_new') }}" title="{{ 'Create new'|trans }}">
             <span class="oi oi-plus"></span>
         </a>
-        <a class="btn btn-outline-info" href="{{ path('ingress_event_announce') }}">
+        <button type="submit" form="announce-form" formaction="{{ path('ingress_event_announce') }}" class="btn btn-outline-info">
             <span class="oi oi-bullhorn"></span> TG
-        </a>
-        <a class="btn btn-outline-warning" href="{{ path('ingress_event_announce_fbm') }}">
+        </button>
+        <button type="submit" form="announce-form" formaction="{{ path('ingress_event_announce_fbm') }}" class="btn btn-outline-warning">
             <span class="oi oi-bullhorn"></span> FCM
-        </a>
-        <a class="btn btn-outline-warning" href="{{ path('ingress_event_announce_fbm_token') }}">
+        </button>
+        <button type="submit" form="announce-form" formaction="{{ path('ingress_event_announce_fbm_token') }}" class="btn btn-outline-warning">
             <span class="oi oi-bullhorn"></span> FCM Token
-        </a>
+        </button>
     </div>
 
     <h1>Ingress Events</h1>

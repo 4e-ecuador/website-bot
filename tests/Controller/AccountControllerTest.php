@@ -37,7 +37,7 @@ class AccountControllerTest extends WebTestCase
     public function testTelegramDisconnectRequiresAuth(): void
     {
         $client = static::createClient();
-        $client->request(Request::METHOD_GET, '/account/tg-disconnect');
+        $client->request(Request::METHOD_POST, '/account/tg-disconnect', ['_token' => 'csrf-token'], server: ['HTTP_ORIGIN' => 'http://localhost']);
         self::assertResponseRedirects();
     }
 
@@ -45,7 +45,7 @@ class AccountControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $client->loginUser($this->getUser());
-        $client->request(Request::METHOD_GET, '/account/tg-disconnect');
+        $client->request(Request::METHOD_POST, '/account/tg-disconnect', ['_token' => 'csrf-token'], server: ['HTTP_ORIGIN' => 'http://localhost']);
         self::assertResponseRedirects('/account');
     }
 
@@ -71,5 +71,27 @@ class AccountControllerTest extends WebTestCase
         $client->submit($form);
 
         self::assertResponseRedirects();
+    }
+
+    public function testTelegramDisconnectRejectsAForeignOrigin(): void
+    {
+        $client = static::createClient();
+        $em = static::getContainer()->get('doctrine.orm.entity_manager');
+        $agent = $this->getUser()->getAgent();
+        self::assertNotNull($agent);
+        $agent->setTelegramId(123456);
+        $em->flush();
+
+        try {
+            $client->loginUser($this->getUser());
+            $client->request(Request::METHOD_POST, '/account/tg-disconnect', ['_token' => 'csrf-token'], server: ['HTTP_ORIGIN' => 'https://example.com']);
+            self::assertResponseRedirects('/account');
+
+            $client->followRedirect();
+            self::assertSelectorExists('#tg-disconnect-form');
+        } finally {
+            $em->createQuery('UPDATE App\\Entity\\Agent a SET a.telegram_id = NULL WHERE a.id = :id')
+                ->execute(['id' => $agent->getId()]);
+        }
     }
 }

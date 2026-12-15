@@ -156,9 +156,9 @@
             {{ form_row(form.hasNotifyUploadStats, {label_attr: {class: 'switch-custom'}}) }}
             {{ form_row(form.hasNotifyStatsResult, {label_attr: {class: 'switch-custom'}}) }}
             {{ form_row(form.hasNotifyEvents, {label_attr: {class: 'switch-custom'}}) }}
-            <a class="btn btn-outline-warning btn-sm" href="{{ path('tg_disconnect') }}">
+            <button type="submit" form="tg-disconnect-form" class="btn btn-outline-warning btn-sm">
                 {{ 'Disconnect from Telegram - {agent}'|trans({'agent': agent.telegramName}) }}
-            </a>
+            </button>
         {% else %}
             <a class="btn btn-success" href="{{ telegramConnectLink }}" target="_blank">
                 {{ 'Connect to Telegram'|trans }}
@@ -192,4 +192,9 @@
         {{ form_rest(form) }}
         {{ form_end(form) }}
     </div>
+    {% if agent.telegramId %}
+        <form id="tg-disconnect-form" method="post" action="{{ path('tg_disconnect') }}">
+            {{ include('_/csrf_token.html.twig') }}
+        </form>
+    {% endif %}
 {% endblock %}

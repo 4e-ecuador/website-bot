@@ -168,4 +168,27 @@ class EventControllerTest extends WebTestCase
 
         self::assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
     }
+
+    public function testDeleteFormOnTheEditPageDeletesTheEvent(): void
+    {
+        $client = static::createClient();
+        $client->loginUser($this->getUser());
+
+        $em = static::getContainer()->get('doctrine.orm.entity_manager');
+        $event = new Event();
+        $event->setName('ToDeleteEvent')
+            ->setEventType('ap')
+            ->setDateStart(new DateTime())
+            ->setDateEnd(new DateTime());
+        $em->persist($event);
+        $em->flush();
+
+        $id = $event->getId();
+
+        $crawler = $client->request(Request::METHOD_GET, '/event/'.$id.'/edit');
+        $client->submit($crawler->filter('form[action="/event/'.$id.'"]')->form());
+
+        self::assertResponseRedirects('/event/');
+        self::assertNull(static::getContainer()->get('doctrine.orm.entity_manager')->getRepository(Event::class)->find($id));
+    }
 }

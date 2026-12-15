@@ -98,11 +98,7 @@ class TestStatController extends BaseController
         Request $request,
         TestStat $testStat
     ): Response {
-        if ($this->isCsrfTokenValid(
-            'delete'.$testStat->getId(),
-            (string) $request->request->get('_token')
-        )
-        ) {
+        if ($this->isSubmitTokenValid($request)) {
             $this->entityManager->remove($testStat);
             $this->entityManager->flush();
         }

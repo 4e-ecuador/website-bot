@@ -135,11 +135,7 @@ class AgentController extends BaseController
         Request $request,
         Agent $agent
     ): Response {
-        if ($this->isCsrfTokenValid(
-            'delete'.$agent->getId(),
-            (string) $request->request->get('_token')
-        )
-        ) {
+        if ($this->isSubmitTokenValid($request)) {
             $this->entityManager->remove($agent);
             $this->entityManager->flush();
         }
@@ -153,11 +149,7 @@ class AgentController extends BaseController
         Request $request,
         Agent $agent,
     ): JsonResponse {
-        if ($this->isCsrfTokenValid(
-            'addcomment'.$agent->getId(),
-            (string) $request->request->get('_token')
-        )
-        ) {
+        if ($this->isSubmitTokenValid($request)) {
             $commenter = $this->userRepository->findOneBy(
                 ['id' => (int) $request->request->get('commenter')]
             );

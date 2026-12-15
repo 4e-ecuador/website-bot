@@ -126,11 +126,7 @@ class AgentStatController extends BaseController
         Request $request,
         AgentStat $agentStat
     ): Response {
-        if ($this->isCsrfTokenValid(
-            'delete'.$agentStat->getId(),
-            (string) $request->request->get('_token')
-        )
-        ) {
+        if ($this->isSubmitTokenValid($request)) {
             $this->entityManager->remove($agentStat);
             $this->entityManager->flush();
         }

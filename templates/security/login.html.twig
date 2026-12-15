@@ -53,7 +53,7 @@
                                        aria-label="e-mail" value="{{ last_username }}" required>
                                 <button type="submit" class="btn btn-outline-success">Sign in</button>
                             </div>
-                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('login') }}">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}" data-controller="csrf-protection">
                         </form>
                     </div>
                 </div>

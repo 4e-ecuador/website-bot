@@ -40,7 +40,7 @@ class AppCustomAuthenticator extends AbstractLoginFormAuthenticator
         return new SelfValidatingPassport(
             new UserBadge($credentials['email']),
             [
-                new CsrfTokenBadge('login', $credentials['csrf_token']),
+                new CsrfTokenBadge('authenticate', $credentials['csrf_token']),
                 new RememberMeBadge(),
             ]
         );

@@ -390,7 +390,9 @@ class StatsController extends BaseController
         }
 
         $csv = $request->request->getString('csv');
-        if ('' !== $csv) {
+        if ('' !== $csv && !$this->isSubmitTokenValid($request)) {
+            $this->addFlash('danger', $this->translator->trans('The page has expired. Reload it and try again.'));
+        } elseif ('' !== $csv) {
             $result = $this->handleCsvImport(
                 $csv,
                 $agent,

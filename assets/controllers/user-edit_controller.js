@@ -1,5 +1,7 @@
 import { Controller } from '@hotwired/stimulus'
 
+import { csrfHeaders } from '../js/helper/csrf.js'
+
 import SlimSelect from 'slim-select'
 import 'slim-select/dist/slimselect.min.css'
 
@@ -25,7 +27,7 @@ export default class extends Controller {
         this.resultContainerTarget.innerText = 'Sending email...'
 
         try {
-            const response = await fetch(this.sendMailUrlValue)
+            const response = await fetch(this.sendMailUrlValue, { method: 'POST', headers: csrfHeaders() })
 
             if (response.ok) {
                 this.resultContainerTarget.innerText = await response.text()

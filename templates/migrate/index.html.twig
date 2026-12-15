@@ -28,7 +28,7 @@
             <h2>Import</h2>
             <form action="{{ path('app_migrate_upload') }}" method="post" enctype="multipart/form-data">
 
-                <input type="hidden" name="token" value="{{ csrf_token('app_migrate_upload') }}" />
+                {{ include('_/csrf_token.html.twig') }}
 
                 <div>
                     <label for="csvfile">CSV file to upload:</label>

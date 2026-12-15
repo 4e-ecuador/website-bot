@@ -133,11 +133,7 @@ class CommentController extends BaseController
         Request $request,
         Comment $comment
     ): Response {
-        if ($this->isCsrfTokenValid(
-            'delete'.$comment->getId(),
-            (string) $request->request->get('_token')
-        )
-        ) {
+        if ($this->isSubmitTokenValid($request)) {
             $this->entityManager->remove($comment);
             $this->entityManager->flush();
         }

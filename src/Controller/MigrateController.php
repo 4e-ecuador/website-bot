@@ -27,9 +27,7 @@ class MigrateController extends BaseController
     #[Route('/migrate/upload', name: 'app_migrate_upload')]
     public function upload(Request $request): Response
     {
-        $token = $request->request->getString('token') ?: null;
-
-        if (!$this->isCsrfTokenValid('app_migrate_upload', $token)) {
+        if (!$this->isSubmitTokenValid($request)) {
             return new Response(
                 'Operation not allowed',
                 Response::HTTP_BAD_REQUEST,

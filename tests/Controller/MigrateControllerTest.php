@@ -42,7 +42,7 @@ class MigrateControllerTest extends WebTestCase
         $client = static::createClient();
         $client->loginUser($this->getUser());
         $client->request(Request::METHOD_POST, '/migrate/upload', [
-            'token' => 'invalid',
+            '_token' => 'invalid',
         ]);
         self::assertResponseStatusCodeSame(400);
     }
@@ -54,7 +54,7 @@ class MigrateControllerTest extends WebTestCase
 
         // With invalid token → 400 Bad Request (checked first)
         $client->request(Request::METHOD_POST, '/migrate/upload', [
-            'token' => '',
+            '_token' => '',
         ]);
         self::assertResponseStatusCodeSame(400);
     }

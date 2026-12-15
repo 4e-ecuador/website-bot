@@ -78,8 +78,9 @@ class StatImportControllerTest extends WebTestCase
         $client->loginUser($this->getAgentUser());
 
         $client->request(Request::METHOD_POST, '/stats/stat-import', [
+            '_token' => 'csrf-token',
             'csv' => $this->buildCsv(['date' => '1998-01-15']),
-        ]);
+        ], server: ['HTTP_ORIGIN' => 'http://localhost']);
 
         self::assertResponseIsSuccessful();
         self::assertSelectorNotExists('.alert.alert-danger.alert-dismissible');
@@ -100,11 +101,11 @@ class StatImportControllerTest extends WebTestCase
 
         $csv = $this->buildCsv(['date' => '1997-06-20']);
 
-        $client->request(Request::METHOD_POST, '/stats/stat-import', ['csv' => $csv]);
+        $client->request(Request::METHOD_POST, '/stats/stat-import', ['_token' => 'csrf-token', 'csv' => $csv], server: ['HTTP_ORIGIN' => 'http://localhost']);
         self::assertResponseIsSuccessful();
         self::assertSelectorNotExists('.alert.alert-danger.alert-dismissible');
 
-        $client->request(Request::METHOD_POST, '/stats/stat-import', ['csv' => $csv]);
+        $client->request(Request::METHOD_POST, '/stats/stat-import', ['_token' => 'csrf-token', 'csv' => $csv], server: ['HTTP_ORIGIN' => 'http://localhost']);
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('.alert.alert-danger.alert-dismissible');
     }
@@ -115,8 +116,9 @@ class StatImportControllerTest extends WebTestCase
         $client->loginUser($this->getAgentUser());
 
         $client->request(Request::METHOD_POST, '/stats/stat-import', [
+            '_token' => 'csrf-token',
             'csv' => 'this is not valid csv data',
-        ]);
+        ], server: ['HTTP_ORIGIN' => 'http://localhost']);
 
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('.alert.alert-danger.alert-dismissible');
@@ -128,8 +130,9 @@ class StatImportControllerTest extends WebTestCase
         $client->loginUser($this->getAgentUser());
 
         $client->request(Request::METHOD_POST, '/stats/stat-import', [
+            '_token' => 'csrf-token',
             'csv' => $this->buildCsv(['span' => 'DAILY']),
-        ]);
+        ], server: ['HTTP_ORIGIN' => 'http://localhost']);
 
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('.alert.alert-danger.alert-dismissible');
@@ -144,5 +147,25 @@ class StatImportControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('textarea[name="csv"]');
+    }
+
+    public function testStatImportRejectsAMissingCsrfToken(): void
+    {
+        $client = static::createClient();
+        $client->loginUser($this->getAgentUser());
+
+        $client->request(Request::METHOD_POST, '/stats/stat-import', [
+            'csv' => $this->buildCsv(['date' => '1998-01-16']),
+        ], server: ['HTTP_ORIGIN' => 'http://localhost']);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('.alert.alert-danger.alert-dismissible');
+
+        $stat = static::getContainer()
+            ->get('doctrine.orm.entity_manager')
+            ->getRepository(AgentStat::class)
+            ->findOneBy(['datetime' => new DateTime('1998-01-16 00:00:00')]);
+
+        self::assertNull($stat);
     }
 }

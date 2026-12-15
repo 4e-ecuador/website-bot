@@ -120,11 +120,7 @@ class EventController extends BaseController
         Request $request,
         Event $event
     ): Response {
-        if ($this->isCsrfTokenValid(
-            'delete'.$event->getId(),
-            (string) $request->request->get('_token')
-        )
-        ) {
+        if ($this->isSubmitTokenValid($request)) {
             $this->entityManager->remove($event);
             $this->entityManager->flush();
         }

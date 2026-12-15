@@ -217,11 +217,7 @@ class UserController extends BaseController
         Request $request,
         User $user
     ): Response {
-        if ($this->isCsrfTokenValid(
-            'delete'.$user->getId(),
-            (string) $request->request->get('_token')
-        )
-        ) {
+        if ($this->isSubmitTokenValid($request)) {
             $this->entityManager->remove($user);
             $this->entityManager->flush();
         }

@@ -92,11 +92,7 @@ class MapGroupController extends BaseController
         Request $request,
         MapGroup $mapGroup
     ): Response {
-        if ($this->isCsrfTokenValid(
-            'delete'.$mapGroup->getId(),
-            (string) $request->request->get('_token')
-        )
-        ) {
+        if ($this->isSubmitTokenValid($request)) {
             $this->entityManager->remove($mapGroup);
             $this->entityManager->flush();
         }

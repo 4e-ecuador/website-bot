@@ -23,7 +23,7 @@ class MailControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $user = $this->getAdminUser();
-        $client->request(Request::METHOD_GET, '/mailer/send-confirmation-mail/'.$user->getId());
+        $client->request(Request::METHOD_POST, '/mailer/send-confirmation-mail/'.$user->getId(), ['_token' => 'csrf-token'], server: ['HTTP_ORIGIN' => 'http://localhost']);
         self::assertResponseRedirects();
     }
 
@@ -32,7 +32,17 @@ class MailControllerTest extends WebTestCase
         $client = static::createClient();
         $user = $this->getAdminUser();
         $client->loginUser($user);
-        $client->request(Request::METHOD_GET, '/mailer/send-confirmation-mail/'.$user->getId());
+        $client->request(Request::METHOD_POST, '/mailer/send-confirmation-mail/'.$user->getId(), ['_token' => 'csrf-token'], server: ['HTTP_ORIGIN' => 'http://localhost']);
         self::assertResponseIsSuccessful();
+    }
+
+    public function testSendConfirmationMailRejectsAMissingCsrfToken(): void
+    {
+        $client = static::createClient();
+        $user = $this->getAdminUser();
+        $client->loginUser($user);
+        $client->request(Request::METHOD_POST, '/mailer/send-confirmation-mail/'.$user->getId(), server: ['HTTP_ORIGIN' => 'http://localhost']);
+        self::assertResponseStatusCodeSame(403);
+        self::assertEmailCount(0);
     }
 }

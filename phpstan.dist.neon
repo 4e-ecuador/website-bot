@@ -14,9 +14,17 @@ parameters:
 	doctrine:
 		objectManagerLoader: tests/object-manager.php
 	editorUrl: 'phpstorm://open?file=%%file%%&line=%%line%%'
-	cognitive_complexity:
-		class: 50
-		function: 8
+	# The extension installer turns on all rule sets, only "complexity" is used.
+	symplify:
+		naming: false
+		configurable: false
+		static: false
+		modern: false
+		symfony: false
+		symfonyConfig: false
+		doctrine: false
+		collections: false
+		phpunit: false
 
 includes:
 	- phpstan-baseline.neon

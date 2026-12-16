@@ -80,7 +80,7 @@ Controller → Service → Repository → Entity
 
 - **PHPStan level 7** with Symfony and Doctrine extensions; `tests/object-manager.php` lets it validate DQL against the entity mapping
 - **Rector** for code modernization: PHP sets follow the PHP version in `composer.json`, plus Symfony, Doctrine, PHPUnit and Twig sets from the installed versions
-- **Cognitive complexity limits**: 50 per class, 8 per function
+- **Complexity rules**: the `complexity` rule set of `symplify/phpstan-rules`; its other rule sets are turned off in `phpstan.dist.neon`
 
 ## External Integrations
 

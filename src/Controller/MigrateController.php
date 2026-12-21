@@ -31,7 +31,7 @@ class MigrateController extends BaseController
             return new Response(
                 'Operation not allowed',
                 Response::HTTP_BAD_REQUEST,
-                ['content-type' => 'text/plain']
+                ['Content-Type' => 'text/plain']
             );
         }
 
@@ -41,7 +41,7 @@ class MigrateController extends BaseController
             return new Response(
                 'No file specified',
                 Response::HTTP_UNPROCESSABLE_ENTITY,
-                ['content-type' => 'text/plain']
+                ['Content-Type' => 'text/plain']
             );
         }
 
@@ -69,7 +69,7 @@ class MigrateController extends BaseController
         return new Response(
             'File uploaded',
             Response::HTTP_OK,
-            ['content-type' => 'text/plain']
+            ['Content-Type' => 'text/plain']
         );
     }
 
@@ -106,9 +106,9 @@ class MigrateController extends BaseController
             throw new UnexpectedValueException('No agent found for current user');
         }
 
-        $response = new Response($exporter->export($agent), Response::HTTP_OK, ['content-type' => 'text/csv; charset=utf-8']);
+        $response = new Response($exporter->export($agent), Response::HTTP_OK, ['Content-Type' => 'text/csv; charset=utf-8']);
         // Agent names are ASCII: no UTF-8 file name needed
-        $response->headers->set('content-disposition', HeaderUtils::makeDisposition(
+        $response->headers->set('Content-Disposition', HeaderUtils::makeDisposition(
             HeaderUtils::DISPOSITION_ATTACHMENT,
             sprintf('agent-stats-%s.csv', $agent->getNickname())
         ));
@@ -127,7 +127,7 @@ class MigrateController extends BaseController
         // Objects for empty groups too, as they are stored
         $response = new JsonResponse($exporter->export($agent), Response::HTTP_OK, [], false);
         $response->setEncodingOptions(JSON_FORCE_OBJECT | JSON_PRETTY_PRINT);
-        $response->headers->set('content-disposition', HeaderUtils::makeDisposition(
+        $response->headers->set('Content-Disposition', HeaderUtils::makeDisposition(
             HeaderUtils::DISPOSITION_ATTACHMENT,
             sprintf('agent-custom-medals-%s.json', $agent->getNickname())
         ));

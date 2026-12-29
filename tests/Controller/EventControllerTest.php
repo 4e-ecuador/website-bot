@@ -91,7 +91,7 @@ class EventControllerTest extends WebTestCase
     protected function tearDown(): void
     {
         $em = static::getContainer()->get('doctrine.orm.entity_manager');
-        $em->createQuery("DELETE FROM App\\Entity\\Event e WHERE e.name IN ('FormSubmissionEvent', 'EditSubmissionEvent', 'ToDeleteEvent')")->execute();
+        $em->createQuery('DELETE FROM '.Event::class." e WHERE e.name IN ('FormSubmissionEvent', 'EditSubmissionEvent', 'ToDeleteEvent')")->execute();
         parent::tearDown();
     }
 

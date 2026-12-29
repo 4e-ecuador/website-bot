@@ -93,7 +93,7 @@ class MigrateController extends BaseController
                 'datetime' => $stat->setDatetime(
                     new DateTime($item[$index])
                 ),
-                default => $stat->$method($item[$index]),
+                default => $stat->{$method}($item[$index]),
             };
         }
     }

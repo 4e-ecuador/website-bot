@@ -50,7 +50,7 @@ class StatImportCoreSubscriptionBrowserTest extends PantherTestCase
     {
         if ([] !== $this->seededDatetimes) {
             self::getContainer()->get('doctrine.orm.entity_manager')
-                ->createQuery('DELETE FROM App\Entity\AgentStat s WHERE s.datetime IN (:dates)')
+                ->createQuery('DELETE FROM '.AgentStat::class.' s WHERE s.datetime IN (:dates)')
                 ->setParameter('dates', $this->seededDatetimes)
                 ->execute();
         }

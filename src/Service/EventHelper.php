@@ -107,7 +107,7 @@ class EventHelper
             throw new UnexpectedValueException('Unknown event type: '.$event->getEventType());
         }
 
-        return $current->$methodName() - $previous->$methodName();
+        return $current->{$methodName}() - $previous->{$methodName}();
     }
 
     /**

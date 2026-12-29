@@ -2,6 +2,7 @@
 
 namespace App\Tests\Controller;
 
+use App\Entity\Agent;
 use App\Entity\User;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -90,7 +91,7 @@ class AccountControllerTest extends WebTestCase
             $client->followRedirect();
             self::assertSelectorExists('#tg-disconnect-form');
         } finally {
-            $em->createQuery('UPDATE App\\Entity\\Agent a SET a.telegram_id = NULL WHERE a.id = :id')
+            $em->createQuery('UPDATE '.Agent::class.' a SET a.telegram_id = NULL WHERE a.id = :id')
                 ->execute(['id' => $agent->getId()]);
         }
     }

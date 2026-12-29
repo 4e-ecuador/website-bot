@@ -51,14 +51,14 @@ class RecursionMessage extends AbstractCustomMessage
         return $message;
     }
 
-    public function setAgent(Agent $agent): RecursionMessage
+    public function setAgent(Agent $agent): self
     {
         $this->agent = $agent;
 
         return $this;
     }
 
-    public function setRecursions(int $recursions): RecursionMessage
+    public function setRecursions(int $recursions): self
     {
         $this->recursions = $recursions;
 

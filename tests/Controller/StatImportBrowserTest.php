@@ -2,6 +2,7 @@
 
 namespace App\Tests\Controller;
 
+use App\Entity\AgentStat;
 use App\Entity\User;
 use Symfony\Component\BrowserKit\Cookie;
 use Symfony\Component\Panther\Client;
@@ -37,7 +38,7 @@ class StatImportBrowserTest extends PantherTestCase
     {
         $em = self::getContainer()->get('doctrine.orm.entity_manager');
         $em->createQuery(
-            'DELETE FROM App\Entity\AgentStat s WHERE s.datetime = :datetime'
+            'DELETE FROM '.AgentStat::class.' s WHERE s.datetime = :datetime'
         )->setParameter('datetime', $this->csvDatetime())->execute();
         parent::tearDown();
     }

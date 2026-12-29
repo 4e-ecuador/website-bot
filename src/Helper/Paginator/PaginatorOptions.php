@@ -31,7 +31,7 @@ class PaginatorOptions
      */
     private array $criteria = [];
 
-    public function setPage(int $page): PaginatorOptions
+    public function setPage(int $page): self
     {
         $this->page = $page;
 
@@ -43,7 +43,7 @@ class PaginatorOptions
         return $this->page;
     }
 
-    public function setOrder(string $order): PaginatorOptions
+    public function setOrder(string $order): self
     {
         $this->order = $order;
 
@@ -55,7 +55,7 @@ class PaginatorOptions
         return $this->order;
     }
 
-    public function setOrderDir(string $orderDir): PaginatorOptions
+    public function setOrderDir(string $orderDir): self
     {
         $dirs = ['ASC', 'DESC'];
         $dir = strtoupper($orderDir);
@@ -77,7 +77,7 @@ class PaginatorOptions
     /**
      * @param array<string> $criteria
      */
-    public function setCriteria(array $criteria): PaginatorOptions
+    public function setCriteria(array $criteria): self
     {
         $this->criteria = $criteria;
 
@@ -92,7 +92,7 @@ class PaginatorOptions
         return $this->criteria;
     }
 
-    public function setMaxPages(int $maxPages): PaginatorOptions
+    public function setMaxPages(int $maxPages): self
     {
         $this->maxPages = $maxPages;
 
@@ -104,7 +104,7 @@ class PaginatorOptions
         return $this->maxPages;
     }
 
-    public function setLimit(int $limit): PaginatorOptions
+    public function setLimit(int $limit): self
     {
         $this->limit = $limit ?: 10;
 

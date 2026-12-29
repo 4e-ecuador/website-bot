@@ -147,9 +147,9 @@ class Agent implements Stringable
         return $this->nickname;
     }
 
-    public function __sleep(): array
+    public function __serialize(): array
     {
-        return ['id'];
+        return ['id' => $this->id];
     }
 
     /**

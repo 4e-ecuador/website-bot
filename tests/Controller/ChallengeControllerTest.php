@@ -90,7 +90,7 @@ class ChallengeControllerTest extends WebTestCase
     protected function tearDown(): void
     {
         $em = static::getContainer()->get('doctrine.orm.entity_manager');
-        $em->createQuery("DELETE FROM App\\Entity\\Challenge c WHERE c.name IN ('FormSubmissionChallenge', 'EditSubmissionChallenge', 'ToDeleteChallenge')")->execute();
+        $em->createQuery('DELETE FROM '.Challenge::class." c WHERE c.name IN ('FormSubmissionChallenge', 'EditSubmissionChallenge', 'ToDeleteChallenge')")->execute();
         parent::tearDown();
     }
 

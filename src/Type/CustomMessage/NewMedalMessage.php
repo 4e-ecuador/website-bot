@@ -76,14 +76,14 @@ class NewMedalMessage extends AbstractCustomMessage
     /**
      * @param array<string, int> $medalUps
      */
-    public function setMedalUps(array $medalUps): NewMedalMessage
+    public function setMedalUps(array $medalUps): self
     {
         $this->medalUps = $medalUps;
 
         return $this;
     }
 
-    public function setAgent(Agent $agent): NewMedalMessage
+    public function setAgent(Agent $agent): self
     {
         $this->agent = $agent;
 

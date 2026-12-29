@@ -73,11 +73,11 @@ class LeaderBoardService
             }
 
             $methodName = 'get'.str_replace('_', '', $property);
-            if ($agentEntry->$methodName()) {
+            if ($agentEntry->{$methodName}()) {
                 $boardEntries[$property][] = new BoardEntry(
                     $agent,
                     $user,
-                    $agentEntry->$methodName()
+                    $agentEntry->{$methodName}()
                 );
             }
         }

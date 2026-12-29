@@ -45,21 +45,21 @@ class NicknameMismatchMessage extends AbstractCustomMessage
         return $message;
     }
 
-    public function setUser(User $user): NicknameMismatchMessage
+    public function setUser(User $user): self
     {
         $this->user = $user;
 
         return $this;
     }
 
-    public function setAgent(Agent $agent): NicknameMismatchMessage
+    public function setAgent(Agent $agent): self
     {
         $this->agent = $agent;
 
         return $this;
     }
 
-    public function setStatEntry(AgentStat $statEntry): NicknameMismatchMessage
+    public function setStatEntry(AgentStat $statEntry): self
     {
         $this->statEntry = $statEntry;
 

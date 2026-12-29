@@ -22,7 +22,7 @@ class EventHelperSpanTest extends KernelTestCase
         $tz = new DateTimeZone('UTC');
 
         // Clear all events so counts are predictable (tearDown restores fixture event)
-        $em->createQuery('DELETE FROM App\Entity\Event')->execute();
+        $em->createQuery('DELETE FROM '.Event::class)->execute();
 
         $past = new Event()
             ->setName('PastEvent')

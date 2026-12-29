@@ -72,21 +72,21 @@ class LevelUpMessage extends AbstractCustomMessage
         return $message;
     }
 
-    public function setAgent(Agent $agent): LevelUpMessage
+    public function setAgent(Agent $agent): self
     {
         $this->agent = $agent;
 
         return $this;
     }
 
-    public function setLevel(int $level): LevelUpMessage
+    public function setLevel(int $level): self
     {
         $this->level = $level;
 
         return $this;
     }
 
-    public function setRecursions(int $recursions): LevelUpMessage
+    public function setRecursions(int $recursions): self
     {
         $this->recursions = $recursions;
 

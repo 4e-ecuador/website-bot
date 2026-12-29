@@ -22,7 +22,7 @@ class NewUserMessage extends AbstractCustomMessage
         ];
     }
 
-    public function setUser(User $user): NewUserMessage
+    public function setUser(User $user): self
     {
         $this->user = $user;
 

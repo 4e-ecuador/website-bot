@@ -255,7 +255,7 @@ class StatsImporter
         foreach ($values as $vName => $value) {
             $methodName = $this->getMethodName($vName);
             if (method_exists($statEntry, $methodName)) {
-                $statEntry->$methodName($value);
+                $statEntry->{$methodName}($value);
             } else {
                 throw new UnexpectedValueException('Method not found: '.$methodName);
             }

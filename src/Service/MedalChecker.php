@@ -558,7 +558,7 @@ class MedalChecker
             return null;
         }
 
-        $level = $this->getMedalLevel($name, $agentStat->$methodName() ?: 0);
+        $level = $this->getMedalLevel($name, $agentStat->{$methodName}() ?: 0);
 
         if (0 === $level && in_array($name, $this->discontinuedMedals, true)) {
             return null;
@@ -629,11 +629,11 @@ class MedalChecker
                 $methodName = $this->getGetterMethodName($name);
                 $currentDouble = $this->getDoubleValue(
                     $name,
-                    $currentEntry->$methodName()
+                    $currentEntry->{$methodName}()
                 );
                 $previousDouble = $this->getDoubleValue(
                     $name,
-                    $previousEntry->$methodName()
+                    $previousEntry->{$methodName}()
                 );
                 if ($currentDouble > $previousDouble && $currentDouble > 1) {
                     // DOUBLE!

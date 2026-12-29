@@ -113,10 +113,10 @@ class AgentTest extends TestCase
         self::assertNull($comment->getAgent());
     }
 
-    public function testSleep(): void
+    public function testSerializesOnlyTheId(): void
     {
         $agent = new Agent();
 
-        self::assertSame(['id'], $agent->__sleep());
+        self::assertSame(['id' => null], $agent->__serialize());
     }
 }

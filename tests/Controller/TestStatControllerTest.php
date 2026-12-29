@@ -89,7 +89,7 @@ class TestStatControllerTest extends WebTestCase
     protected function tearDown(): void
     {
         $em = static::getContainer()->get('doctrine.orm.entity_manager');
-        $em->createQuery("DELETE FROM App\\Entity\\TestStat t WHERE t.csv IN ('test csv data', 'to-edit-csv', 'updated csv data', 'to-delete-csv')")->execute();
+        $em->createQuery('DELETE FROM '.TestStat::class." t WHERE t.csv IN ('test csv data', 'to-edit-csv', 'updated csv data', 'to-delete-csv')")->execute();
         parent::tearDown();
     }
 

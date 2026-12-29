@@ -98,7 +98,7 @@ class NotifyEventsMessage extends AbstractCustomMessage
         return $links;
     }
 
-    public function setFirstAnnounce(bool $firstAnnounce): NotifyEventsMessage
+    public function setFirstAnnounce(bool $firstAnnounce): self
     {
         $this->firstAnnounce = $firstAnnounce;
 

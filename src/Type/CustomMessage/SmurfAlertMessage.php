@@ -43,21 +43,21 @@ class SmurfAlertMessage extends AbstractCustomMessage
         return $message;
     }
 
-    public function setUser(User $user): SmurfAlertMessage
+    public function setUser(User $user): self
     {
         $this->user = $user;
 
         return $this;
     }
 
-    public function setAgent(Agent $agent): SmurfAlertMessage
+    public function setAgent(Agent $agent): self
     {
         $this->agent = $agent;
 
         return $this;
     }
 
-    public function setStatEntry(AgentStat $statEntry): SmurfAlertMessage
+    public function setStatEntry(AgentStat $statEntry): self
     {
         $this->statEntry = $statEntry;
 
@@ -66,7 +66,7 @@ class SmurfAlertMessage extends AbstractCustomMessage
 
     public function setAnnounceAdminCc(
         string $announceAdminCc
-    ): SmurfAlertMessage {
+    ): self {
         $this->announceAdminCc = $announceAdminCc;
 
         return $this;

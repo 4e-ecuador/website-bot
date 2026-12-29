@@ -511,7 +511,7 @@ class AgentStat implements ArrayAccess
             implode('', array_map(ucfirst(...), explode('-', (string) $offset)))
         );
 
-        return $this->$offset;
+        return $this->{$offset};
     }
 
     /**
@@ -539,12 +539,12 @@ class AgentStat implements ArrayAccess
     /**
      * @return array<string, int>
      */
-    public function computeDiff(AgentStat $previous): array
+    public function computeDiff(self $previous): array
     {
         $diff = [];
 
         foreach ($this->findProperties() as $property) {
-            if ($this->$property <= $previous->$property) {
+            if ($this->{$property} <= $previous->{$property}) {
                 continue;
             }
 
@@ -559,7 +559,7 @@ class AgentStat implements ArrayAccess
                 continue;
             }
 
-            $diff[$property] = $this->$property - $previous->$property;
+            $diff[$property] = $this->{$property} - $previous->{$property};
         }
 
         return $diff;

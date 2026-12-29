@@ -1,0 +1,53 @@
+name: JavaScript Security Audit
+
+on:
+    # Every Monday at 12:20 UTC. Scheduled runs only trigger from the default branch.
+    schedule:
+        - cron: '20 12 * * 1'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    importmap-audit:
+        name: Importmap Audit
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            # Checks the versions in importmap.php against the GitHub advisory database, like
+            # "bin/console importmap:audit", but with a token: without one, runners often hit the
+            # API rate limit. Also covers malware advisories. No dependencies are installed.
+            - name: Audit the importmap packages
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  php -r '
+                      foreach (require "./importmap.php" as $name => $entry) {
+                          if (!isset($entry["version"])) {
+                              continue;
+                          }
+                          preg_match("#^(@[^/]+/)?[^/]+#", $entry["package_specifier"] ?? $name, $match);
+                          echo $match[0], "@", $entry["version"], "\n";
+                      }
+                  ' | sort -u > "$RUNNER_TEMP/packages.txt"
+                  echo "Checking $(wc -l < "$RUNNER_TEMP/packages.txt") packages"
+                  test -s "$RUNNER_TEMP/packages.txt"
+
+                  for type in reviewed malware; do
+                      gh api --method GET --paginate advisories \
+                          -f ecosystem=npm -f type="$type" -f per_page=100 \
+                          -f affects="$(paste -sd, "$RUNNER_TEMP/packages.txt")" \
+                          --jq '.[] | select(.withdrawn_at == null)
+                              | "\(.severity): \([.vulnerabilities[].package.name] | unique | join(", ")): \(.summary) \(.html_url)"'
+                  done > "$RUNNER_TEMP/advisories.txt"
+
+                  if [ -s "$RUNNER_TEMP/advisories.txt" ]; then
+                      cat "$RUNNER_TEMP/advisories.txt"
+                      echo "::error::Security advisories found for packages in importmap.php"
+                      exit 1
+                  fi
+                  echo "No security advisories found."

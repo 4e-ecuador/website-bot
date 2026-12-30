@@ -388,13 +388,18 @@ class UpdateBadgedataCommandTest extends TestCase
         $item->id = 'id456';
         $item->expand = (object) ['category' => (object) ['title' => 'Tiered Medals']];
 
-        [$changed, $badges] = $method->invoke($this->command, $item);
+        $result = $method->invoke($this->command, $item);
 
+        self::assertIsArray($result);
+        [$changed, $badges] = $result;
         self::assertFalse($changed);
+        self::assertIsArray($badges);
         self::assertCount(1, $badges);
-        self::assertSame('badge_explorer', $badges[0]->code);
-        self::assertSame('Explorer', $badges[0]->title);
-        self::assertSame('An explorer badge', $badges[0]->description);
+        self::assertIsObject($badges[0]);
+        self::assertSame(
+            ['code' => 'badge_explorer', 'title' => 'Explorer', 'description' => 'An explorer badge'],
+            array_intersect_key(get_object_vars($badges[0]), ['code' => 1, 'title' => 1, 'description' => 1])
+        );
     }
 
     public function testProcessItemVerbose(): void

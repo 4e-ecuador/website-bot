@@ -263,7 +263,7 @@ class MedalCheckerTest extends KernelTestCase
 
         // Every anomaly season's description says so, and no other anomaly's
         foreach ($this->medalChecker->getCustomMedalGroups()['anomaly'] as $medal => $tiers) {
-            $tier = is_array($tiers) ? (string) ($tiers[0] ?? '') : '';
+            $tier = is_array($tiers) ? ($tiers[0] ?? '') : '';
             $description = $this->medalChecker->getBadgeData($this->medalChecker->getBadgeName('anomaly', (string) $medal, $tier))->description;
             self::assertSame(
                 in_array($medal, MedalChecker::ANOMALY_SEASONS, true),

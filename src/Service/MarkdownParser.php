@@ -37,7 +37,7 @@ class MarkdownParser extends MarkdownExtra
      */
     private function replaceAgentName(string $text): string
     {
-        return preg_replace_callback(
+        return (string) preg_replace_callback(
             '/@([a-zA-Z0-9]+)/',
             function (array $agentName): string {
                 $agent = $this->agentRepository->findOneByNickName(
@@ -55,14 +55,14 @@ class MarkdownParser extends MarkdownExtra
 
                 $linkText = sprintf(
                     '<img src="/images/logos/%s.svg" style="height: 32px" alt="logo"/> %s',
-                    $agent->getFaction()->getName(),
+                    $agent->getFaction()?->getName() ?? '',
                     $agentName[0]
                 );
 
                 return sprintf(
                     '<a href="%s" class="%s">%s</a>',
                     $url,
-                    $agent->getFaction()->getName(),
+                    $agent->getFaction()?->getName() ?? '',
                     $linkText
                 );
             },
@@ -88,6 +88,6 @@ class MarkdownParser extends MarkdownExtra
 
         $result = $doc->saveHTML();
 
-        return $result ?: $text;
+        return false === $result || '' === $result ? $text : $result;
     }
 }

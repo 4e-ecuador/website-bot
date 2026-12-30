@@ -75,7 +75,9 @@ declare(strict_types=1);
     $clientIp = $_SERVER['REMOTE_ADDR'] ?? null;
 
     if (\is_string($clientIp) && '' !== $clientIp) {
-        foreach (\file($lockFile, \FILE_IGNORE_NEW_LINES) ?: [] as $line) {
+        $lines = \file($lockFile, \FILE_IGNORE_NEW_LINES);
+
+        foreach (false === $lines ? [] : $lines as $line) {
             $rule = \trim($line);
 
             if ('' !== $rule && !\str_starts_with($rule, '#') && $ipMatches($clientIp, $rule)) {

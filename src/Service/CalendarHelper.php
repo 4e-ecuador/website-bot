@@ -24,7 +24,6 @@ class CalendarHelper
      */
     public function getEvents(?DateTime $date = null): array
     {
-        $date ?: new DateTime('midnight', $this->timezone);
         new DateTime('midnight', $this->timezone);
 
         new DateTime(

@@ -59,26 +59,26 @@ class TelegramBotHelper
     {
         $allowedIdString = getenv('ALLOWED_TELEGRAM_CHATS');
 
-        if (!$allowedIdString) {
+        if (false === $allowedIdString || '' === $allowedIdString) {
             return false;
         }
 
-        $allowedIds = explode(',', $allowedIdString);
+        $allowedIds = array_map(trim(...), explode(',', $allowedIdString));
 
-        return in_array($chatId, $allowedIds, false);
+        return in_array($chatId, $allowedIds, true);
     }
 
     public function checkUserId(int $userId): bool
     {
         $allowedIdString = getenv('ALLOWED_TELEGRAM_USERS');
 
-        if (!$allowedIdString) {
+        if (false === $allowedIdString || '' === $allowedIdString) {
             return false;
         }
 
-        $allowedIds = explode(',', $allowedIdString);
+        $allowedIds = array_map(trim(...), explode(',', $allowedIdString));
 
-        return in_array($userId, $allowedIds, false);
+        return in_array((string) $userId, $allowedIds, true);
     }
 
     public function checkTelegramIP(): bool
@@ -92,7 +92,8 @@ class TelegramBotHelper
             // literally 91.108.4.0/22
         ];
 
-        $ip_dec = (float) sprintf('%u', ip2long($_SERVER['REMOTE_ADDR']));
+        $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+        $ip_dec = (float) sprintf('%u', ip2long(is_string($ip) ? $ip : ''));
         $ok = false;
 
         foreach ($telegram_ip_ranges as $telegram_ip_range) {

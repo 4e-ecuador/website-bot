@@ -38,7 +38,7 @@ class LeaderBoardService
             );
         }
 
-        if ($typeOnly && 'all' !== $typeOnly) {
+        if ('' !== $typeOnly && 'all' !== $typeOnly) {
             if (array_key_exists($typeOnly, $boardEntries)) {
                 return $boardEntries[$typeOnly];
             }
@@ -67,27 +67,29 @@ class LeaderBoardService
         foreach ($agentEntry->findProperties() as $property) {
             if (in_array(
                 $property,
-                ['current_challenge', 'level', 'faction', 'nickname', 'csv']
+                ['current_challenge', 'level', 'faction', 'nickname', 'csv'],
+                true
             )) {
                 continue;
             }
 
             $methodName = 'get'.str_replace('_', '', $property);
-            if ($agentEntry->{$methodName}()) {
+            $value = $agentEntry->callGetter($methodName);
+            if (null !== $value && 0 !== $value) {
                 $boardEntries[$property][] = new BoardEntry(
                     $agent,
                     $user,
-                    $agentEntry->{$methodName}()
+                    $value
                 );
             }
         }
 
         $connector = $agentEntry->getConnector();
-        if ($connector) {
+        if (null !== $connector && 0 !== $connector) {
             $boardEntries['Fields/Links'][] = new BoardEntry(
                 $agent,
                 $user,
-                $agentEntry->getMindController() / $connector
+                ($agentEntry->getMindController() ?? 0) / $connector
             );
         }
     }

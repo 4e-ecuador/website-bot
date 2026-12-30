@@ -19,7 +19,7 @@ class MedalGainsCalculator
     /**
      * @param iterable<AgentStat> $entries
      *
-     * @return array{byDate: array<string, array<string, array<string, int>>>, byMedal: array<string, array<int, array{agent: string|null, level: int}>>}
+     * @return array{byDate: array<string, array<string, array<string, int>>>, byMedal: array<string, array<int, array{agent: string, level: int}>>}
      */
     public function getMedalsGained(
         iterable $entries,
@@ -30,7 +30,7 @@ class MedalGainsCalculator
         $previous = [];
 
         foreach ($entries as $entry) {
-            $agentName = $entry->getAgent()?->getNickname();
+            $agentName = $entry->getAgent()?->getNickname() ?? '';
 
             if (false === isset($previous[$agentName])) {
                 $previousEntry = $statRepository->getPrevious($entry);
@@ -41,7 +41,7 @@ class MedalGainsCalculator
             }
 
             $levels = $this->medalChecker->checkLevels($entry);
-            $dateString = $entry->getDatetime()?->format('Y-m-d');
+            $dateString = $entry->getDatetime()?->format('Y-m-d') ?? '';
 
             $this->processMedalLevels(
                 $medalsGained,
@@ -65,21 +65,21 @@ class MedalGainsCalculator
     }
 
     /**
-     * @param array<string, array<string, array<string, int>>>                 $medalsGained
-     * @param array<string, array<int, array{agent: string|null, level: int}>> $medalsGained1
-     * @param array<string|null, array<string, int>>                           $previous
-     * @param array<string, int>                                               $levels
+     * @param array<string, array<string, array<string, int>>>            $medalsGained
+     * @param array<string, array<int, array{agent: string, level: int}>> $medalsGained1
+     * @param array<string, array<string, int>>                           $previous
+     * @param array<string, int>                                          $levels
      */
     private function processMedalLevels(
         array &$medalsGained,
         array &$medalsGained1,
         array &$previous,
-        ?string $agentName,
-        ?string $dateString,
+        string $agentName,
+        string $dateString,
         array $levels
     ): void {
         foreach ($levels as $name => $level) {
-            if (!$level) {
+            if (0 === $level) {
                 continue;
             }
 

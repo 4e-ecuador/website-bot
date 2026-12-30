@@ -34,12 +34,12 @@ class AccountController extends BaseController
         Request $request,
     ): Response {
         $user = $this->getUser();
-        if (!$user) {
+        if (null === $user) {
             throw new UnexpectedValueException('User not found');
         }
 
         $agent = $user->getAgent();
-        if (!$agent) {
+        if (null === $agent) {
             throw $this->createAccessDeniedException($this->translator->trans('user.not.verified.2'));
         }
 
@@ -71,9 +71,9 @@ class AccountController extends BaseController
             return $this->redirectToRoute('default');
         }
 
-        $lat = (float) ($agent->getLat() ?: -1.262326);
-        $lon = (float) ($agent->getLon() ?: -79.09357);
-        $zoom = $agent->getLat() ? 12 : 5;
+        $lat = \in_array($agent->getLat(), [null, '', '0'], true) ? -1.262326 : (float) $agent->getLat();
+        $lon = \in_array($agent->getLon(), [null, '', '0'], true) ? -79.09357 : (float) $agent->getLon();
+        $zoom = (null !== $agent->getLat() && '' !== $agent->getLat()) ? 12 : 5;
 
         $map = new Map('default')
             ->center(new Point($lat, $lon))
@@ -126,7 +126,7 @@ class AccountController extends BaseController
         }
 
         $agent = $this->getUser()?->getAgent();
-        if (!$agent) {
+        if (null === $agent) {
             throw $this->createAccessDeniedException('not allowed');
         }
 
@@ -142,7 +142,7 @@ class AccountController extends BaseController
     public function telegramConnect(): RedirectResponse
     {
         $agent = $this->getUser()?->getAgent();
-        if (!$agent) {
+        if (null === $agent) {
             throw $this->createAccessDeniedException('not allowed');
         }
 

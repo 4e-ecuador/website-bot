@@ -67,9 +67,15 @@ class SendEventUpdateCommand extends Command
         );
 
         foreach ($currentEvents as $event) {
+            $dateStart = $event->getDateStart();
+            $dateEnd = $event->getDateEnd();
+            if (null === $dateStart || null === $dateEnd) {
+                continue;
+            }
+
             $entries = $this->statRepository->findByDate(
-                $event->getDateStart(),
-                $event->getDateEnd()
+                $dateStart,
+                $dateEnd
             );
 
             $results = $this->eventHelper->calculateResults($event, $entries);
@@ -103,14 +109,15 @@ class SendEventUpdateCommand extends Command
 
     private function resolveGroupId(InputInterface $input, SymfonyStyle $io): int
     {
-        if ($input->getOption('group')) {
-            if ('test' === $input->getOption('group')) {
+        $group = $input->getOption('group');
+        if (null !== $group && '' !== $group) {
+            if ('test' === $group) {
                 $groupId = $this->telegramBotHelper->getGroupId('test');
             } else {
                 throw new UnexpectedValueException('Unknown group');
             }
 
-            $io->writeln('group set to: '.$input->getOption('group'));
+            $io->writeln('group set to: '.$group);
 
             return $groupId;
         }
@@ -156,7 +163,7 @@ class SendEventUpdateCommand extends Command
             $this->rootDir.'/assets/images/medals/3rd-place-medal_36.png'
         );
 
-        if (!$medal1 || !$medal2 || !$medal3) {
+        if (in_array(false, [$medal1, $medal2, $medal3], true)) {
             throw new UnexpectedValueException('Can not create image');
         }
 

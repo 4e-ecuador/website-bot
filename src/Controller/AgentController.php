@@ -84,7 +84,7 @@ class AgentController extends BaseController
     #[IsGranted('ROLE_AGENT')]
     public function show(Agent $agent): Response
     {
-        $map = $agent->getLat()
+        $map = (null !== $agent->getLat() && '' !== $agent->getLat())
             ? $this->getAgentLocationMap($agent, true)
             : null;
 
@@ -196,7 +196,7 @@ class AgentController extends BaseController
         foreach ($results as $result) {
             $list[] = [
                 'name' => $result->getNickname(),
-                'faction' => $result->getFaction()->getName(),
+                'faction' => $result->getFaction()?->getName() ?? '',
             ];
         }
 

@@ -35,11 +35,11 @@ class UploadStatsReminder extends Command
         $count = 0;
 
         foreach ($agents as $agent) {
-            if (!$agent->getHasNotifyUploadStats()) {
+            if (true !== $agent->getHasNotifyUploadStats()) {
                 continue;
             }
 
-            if (!$agent->getTelegramId()) {
+            if (null === $agent->getTelegramId() || 0 === $agent->getTelegramId()) {
                 continue;
             }
 

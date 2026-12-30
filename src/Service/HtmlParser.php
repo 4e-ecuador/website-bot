@@ -5,6 +5,7 @@ namespace App\Service;
 use App\Entity\IngressEvent;
 use App\Type\FsAttendeesInfo;
 use Symfony\Component\BrowserKit\HttpBrowser;
+use Symfony\Component\DomCrawler\Crawler;
 
 class HtmlParser
 {
@@ -15,17 +16,16 @@ class HtmlParser
         $info->poc = [];
         $info->attendees = [];
 
-        $crawler = $client->request('GET', $event->getLink());
+        $crawler = $client->request('GET', (string) $event->getLink());
         $crawler->filterXPath(
             '//table[@style="width: 500px; border-collapse: collapse; border-style: none;"]/tbody/tr/td/a'
         )->each(
-            static function ($node) use ($info): void {
+            static function (Crawler $node) use ($info): void {
                 $info->poc[(string) $node->attr('class')] = $node->html();
             }
         );
         $crawler->filterXPath('//table/tbody/tr/td/div')->each(
-            static function ($node) use ($info): void {
-                static $i = 0;
+            static function (Crawler $node, int $i) use ($info): void {
                 $string = $node->html();
                 $string = preg_replace(
                     '#<h4>[\s()\w]+</h4>#m',
@@ -36,7 +36,7 @@ class HtmlParser
                 /**
                  * @var array<int, string> $attendees
                  */
-                $attendees = explode('<br>', trim($string));
+                $attendees = explode('<br>', trim((string) $string));
                 $attendees = array_map(trim(...), $attendees);
                 /**
                  * @var array<int, string> $factions
@@ -44,7 +44,6 @@ class HtmlParser
                 $factions = array_keys($info->poc);
 
                 $info->attendees[$factions[$i]] = $attendees;
-                ++$i;
             }
         );
 

@@ -42,7 +42,7 @@ class AgentStatController extends BaseController
         $agents = [];
         $agents[0] = '';
         foreach ($this->agentRepository->findAllAlphabetical() as $item) {
-            $agents[$item->getId()] = $item->getNickname();
+            $agents[(int) $item->getId()] = $item->getNickname();
         }
 
         return $this->render(

@@ -42,7 +42,7 @@ class CsvParser
         $lines = explode("\n", trim($csvString));
 
         foreach ($lines as $i => $line) {
-            $sepChar = strpos($line, ',') ? ',' : $sepChar;
+            $sepChar = strpos($line, ',') > 0 ? ',' : $sepChar;
             if (0 === $i) {
                 $headVars = explode($sepChar, trim($line));
 

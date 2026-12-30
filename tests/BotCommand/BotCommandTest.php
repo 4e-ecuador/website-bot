@@ -27,6 +27,7 @@ class BotCommandTest extends TestCase
         return new class extends BotApi {
             public function __construct()
             {
+                parent::__construct('test');
             }
 
             public function __destruct()

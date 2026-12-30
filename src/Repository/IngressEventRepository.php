@@ -88,7 +88,7 @@ class IngressEventRepository extends ServiceEntityRepository
 
         $query->orderBy('e.'.$options->getOrder(), $options->getOrderDir());
 
-        /** @var Query<int, IngressEvent> $query */
+        /** @var Query<null, IngressEvent> $query */
         $query = $query->getQuery();
 
         return $this->paginate(

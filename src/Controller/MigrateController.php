@@ -7,6 +7,7 @@ use App\Service\AgentStatCsvExporter;
 use App\Service\CustomMedalsExporter;
 use DateTime;
 use League\Csv\Reader;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -37,7 +38,7 @@ class MigrateController extends BaseController
 
         $file = $request->files->get('csvfile');
 
-        if (empty($file)) {
+        if (!$file instanceof UploadedFile) {
             return new Response(
                 'No file specified',
                 Response::HTTP_UNPROCESSABLE_ENTITY,
@@ -47,11 +48,11 @@ class MigrateController extends BaseController
 
         $agent = $this->getUser()?->getAgent();
 
-        if (!$agent) {
+        if (null === $agent) {
             throw new UnexpectedValueException('No agent found for current user');
         }
 
-        $csv = Reader::from($file->getRealPath());
+        $csv = Reader::from($file->getPathname());
         $csv->setHeaderOffset(0);
 
         $header = $csv->getHeader();
@@ -74,8 +75,8 @@ class MigrateController extends BaseController
     }
 
     /**
-     * @param array<int, string>    $header
-     * @param array<string, string> $item
+     * @param array<string> $header
+     * @param array<mixed>  $item
      */
     private function applyStatRow(AgentStat $stat, array $header, array $item): void
     {
@@ -89,11 +90,13 @@ class MigrateController extends BaseController
                 throw new UnexpectedValueException('Unknown property: '.$index);
             }
 
+            $value = $item[$index] ?? null;
+
             match ($index) {
                 'datetime' => $stat->setDatetime(
-                    new DateTime($item[$index])
+                    new DateTime(is_string($value) ? $value : '')
                 ),
-                default => $stat->{$method}($item[$index]),
+                default => $stat->callSetter($method, $value),
             };
         }
     }
@@ -102,7 +105,7 @@ class MigrateController extends BaseController
     public function getCsv(AgentStatCsvExporter $exporter): Response
     {
         $agent = $this->getUser()?->getAgent();
-        if (!$agent) {
+        if (null === $agent) {
             throw new UnexpectedValueException('No agent found for current user');
         }
 
@@ -120,7 +123,7 @@ class MigrateController extends BaseController
     public function getCustomMedals(CustomMedalsExporter $exporter): Response
     {
         $agent = $this->getUser()?->getAgent();
-        if (!$agent) {
+        if (null === $agent) {
             throw new UnexpectedValueException('No agent found for current user');
         }
 

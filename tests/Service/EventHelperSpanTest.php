@@ -50,7 +50,7 @@ class EventHelperSpanTest extends KernelTestCase
         $em = self::getContainer()->get('doctrine.orm.entity_manager');
         // Remove test events and restore fixture event with ID=1 for other tests
         $em->createQuery("DELETE FROM App\Entity\Event e WHERE e.name IN ('PastEvent', 'PresentEvent')")->execute();
-        if (!$em->getRepository(Event::class)->find(1)) {
+        if (null === $em->getRepository(Event::class)->find(1)) {
             $conn = $em->getConnection();
             $now = new DateTime()->format('Y-m-d H:i:s');
             $conn->executeStatement(

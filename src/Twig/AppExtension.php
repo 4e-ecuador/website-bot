@@ -46,7 +46,7 @@ class AppExtension
     /**
      * Convert object to array for Twig usage..
      *
-     * @return array<string, string|int>
+     * @return array<string, mixed>
      */
     #[AsTwigFilter(name: 'cast_to_array')]
     public function objectFilter(object $classObject): array

@@ -3,11 +3,14 @@
 namespace App\Tests\Controller;
 
 use App\Entity\User;
+use App\Tests\JsonAccess;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
 
 class MarkdownControllerTest extends WebTestCase
 {
+    use JsonAccess;
+
     private function getUser(): User
     {
         /** @var User $user */
@@ -34,6 +37,7 @@ class MarkdownControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertJson((string) $client->getResponse()->getContent());
         $data = json_decode((string) $client->getResponse()->getContent(), true);
+        self::assertIsArray($data);
         self::assertArrayHasKey('data', $data);
     }
 
@@ -44,6 +48,6 @@ class MarkdownControllerTest extends WebTestCase
         $client->request(Request::METHOD_POST, '/markdown/preview', ['text' => '']);
         self::assertResponseIsSuccessful();
         $data = json_decode((string) $client->getResponse()->getContent(), true);
-        self::assertSame(':(', $data['data']);
+        self::assertSame(':(', self::at($data, 'data'));
     }
 }

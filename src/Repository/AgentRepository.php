@@ -64,7 +64,7 @@ class AgentRepository extends ServiceEntityRepository
                 );
         }
 
-        /** @var Query<int, Agent> $query */
+        /** @var Query<null, Agent> $query */
         $query = $query->getQuery();
 
         return $this->paginate(
@@ -103,11 +103,14 @@ class AgentRepository extends ServiceEntityRepository
      */
     public function findOneByNickName(string $value): ?Agent
     {
-        return $this->createQueryBuilder('a')
+        /** @var Agent|null $result */
+        $result = $this->createQueryBuilder('a')
             ->andWhere('a.nickname = :val')
             ->setParameter('val', $value)
             ->getQuery()
             ->getOneOrNullResult();
+
+        return $result;
     }
 
     /**
@@ -115,11 +118,14 @@ class AgentRepository extends ServiceEntityRepository
      */
     public function has(Agent $agent): ?Agent
     {
-        return $this->createQueryBuilder('a')
+        /** @var Agent|null $result */
+        $result = $this->createQueryBuilder('a')
             ->andWhere('a.nickname = :val')
             ->setParameter('val', $agent->getNickname())
             ->getQuery()
             ->getOneOrNullResult();
+
+        return $result;
     }
 
     /**
@@ -139,10 +145,13 @@ class AgentRepository extends ServiceEntityRepository
      */
     public function findAllAlphabetical(): array
     {
-        return $this->createQueryBuilder('a')
+        /** @var Agent[] $result */
+        $result = $this->createQueryBuilder('a')
             ->orderBy('a.nickname', SortDirection::Ascending)
             ->getQuery()
             ->execute();
+
+        return $result;
     }
 
     /**

@@ -61,7 +61,7 @@ class GoogleIdentityAuthenticator extends AbstractAuthenticator
             throw new AuthenticationException('Token verification failed: '.$exception->getMessage(), 0, $exception);
         }
 
-        if (!$payload) {
+        if (false === $payload) {
             throw new AuthenticationException('Invalid ID token :(');
         }
 
@@ -94,11 +94,9 @@ class GoogleIdentityAuthenticator extends AbstractAuthenticator
         TokenInterface $token,
         string $firewallName
     ): RedirectResponse {
-        if ($targetPath = $this->getTargetPath(
-            $request->getSession(),
-            $firewallName
-        )
-        ) {
+        $targetPath = $this->getTargetPath($request->getSession(), $firewallName);
+
+        if (null !== $targetPath) {
             return new RedirectResponse($targetPath);
         }
 
@@ -125,9 +123,15 @@ class GoogleIdentityAuthenticator extends AbstractAuthenticator
 
     private function getUser(GoogleUser $googleUser): User
     {
+        $googleId = $googleUser->getId();
+        $email = $googleUser->getEmail();
+        if (!is_string($googleId) || null === $email) {
+            throw new AuthenticationException('The Google account has no ID or email address.');
+        }
+
         // 1) have they logged in with Google before? Easy!
         if (($user = $this->userRepository->findOneBy(
-            ['googleId' => $googleUser->getId()]
+            ['googleId' => $googleId]
         )) instanceof User
         ) {
             return $user;
@@ -135,16 +139,16 @@ class GoogleIdentityAuthenticator extends AbstractAuthenticator
 
         // @todo remove: Fetch user by email
         if (($user = $this->userRepository->findOneBy(
-            ['email' => $googleUser->getEmail()]
+            ['email' => $email]
         )) instanceof User
         ) {
             // @todo remove: Update existing users google id
-            $user->setGoogleId($googleUser->getId());
+            $user->setGoogleId($googleId);
         } else {
             // Register new user
             $user = new User()
-                ->setEmail($googleUser->getEmail())
-                ->setGoogleId($googleUser->getId());
+                ->setEmail($email)
+                ->setGoogleId($googleId);
 
             try {
                 $groupId = $this->telegramBotHelper->getGroupId('admin');

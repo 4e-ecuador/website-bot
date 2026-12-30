@@ -58,7 +58,7 @@ class UserRepository extends ServiceEntityRepository
                 );
         }
 
-        /** @var Query<int, User> $query */
+        /** @var Query<null, User> $query */
         $query = $query->getQuery();
 
         return $this->paginate(
@@ -84,10 +84,13 @@ class UserRepository extends ServiceEntityRepository
      */
     public function findByAgent(Agent $agentId): ?User
     {
-        return $this->createQueryBuilder('u')
+        /** @var User|null $result */
+        $result = $this->createQueryBuilder('u')
             ->andWhere('u.agent = :val')
             ->setParameter('val', $agentId)
             ->getQuery()
             ->getOneOrNullResult();
+
+        return $result;
     }
 }

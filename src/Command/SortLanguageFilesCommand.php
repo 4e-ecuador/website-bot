@@ -9,6 +9,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Yaml\Yaml;
+use UnexpectedValueException;
 
 #[AsCommand(
     name: 'app:sortLanguageFiles',
@@ -35,9 +36,7 @@ class SortLanguageFilesCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $fileMatch = '/translations/messages+intl-icu.%s.yaml';
 
-        $origStrings = Yaml::parseFile(
-            $this->rootDir.sprintf($fileMatch, $this->locale)
-        );
+        $origStrings = $this->readStrings($this->rootDir.sprintf($fileMatch, $this->locale));
 
         $io->text(
             sprintf(
@@ -52,9 +51,7 @@ class SortLanguageFilesCommand extends Command
                 continue;
             }
 
-            $strings = Yaml::parseFile(
-                $this->rootDir.sprintf($fileMatch, $locale)
-            );
+            $strings = $this->readStrings($this->rootDir.sprintf($fileMatch, $locale));
 
             $io->text(
                 sprintf(
@@ -81,5 +78,19 @@ class SortLanguageFilesCommand extends Command
         $io->success('Language files have been sorted!');
 
         return Command::SUCCESS;
+    }
+
+    /**
+     * @return array<mixed>
+     */
+    private function readStrings(string $path): array
+    {
+        $strings = Yaml::parseFile($path);
+
+        if (!is_array($strings)) {
+            throw new UnexpectedValueException('Not a list of strings: '.$path);
+        }
+
+        return $strings;
     }
 }

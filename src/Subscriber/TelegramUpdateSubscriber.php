@@ -45,14 +45,14 @@ class TelegramUpdateSubscriber
     {
         $message = $event->getUpdate()->getMessage();
 
-        if (!$message) {
+        if (null === $message) {
             return;
         }
 
-        $this->logger->info(
+        $this->logger?->info(
             sprintf(
                 'Received a new message: %s',
-                $event->getUpdate()->getMessage()->getText()
+                $message->getText()
             )
         );
     }
@@ -65,20 +65,20 @@ class TelegramUpdateSubscriber
     {
         $message = $event->getUpdate()->getMessage();
 
-        if (!$message) {
+        if (null === $message) {
             return;
         }
 
         $newChatMember = $message->getNewChatMembers();
 
-        if (!$newChatMember) {
+        if (null === $newChatMember || [] === $newChatMember) {
             return;
         }
 
         if (!$this->isAllowedChat) {
             $this->botApi->sendMessage(
-                $event->getUpdate()->getMessage()->getChat()->getId(),
-                'No access for group '.$event->getUpdate()->getMessage()
+                $message->getChat()->getId(),
+                'No access for group '.$message
                     ->getChat()->getId()
             );
 
@@ -93,7 +93,7 @@ class TelegramUpdateSubscriber
                 "Hello my name is %s (@%s) and I am a friendly BOT =;)\n\nDevs: %s",
                 $me->getFirstName(),
                 $me->getUsername(),
-                $event->getUpdate()->getMessage()->getChat()->getId()
+                $message->getChat()->getId()
             );
         } else {
             // New chat member
@@ -103,7 +103,7 @@ class TelegramUpdateSubscriber
         }
 
         $this->botApi->sendMessage(
-            $event->getUpdate()->getMessage()->getChat()->getId(),
+            $message->getChat()->getId(),
             $text
         );
     }

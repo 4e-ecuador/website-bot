@@ -96,7 +96,7 @@ class FcmHelper
     }
 
     /**
-     * @param array<string, array<string, string>|string> $dataArray
+     * @param array<string, mixed> $dataArray
      */
     private function send(array $dataArray): bool
     {
@@ -121,22 +121,22 @@ class FcmHelper
 
         $result = curl_exec($ch);
 
-        if (!$result) {
+        if (!is_string($result) || '' === $result) {
             throw new UnexpectedValueException('Curl operation failed.');
         }
 
         $decoded = json_decode(
-            (string) $result,
+            $result,
             false,
             512,
             JSON_THROW_ON_ERROR
         );
 
-        if (!$decoded) {
+        if (\in_array($decoded, [null, false, 0, '', []], true)) {
             throw new RuntimeException('Something went wrong with FCM :(');
         }
 
-        return (bool) $result;
+        return true;
     }
 
     /**

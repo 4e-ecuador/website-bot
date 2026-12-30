@@ -22,6 +22,7 @@ class TelegramUpdateSubscriberTest extends TestCase
 
             public function __construct(private readonly ?User $meUser, ?callable $onSendMessage)
             {
+                parent::__construct('test');
                 $this->onSendMessage = $onSendMessage;
             }
 

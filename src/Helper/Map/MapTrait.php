@@ -13,9 +13,9 @@ trait MapTrait
 {
     public function getAgentLocationMap(Agent $agent, bool $addMarker = false): Map
     {
-        $lat = (float) ($agent->getLat() ?: -1.262326);
-        $lon = (float) ($agent->getLon() ?: -79.09357);
-        $zoom = $agent->getLat() ? 12 : 5;
+        $lat = \in_array($agent->getLat(), [null, '', '0'], true) ? -1.262326 : (float) $agent->getLat();
+        $lon = \in_array($agent->getLon(), [null, '', '0'], true) ? -79.09357 : (float) $agent->getLon();
+        $zoom = (null !== $agent->getLat() && '' !== $agent->getLat()) ? 12 : 5;
 
         $map = new Map('default')
             ->center(new Point($lat, $lon))

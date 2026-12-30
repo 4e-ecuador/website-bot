@@ -1,6 +1,16 @@
 parameters:
-	level: 7
-	treatPhpDocTypesAsCertain: false
+	# Keep runtime PHPUnit assertions that PHPStan already proves; PHPUnit counts them.
+	ignoreErrors:
+		-
+			identifier: staticMethod.alreadyNarrowedType
+			path: tests/*
+		# The statistics are read and set by names from medal, event and CSV data.
+		-
+			identifiers:
+				- method.dynamicName
+				- property.dynamicName
+			path: src/Entity/AgentStat.php
+	level: max
 	paths:
 		- bin/
 		- config/
@@ -12,6 +22,7 @@ parameters:
 		analyse:
 			- config/reference.php
 		analyseAndScan:
+			- public/index.php
 			- src/Kernel.php
 	symfony:
 		containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
@@ -29,6 +40,9 @@ parameters:
 		doctrine: false
 		collections: false
 		phpunit: false
+	strictRules:
+		# Tests call assertions as $this->assert...()
+		dynamicCallOnStaticMethod: false
 
 includes:
 	- phpstan-baseline.neon

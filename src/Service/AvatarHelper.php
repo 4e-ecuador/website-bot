@@ -25,19 +25,19 @@ class AvatarHelper
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         $returnValue = curl_exec($curl);
 
-        if (!$returnValue) {
+        if (!is_string($returnValue) || '' === $returnValue) {
             throw new RuntimeException('Failed fetching image');
         }
 
-        $image = imagecreatefromstring((string) $returnValue);
+        $image = imagecreatefromstring($returnValue);
 
-        if (!$image) {
+        if (false === $image) {
             throw new RuntimeException('Can not create image from string');
         }
 
         $imgResized = imagescale($image, 100, 100);
 
-        if (!$imgResized) {
+        if (false === $imgResized) {
             throw new UnexpectedValueException('Can not resize image');
         }
 

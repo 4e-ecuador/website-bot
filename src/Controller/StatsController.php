@@ -115,32 +115,46 @@ class StatsController extends BaseController
      * Drops custom medals for which no badge data exists, so the template
      * never has to render a broken lookup, and warns the user about it.
      *
-     * @param array<string, array<string, int|string>> $customMedals
+     * @param array<mixed> $customMedals
      *
      * @return array<string, array<string, int|string>>
      */
     private function removeInvalidCustomMedals(array $customMedals): array
     {
         $badgeErrors = [];
+        $validMedals = [];
 
         foreach ($customMedals as $group => $medals) {
             if (!is_array($medals)) {
                 continue;
             }
 
+            $group = (string) $group;
+            $validMedals[$group] = [];
+
             foreach ($medals as $medal => $value) {
-                $error = $this->findCustomMedalError((string) $group, (string) $medal, $value);
+                $medal = (string) $medal;
+                if (!is_int($value) && !is_string($value)) {
+                    $badgeErrors[] = $group.'_'.$medal;
+
+                    continue;
+                }
+
+                $error = $this->findCustomMedalError($group, $medal, $value);
 
                 if (null !== $error) {
                     $badgeErrors[] = $error;
-                    unset($customMedals[$group][$medal]);
+
+                    continue;
                 }
+
+                $validMedals[$group][$medal] = $value;
             }
         }
 
         $this->warnAboutSkippedBadges($badgeErrors);
 
-        return $customMedals;
+        return $validMedals;
     }
 
     /**
@@ -280,7 +294,7 @@ class StatsController extends BaseController
         $stats = [];
         $medalsGained = [];
         $medalsGained1 = [];
-        if ($startDate && $endDate) {
+        if (null !== $startDate && '' !== $startDate && null !== $endDate && '' !== $endDate) {
             $entries = $this->statRepository->findByDate(
                 new DateTime($startDate),
                 new DateTime($endDate.' 23:59:59')
@@ -308,7 +322,7 @@ class StatsController extends BaseController
     public function inBetween(): Response
     {
         $agent = $this->getUser()?->getAgent();
-        if (!$agent) {
+        if (null === $agent) {
             throw $this->createAccessDeniedException('Not an agent...');
         }
 
@@ -341,13 +355,13 @@ class StatsController extends BaseController
         $dateEnd = $request->query->get('dateEnd');
 
         $startEntry = $this->repository->findOneBy([
-            'datetime' => new DateTime($dateStart),
+            'datetime' => new DateTime((string) $dateStart),
         ]);
         $endEntry = $this->repository->findOneBy([
-            'datetime' => new DateTime($dateEnd),
+            'datetime' => new DateTime((string) $dateEnd),
         ]);
 
-        if (!$startEntry || !$endEntry) {
+        if (null === $startEntry || null === $endEntry) {
             $error = 'Invalid entries';
             $result = new ImportResult();
         } else {
@@ -380,12 +394,12 @@ class StatsController extends BaseController
     ): Response {
         /** @var User|null $user */
         $user = $this->getUser();
-        if (!$user) {
+        if (null === $user) {
             throw new UnexpectedValueException('User not found');
         }
 
         $agent = $user->getAgent();
-        if (!$agent) {
+        if (null === $agent) {
             throw $this->createAccessDeniedException($this->translator->trans('user.not.verified.2'));
         }
 
@@ -453,7 +467,7 @@ class StatsController extends BaseController
 
             // @TODO temporal FireBase token store
             $fireBaseToken = $request->request->getString('fire_base_token');
-            if ('' !== $fireBaseToken && !$user->getFireBaseToken()) {
+            if ('' !== $fireBaseToken && (null === $user->getFireBaseToken() || '' === $user->getFireBaseToken())) {
                 $user->setFireBaseToken($fireBaseToken);
                 $entityManager->persist($user);
                 $entityManager->flush();

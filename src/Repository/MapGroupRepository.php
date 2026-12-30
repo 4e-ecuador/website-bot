@@ -19,13 +19,16 @@ class MapGroupRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return array<string>
+     * @return array<array{name: string}>
      */
     public function getNames(): array
     {
-        return $this->createQueryBuilder('m')
+        /** @var array<array{name: string}> $result */
+        $result = $this->createQueryBuilder('m')
             ->select('m.name')
             ->getQuery()
             ->getArrayResult();
+
+        return $result;
     }
 }

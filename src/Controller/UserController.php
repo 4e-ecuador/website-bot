@@ -113,7 +113,7 @@ class UserController extends BaseController
         foreach ($users as $user) {
             $a = $user->getAgent();
             $ag = null;
-            if ($a) {
+            if (null !== $a) {
                 $ag = new stdClass();
 
                 $ag->id = $a->getId();

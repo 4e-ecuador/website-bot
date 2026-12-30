@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Command\Test;
 
+use App\Entity\Agent;
 use App\Repository\AgentRepository;
 use App\Service\TelegramMessageHelper;
 use Doctrine\ORM\NonUniqueResultException;
@@ -12,6 +15,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use TelegramBot\Api\Exception;
 use TelegramBot\Api\InvalidArgumentException;
+use UnexpectedValueException;
 
 #[AsCommand(name: 'bot:test:RecursionMessage')]
 class TestRecursionMessageCommand extends Command
@@ -35,6 +39,10 @@ class TestRecursionMessageCommand extends Command
         $io = new SymfonyStyle($input, $output);
 
         $agent = $this->agentRepository->findOneByNickName('nikp3h');
+        if (!$agent instanceof Agent) {
+            throw new UnexpectedValueException('Agent not found');
+        }
+
         $recursions = 66;
 
         $this->telegramMessageHelper

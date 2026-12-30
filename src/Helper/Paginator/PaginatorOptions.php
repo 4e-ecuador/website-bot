@@ -106,14 +106,14 @@ class PaginatorOptions
 
     public function setLimit(int $limit): self
     {
-        $this->limit = $limit ?: 10;
+        $this->limit = 0 === $limit ? 10 : $limit;
 
         return $this;
     }
 
     public function getLimit(): int
     {
-        return $this->limit ?: 10;
+        return $this->limit;
     }
 
     /**

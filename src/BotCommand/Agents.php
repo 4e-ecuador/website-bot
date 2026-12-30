@@ -27,8 +27,13 @@ class Agents extends AbstractCommand implements PublicCommandInterface
      */
     public function execute(BotApi $api, Update $update): void
     {
+        $message = $update->getMessage();
+        if (null === $message) {
+            return;
+        }
+
         $api->sendMessage(
-            $update->getMessage()->getChat()->getId(),
+            $message->getChat()->getId(),
             'not active'
         );
     }

@@ -36,7 +36,7 @@ class UpdateAgentTgConnectionSecretCommand extends Command
         $agents = $this->agentRepository->findAll();
 
         foreach ($agents as $agent) {
-            if (!$agent->getTelegramConnectionSecret()) {
+            if (null === $agent->getTelegramConnectionSecret() || '' === $agent->getTelegramConnectionSecret()) {
                 $secret = bin2hex(random_bytes(24));
                 $agent->setTelegramConnectionSecret($secret);
 

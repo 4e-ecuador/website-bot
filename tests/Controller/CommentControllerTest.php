@@ -5,12 +5,15 @@ namespace App\Tests\Controller;
 use App\Entity\Agent;
 use App\Entity\Comment;
 use App\Entity\User;
+use App\Tests\JsonAccess;
 use DateTime;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
 
 class CommentControllerTest extends WebTestCase
 {
+    use JsonAccess;
+
     private function getUser(): User
     {
         /** @var User $user */
@@ -140,7 +143,7 @@ class CommentControllerTest extends WebTestCase
         ]);
         self::assertResponseIsSuccessful();
         $data = json_decode((string) $client->getResponse()->getContent(), true);
-        self::assertSame('', $data['comments']);
+        self::assertSame('', self::at($data, 'comments'));
     }
 
     public function testGetSingleWithInvalidIdReturns404(): void

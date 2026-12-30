@@ -37,11 +37,16 @@ class Cite extends AbstractCommand implements PublicCommandInterface
      */
     public function execute(BotApi $api, Update $update): void
     {
+        $message = $update->getMessage();
+        if (null === $message) {
+            return;
+        }
+
         $silhouette = $this->emojiService->getEmoji('silhouette')
             ->getBytecode();
 
         $api->sendMessage(
-            $update->getMessage()->getChat()->getId(),
+            $message->getChat()->getId(),
             $silhouette.' _'.$this->citeService->getRandomCite().'_',
             'markdown'
         );

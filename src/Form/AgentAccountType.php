@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Form;
 
 use App\Entity\Agent;
@@ -89,7 +91,7 @@ class AgentAccountType extends AbstractType
                 [
                     'label' => 'select.locale',
                     'choices' => $this->locales,
-                    'choice_label' => static function ($value) {
+                    'choice_label' => static function (string $value): string {
                         $name = Languages::getName($value);
                         $localName = Languages::getName($value, $value);
 

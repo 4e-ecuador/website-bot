@@ -19,7 +19,7 @@ trait PaginatorRepoTrait
     /**
      * @template T of object
      *
-     * @param Query<int, T> $dql
+     * @param Query<null, T> $dql
      *
      * @return Paginator<T>
      */

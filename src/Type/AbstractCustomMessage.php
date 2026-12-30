@@ -38,11 +38,12 @@ abstract class AbstractCustomMessage
 
     protected function getAgentTelegramName(Agent $agent): string
     {
+        $telegramName = $agent->getTelegramName() ?? '';
+
         return str_replace(
             '_',
             '\\_',
-            $agent->getTelegramName()
-                ?: $agent->getNickname()
+            '' === $telegramName ? $agent->getNickname() : $telegramName
         );
     }
 

@@ -39,7 +39,7 @@ class LoginAttemptRepository extends ServiceEntityRepository
                 );
         }
 
-        /** @var Query<int, LoginAttempt> $query */
+        /** @var Query<null, LoginAttempt> $query */
         $query = $query->getQuery();
 
         return $this->paginate(

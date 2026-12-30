@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Service;
 
 use Psr\Cache\CacheItemPoolInterface;
@@ -17,12 +19,13 @@ class MarkdownHelper
     {
         try {
             $item = $this->cache->getItem('markdown_'.md5($source));
-            if (!$item->isHit()) {
-                $item->set($this->markdown->transform($source));
-                $this->cache->save($item);
+            $html = $item->isHit() ? $item->get() : null;
+            if (!is_string($html)) {
+                $html = $this->markdown->transform($source);
+                $this->cache->save($item->set($html));
             }
 
-            return $item->get();
+            return $html;
         } catch (InvalidArgumentException $invalidArgumentException) {
             return $invalidArgumentException->getMessage();
         }

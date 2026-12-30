@@ -18,6 +18,7 @@ class TelegramBotHelperTest extends TestCase
         $api = new class extends BotApi {
             public function __construct()
             {
+                parent::__construct('test');
             }
 
             public function __destruct()
@@ -98,6 +99,7 @@ class TelegramBotHelperTest extends TestCase
         $api = new class extends BotApi {
             public function __construct()
             {
+                parent::__construct('test');
             }
 
             public function __destruct()

@@ -39,20 +39,20 @@ class Start extends AbstractCommand implements PublicCommandInterface
      */
     public function execute(BotApi $api, Update $update): void
     {
-        try {
-            $message = $update->getMessage();
-            if (!$message) {
-                throw new UnexpectedValueException('Missing message');
-            }
+        $message = $update->getMessage();
+        if (null === $message) {
+            return;
+        }
 
+        try {
             $tgUser = $message->getFrom();
-            if (!$tgUser) {
+            if (null === $tgUser) {
                 throw new UnexpectedValueException('Missing user');
             }
 
-            if (!preg_match(
+            if (1 !== preg_match(
                 self::REGEXP,
-                (string) $update->getMessage()->getText(),
+                (string) $message->getText(),
                 $matches
             )
             ) {
@@ -80,7 +80,7 @@ class Start extends AbstractCommand implements PublicCommandInterface
         }
 
         $api->sendMessage(
-            $update->getMessage()->getChat()->getId(),
+            $message->getChat()->getId(),
             $response,
             'markdown'
         );

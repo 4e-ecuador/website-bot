@@ -35,9 +35,10 @@ final readonly class CiteService
      */
     private function fetchCites(): array
     {
-        static $cites;
+        /** @var array<string>|null $cites */
+        static $cites = null;
 
-        if ($cites) {
+        if (null !== $cites) {
             return $cites;
         }
 
@@ -46,10 +47,11 @@ final readonly class CiteService
                 $this->rootDir.'/text-files/warrior-cites-es.yaml'
             );
 
-            if (!array_key_exists('cites', $values)) {
+            if (!is_array($values) || !is_array($values['cites'] ?? null)) {
                 throw new UnexpectedValueException("Cites file must contain an array with a key 'cites'.");
             }
 
+            /** @var array<string> $cites */
             $cites = $values['cites'];
         } catch (ParseException|UnexpectedValueException $exception) {
             $cites = [$exception->getMessage()];

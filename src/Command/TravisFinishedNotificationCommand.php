@@ -45,7 +45,7 @@ class TravisFinishedNotificationCommand extends Command
 
         $result = getenv('TRAVIS_TEST_RESULT');
 
-        if ($result) {
+        if (false !== $result && '' !== $result) {
             $emoji = $this->emojiService->getEmoji('cross-mark')->getBytecode();
             $message[] = $emoji.' Travis build *failed!*';
         } else {

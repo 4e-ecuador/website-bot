@@ -226,6 +226,7 @@ class StatImportCoreSubscriptionBrowserTest extends PantherTestCase
             ->get('doctrine.orm.entity_manager')
             ->getRepository(User::class)
             ->findOneBy(['email' => 'admin@example.com']);
+        self::assertNotNull($user);
 
         /** @var Agent $agent */
         $agent = $user->getAgent();
@@ -254,6 +255,7 @@ class StatImportCoreSubscriptionBrowserTest extends PantherTestCase
             ->get('doctrine.orm.entity_manager')
             ->getRepository(User::class)
             ->findOneBy(['email' => 'admin@example.com']);
+        self::assertNotNull($user);
 
         $session = self::getContainer()->get('session.factory')->createSession();
         $token = new UsernamePasswordToken($user, 'main', $user->getRoles());

@@ -70,7 +70,7 @@ class StatsImporterTest extends KernelTestCase
         self::assertSame(250000, $stat->getAp());
         self::assertSame(5, $stat->getLevel());
         self::assertSame($this->agent, $stat->getAgent());
-        self::assertSame('1996-03-10', $stat->getDatetime()->format('Y-m-d'));
+        self::assertSame('1996-03-10', $stat->getDatetime()?->format('Y-m-d'));
     }
 
     public function testCreateEntryThrowsOnInvalidCsv(): void

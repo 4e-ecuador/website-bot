@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Command;
 
 use Symfony\Bundle\FrameworkBundle\Console\Application;
@@ -10,8 +12,7 @@ class UserAdminCommandTest extends KernelTestCase
 {
     public function testExecuteWithExitOption(): void
     {
-        self::bootKernel();
-        $application = new Application(self::$kernel);
+        $application = new Application(self::bootKernel());
 
         $command = $application->find('user-admin');
         $commandTester = new CommandTester($command);
@@ -26,8 +27,7 @@ class UserAdminCommandTest extends KernelTestCase
 
     public function testExecuteWithListOption(): void
     {
-        self::bootKernel();
-        $application = new Application(self::$kernel);
+        $application = new Application(self::bootKernel());
 
         $command = $application->find('user-admin');
         $commandTester = new CommandTester($command);
@@ -41,8 +41,7 @@ class UserAdminCommandTest extends KernelTestCase
 
     public function testExecuteWithCreateUserOption(): void
     {
-        self::bootKernel();
-        $application = new Application(self::$kernel);
+        $application = new Application(self::bootKernel());
 
         $command = $application->find('user-admin');
         $commandTester = new CommandTester($command);
@@ -58,8 +57,7 @@ class UserAdminCommandTest extends KernelTestCase
 
     public function testExecuteWithCreateAdminUserOption(): void
     {
-        self::bootKernel();
-        $application = new Application(self::$kernel);
+        $application = new Application(self::bootKernel());
 
         $command = $application->find('user-admin');
         $commandTester = new CommandTester($command);
@@ -75,8 +73,7 @@ class UserAdminCommandTest extends KernelTestCase
 
     public function testExecuteWithEditUserOption(): void
     {
-        self::bootKernel();
-        $application = new Application(self::$kernel);
+        $application = new Application(self::bootKernel());
 
         $command = $application->find('user-admin');
         $commandTester = new CommandTester($command);
@@ -91,8 +88,7 @@ class UserAdminCommandTest extends KernelTestCase
 
     public function testExecuteWithDeleteUserOption(): void
     {
-        self::bootKernel();
-        $application = new Application(self::$kernel);
+        $application = new Application(self::bootKernel());
 
         $command = $application->find('user-admin');
         $commandTester = new CommandTester($command);

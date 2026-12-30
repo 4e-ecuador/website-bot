@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Command;
 
 use Symfony\Bundle\FrameworkBundle\Console\Application;
@@ -10,8 +12,7 @@ class UpdateAgentTgConnectionSecretCommandTest extends KernelTestCase
 {
     public function testExecuteUpdatesAgentsWithoutSecret(): void
     {
-        self::bootKernel();
-        $application = new Application(self::$kernel);
+        $application = new Application(self::bootKernel());
 
         $command = $application->find('UpdateAgentTgConnectionSecret');
         $commandTester = new CommandTester($command);

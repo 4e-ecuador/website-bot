@@ -16,7 +16,7 @@ use Doctrine\ORM\Mapping\ManyToOne;
 use ReflectionClass;
 
 /**
- * @implements ArrayAccess<int, int>
+ * @implements ArrayAccess<string, mixed>
  */
 #[Entity(repositoryClass: AgentStatRepository::class)]
 class AgentStat implements ArrayAccess
@@ -484,16 +484,16 @@ class AgentStat implements ArrayAccess
      */
     public function offsetExists(mixed $offset): bool
     {
-        if (strpos((string) $offset, '-')) {
+        if (str_contains($offset, '-')) {
             $offset = lcfirst(
                 implode(
                     '',
-                    array_map(ucfirst(...), explode('-', (string) $offset))
+                    array_map(ucfirst(...), explode('-', $offset))
                 )
             );
         }
 
-        return property_exists($this, (string) $offset);
+        return property_exists($this, $offset);
     }
 
     /**
@@ -508,7 +508,7 @@ class AgentStat implements ArrayAccess
     public function offsetGet(mixed $offset): mixed
     {
         $offset = lcfirst(
-            implode('', array_map(ucfirst(...), explode('-', (string) $offset)))
+            implode('', array_map(ucfirst(...), explode('-', $offset)))
         );
 
         return $this->{$offset};
@@ -537,6 +537,24 @@ class AgentStat implements ArrayAccess
     }
 
     /**
+     * The number a getter chosen at runtime returns, null for anything else.
+     */
+    public function callGetter(string $getter): ?int
+    {
+        $value = $this->{$getter}();
+
+        return is_int($value) ? $value : null;
+    }
+
+    /**
+     * Calls a setter chosen at runtime, such as one named after a CSV column.
+     */
+    public function callSetter(string $setter, mixed $value): void
+    {
+        $this->{$setter}($value);
+    }
+
+    /**
      * @return array<string, int>
      */
     public function computeDiff(self $previous): array
@@ -544,10 +562,6 @@ class AgentStat implements ArrayAccess
         $diff = [];
 
         foreach ($this->findProperties() as $property) {
-            if ($this->{$property} <= $previous->{$property}) {
-                continue;
-            }
-
             if (in_array($property, [
                 'id',
                 Types::DATETIME_MUTABLE,
@@ -559,7 +573,12 @@ class AgentStat implements ArrayAccess
                 continue;
             }
 
-            $diff[$property] = $this->{$property} - $previous->{$property};
+            $value = $this->{$property};
+            $previousValue = $previous->{$property} ?? 0;
+
+            if (is_int($value) && is_int($previousValue) && $value > $previousValue) {
+                $diff[$property] = $value - $previousValue;
+            }
         }
 
         return $diff;

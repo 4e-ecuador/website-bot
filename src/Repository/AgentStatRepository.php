@@ -40,7 +40,7 @@ class AgentStatRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    public function getPrevious(?AgentStat $statEntry): ?AgentStat
+    public function getPrevious(AgentStat $statEntry): ?AgentStat
     {
         $entries = $this->createQueryBuilder('a')
             ->andWhere('a.datetime < :datetime')
@@ -52,7 +52,7 @@ class AgentStatRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
 
-        return $entries ? $entries[0] : null;
+        return [] !== $entries ? $entries[0] : null;
     }
 
     /**
@@ -114,12 +114,15 @@ class AgentStatRepository extends ServiceEntityRepository
         Agent $agent,
         string $order = 'DESC'
     ): array {
-        return $this->createQueryBuilder('a')
+        /** @var array<int, array<string, mixed>> $result */
+        $result = $this->createQueryBuilder('a')
             ->andWhere('a.agent = :agent')
             ->setParameter('agent', $agent)
             ->orderBy('a.datetime', $order)
             ->getQuery()
             ->getArrayResult();
+
+        return $result;
     }
 
     public function getAgentLatest(
@@ -156,7 +159,7 @@ class AgentStatRepository extends ServiceEntityRepository
                 );
         }
 
-        /** @var Query<int, AgentStat> $query */
+        /** @var Query<null, AgentStat> $query */
         $query = $query->getQuery();
 
         return $this->paginate(

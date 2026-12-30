@@ -73,6 +73,10 @@ class UserAdminCommand extends Command
         $question->setErrorMessage('Choice %s is invalid.');
 
         $answer = $helper->ask($input, $output, $question);
+        if (!is_string($answer)) {
+            $answer = '';
+        }
+
         $output->writeln($answer);
 
         try {
@@ -87,6 +91,10 @@ class UserAdminCommand extends Command
                         $output,
                         new Question('Email: ')
                     );
+                    if (!is_string($email)) {
+                        throw new UnexpectedValueException('No email given');
+                    }
+
                     $this->createUser($email, []);
                     $io->success('User created');
                     $this->showMenu($input, $output);
@@ -97,6 +105,10 @@ class UserAdminCommand extends Command
                         $output,
                         new Question('Email: ')
                     );
+                    if (!is_string($email)) {
+                        throw new UnexpectedValueException('No email given');
+                    }
+
                     $this->createUser($email, ['ROLE_ADMIN']);
                     $io->success('Admin User created');
                     $this->showMenu($input, $output);

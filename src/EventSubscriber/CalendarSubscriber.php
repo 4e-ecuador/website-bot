@@ -60,13 +60,19 @@ class CalendarSubscriber
         );
 
         foreach ($ingressEvents as $event) {
+            $dateStart = $event->getDateStart();
+            $dateEnd = $event->getDateEnd();
+            if (null === $dateStart || null === $dateEnd) {
+                continue;
+            }
+
             $setDataEvent->addEvent(
                 new Event(
                     $event->getName(),
-                    $event->getDateStart()->setTimezone(
+                    $dateStart->setTimezone(
                         new DateTimeZone('UTC')
                     ),
-                    $event->getDateEnd()->setTimezone(new DateTimeZone('UTC')),
+                    $dateEnd->setTimezone(new DateTimeZone('UTC')),
                     options: [
                         'backgroundColor' => 'red',
                         'borderColor' => 'red',

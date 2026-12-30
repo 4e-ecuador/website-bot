@@ -24,13 +24,13 @@ class LocaleListener
         /** @var User|null $user */
         $user = $this->security->getUser();
 
-        if (!$user) {
+        if (null === $user) {
             return;
         }
 
         $agent = $user->getAgent();
 
-        if (!$agent) {
+        if (null === $agent) {
             return;
         }
 
@@ -39,7 +39,7 @@ class LocaleListener
 
         $locale = $agent->getLocale();
 
-        if ($locale) {
+        if (null !== $locale && '' !== $locale) {
             // $request = $event->getRequest();
             // $request->setLocale($locale);
             $this->translator->setLocale($locale);

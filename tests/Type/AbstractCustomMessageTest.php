@@ -7,6 +7,7 @@ use App\Entity\User;
 use App\Repository\IngressEventRepository;
 use App\Service\EmojiService;
 use App\Service\MedalChecker;
+use App\Tests\JsonAccess;
 use App\Type\AbstractCustomMessage;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
@@ -14,6 +15,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class AbstractCustomMessageTest extends TestCase
 {
+    use JsonAccess;
+
     /**
      * Create a concrete anonymous subclass of AbstractCustomMessage for testing.
      *
@@ -158,8 +161,9 @@ class AbstractCustomMessageTest extends TestCase
 
         $method = new ReflectionMethod($message, 'getAgentUserData');
         $result = $method->invoke($message, $agent, $user);
+        self::assertIsArray($result);
 
-        self::assertStringContainsString('test_agent', $result[0]);
+        self::assertStringContainsString('test_agent', self::textAt($result, 0));
     }
 
     public function testGetAgentUserDataContainsUserEmail(): void
@@ -174,11 +178,13 @@ class AbstractCustomMessageTest extends TestCase
 
         $method = new ReflectionMethod($message, 'getAgentUserData');
         $result = $method->invoke($message, $agent, $user);
+        self::assertIsArray($result);
 
         // getUserAgentName() returns email when no agent is set on user
         $found = false;
         foreach ($result as $line) {
-            if (str_contains((string) $line, 'myuser@example.com')) {
+            self::assertIsString($line);
+            if (str_contains($line, 'myuser@example.com')) {
                 $found = true;
                 break;
             }
@@ -199,6 +205,7 @@ class AbstractCustomMessageTest extends TestCase
 
         $method = new ReflectionMethod($message, 'getAgentUserData');
         $result = $method->invoke($message, $agent, $user);
+        self::assertIsArray($result);
 
         self::assertContains('Please verify!', $result);
     }
@@ -215,16 +222,17 @@ class AbstractCustomMessageTest extends TestCase
 
         $method = new ReflectionMethod($message, 'getAgentUserData');
         $result = $method->invoke($message, $agent, $user);
+        self::assertIsArray($result);
 
         // The array should have exactly 7 elements as per the implementation:
         // Agent line, ID line, empty, User line, ID line, empty, verify line
         self::assertCount(7, $result);
-        self::assertStringStartsWith('Agent: ', $result[0]);
-        self::assertStringStartsWith('ID: ', $result[1]);
-        self::assertSame('', $result[2]);
-        self::assertStringStartsWith('User: ', $result[3]);
-        self::assertStringStartsWith('ID: ', $result[4]);
-        self::assertSame('', $result[5]);
-        self::assertSame('Please verify!', $result[6]);
+        self::assertStringStartsWith('Agent: ', self::textAt($result, 0));
+        self::assertStringStartsWith('ID: ', self::textAt($result, 1));
+        self::assertSame('', self::at($result, 2));
+        self::assertStringStartsWith('User: ', self::textAt($result, 3));
+        self::assertStringStartsWith('ID: ', self::textAt($result, 4));
+        self::assertSame('', self::at($result, 5));
+        self::assertSame('Please verify!', self::at($result, 6));
     }
 }

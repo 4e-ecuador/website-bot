@@ -74,7 +74,7 @@ class ControllerAccessTest extends WebTestCase
         foreach ($routes as $routeName => $route) {
             [$defaultId, $expectedStatusCode] = $this->getRouteConfig($routeName);
 
-            $methods = $route->getMethods() ?: ['GET'];
+            $methods = [] === $route->getMethods() ? ['GET'] : $route->getMethods();
             $path = str_replace('{id}', (string) $defaultId, $route->getPath());
             foreach ($methods as $method) {
                 $code = is_array($expectedStatusCode)

@@ -157,17 +157,18 @@ class SendNewsletterCommand extends Command
     {
         $groupId = $this->telegramBotHelper->getGroupId();
 
-        if (!$input->getOption('group')) {
+        $group = $input->getOption('group');
+        if (null === $group || '' === $group) {
             return $groupId;
         }
 
-        if ('test' === $input->getOption('group')) {
+        if ('test' === $group) {
             $groupId = $this->telegramBotHelper->getGroupId('test');
         } else {
             throw new UnexpectedValueException('Unknown group');
         }
 
-        $io->writeln('group set to: '.$input->getOption('group'));
+        $io->writeln('group set to: '.$group);
 
         return $groupId;
     }
@@ -248,13 +249,18 @@ class SendNewsletterCommand extends Command
         $lines = ['', 'Eventos futuros:'];
 
         foreach ($futureEvents as $event) {
+            $dateStart = $event->getDateStart();
+            if (null === $dateStart) {
+                continue;
+            }
+
             $link = $this->router->generate(
                 'event_show',
                 ['id' => $event->getId()],
                 UrlGeneratorInterface::ABSOLUTE_URL
             );
             $lll = new DateTime(
-                $event->getDateStart()->format('Y-m-d H:i:s'),
+                $dateStart->format('Y-m-d H:i:s'),
                 $timeZone
             );
             $lines[] = sprintf(

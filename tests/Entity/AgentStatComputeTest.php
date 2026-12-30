@@ -60,17 +60,17 @@ class AgentStatComputeTest extends TestCase
     {
         $stat = new AgentStat();
 
-        self::assertTrue($stat->offsetExists('ap')); // @phpstan-ignore argument.type
-        self::assertTrue($stat->offsetExists('explorer')); // @phpstan-ignore argument.type
-        self::assertFalse($stat->offsetExists('nonExistent')); // @phpstan-ignore argument.type
+        self::assertTrue($stat->offsetExists('ap'));
+        self::assertTrue($stat->offsetExists('explorer'));
+        self::assertFalse($stat->offsetExists('nonExistent'));
     }
 
     public function testOffsetExistsWithDashedName(): void
     {
         $stat = new AgentStat();
 
-        self::assertTrue($stat->offsetExists('mind-controller')); // @phpstan-ignore argument.type
-        self::assertTrue($stat->offsetExists('longest-link')); // @phpstan-ignore argument.type
+        self::assertTrue($stat->offsetExists('mind-controller'));
+        self::assertTrue($stat->offsetExists('longest-link'));
     }
 
     public function testOffsetGet(): void
@@ -79,8 +79,8 @@ class AgentStatComputeTest extends TestCase
         $stat->setAp(5000);
         $stat->setMindController(42);
 
-        self::assertSame(5000, $stat->offsetGet('ap')); // @phpstan-ignore argument.type
-        self::assertSame(42, $stat->offsetGet('mind-controller')); // @phpstan-ignore argument.type
+        self::assertSame(5000, $stat->offsetGet('ap'));
+        self::assertSame(42, $stat->offsetGet('mind-controller'));
     }
 
     public function testFindProperties(): void
@@ -103,7 +103,7 @@ class AgentStatComputeTest extends TestCase
 
         $this->expectException(BadMethodCallException::class);
 
-        $stat->offsetSet('ap', 100); // @phpstan-ignore argument.type
+        $stat->offsetSet('ap', 100);
     }
 
     public function testOffsetUnsetThrows(): void
@@ -112,6 +112,6 @@ class AgentStatComputeTest extends TestCase
 
         $this->expectException(BadMethodCallException::class);
 
-        $stat->offsetUnset('ap'); // @phpstan-ignore argument.type
+        $stat->offsetUnset('ap');
     }
 }

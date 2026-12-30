@@ -48,8 +48,11 @@ class NotifyEventsMessage extends AbstractCustomMessage
             : 'notify.events.head.fs';
 
         $links = $this->buildEventLinks($ingressFS, $useLinks);
-        $lastEvent = array_last($ingressFS);
-        $eventDate = $lastEvent->getDateStart();
+        $eventDate = array_last($ingressFS)?->getDateStart();
+        if (null === $eventDate) {
+            return [];
+        }
+
         $daysRemaining = $eventDate->diff(new DateTime())->days;
 
         if ($daysRemaining > 8 && !$this->firstAnnounce) {

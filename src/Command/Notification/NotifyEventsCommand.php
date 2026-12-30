@@ -43,7 +43,7 @@ class NotifyEventsCommand extends Command
         OutputInterface $output
     ): int {
         $io = new SymfonyStyle($input, $output);
-        $firstAnnounce = $input->getOption('first-announce');
+        $firstAnnounce = true === $input->getOption('first-announce');
         $message = $this->notifyEventsMessage
             ->setFirstAnnounce($firstAnnounce)
             ->getText();
@@ -56,10 +56,11 @@ class NotifyEventsCommand extends Command
         $agents = $this->agentRepository->findNotifyAgents();
 
         foreach ($agents as $agent) {
-            if ($agent->getHasNotifyEvents()) {
+            $telegramId = $agent->getTelegramId();
+            if (true === $agent->getHasNotifyEvents() && null !== $telegramId) {
                 try {
                     $this->telegramBotHelper->sendMessage(
-                        $agent->getTelegramId(),
+                        $telegramId,
                         $message
                     );
                 } catch (Exception $exception) {

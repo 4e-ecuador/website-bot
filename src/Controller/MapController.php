@@ -85,7 +85,7 @@ class MapController extends AbstractController
         $response = [];
         $statsLink = '';
         $imgPath = '';
-        switch ($agent->getFaction()->getName()) {
+        switch ($agent->getFaction()?->getName()) {
             case 'ENL':
                 $statsLink = $this->generateUrl(
                     'agent_stats',
@@ -105,7 +105,7 @@ class MapController extends AbstractController
         }
 
         $user = $this->userRepository->findByAgent($agent);
-        $userPic = $user instanceof User && $user->getAvatarEncoded()
+        $userPic = $user instanceof User && null !== $user->getAvatarEncoded() && '' !== $user->getAvatarEncoded()
             ? sprintf(
                 '<img src="%s" alt="Avatar" style="height: 32px;">',
                 $user->getAvatarEncoded()
@@ -119,7 +119,7 @@ class MapController extends AbstractController
             $userPic,
             $agent->getNickname()
         );
-        if ($agent->getRealName()) {
+        if (null !== $agent->getRealName() && '' !== $agent->getRealName()) {
             $response[] = $agent->getRealName();
         }
 

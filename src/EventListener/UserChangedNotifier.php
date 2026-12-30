@@ -30,7 +30,7 @@ class UserChangedNotifier
          */
         $adminUser = $this->security->getUser();
 
-        if (!$adminUser) {
+        if (null === $adminUser) {
             // Change has not been performed by an admin - but during a login...
             return;
         }

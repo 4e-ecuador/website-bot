@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Controller;
 
 use App\Entity\Agent;
@@ -43,7 +45,7 @@ class CompareController extends AbstractController
     public function preview(
         Request $request
     ): Response {
-        $searchTerm = $request->query->get('q');
+        $searchTerm = (string) $request->query->get('q');
         try {
             $excludes = $this->getIdsFromRequest($request, 'excludes');
         } catch (JsonException $jsonException) {
@@ -129,6 +131,6 @@ class CompareController extends AbstractController
             return [];
         }
 
-        return \array_map(static fn (string $id): int => (int) $id, $ids);
+        return \array_map(static fn (mixed $id): int => is_scalar($id) ? (int) $id : 0, $ids);
     }
 }

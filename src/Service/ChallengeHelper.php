@@ -17,8 +17,8 @@ class ChallengeHelper
 
         /* @type AgentStat $entry */
         foreach ($entries as $entry) {
-            if ($entry->getCurrentChallenge()) {
-                $results[$entry->getAgent()->getNickname()]
+            if (null !== $entry->getCurrentChallenge() && 0 !== $entry->getCurrentChallenge()) {
+                $results[$entry->getAgent()?->getNickname() ?? '']
                     = $entry->getCurrentChallenge();
             }
         }

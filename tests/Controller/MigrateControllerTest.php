@@ -85,6 +85,7 @@ class MigrateControllerTest extends WebTestCase
         $rows = iterator_to_array($csv->getRecords(), false);
         self::assertCount(1, $rows);
         self::assertSame('123', $rows[0]['ap']);
+        self::assertIsString($rows[0]['datetime']);
         self::assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $rows[0]['datetime']);
     }
 
@@ -105,7 +106,10 @@ class MigrateControllerTest extends WebTestCase
             $client->request(Request::METHOD_GET, '/migrate/csv');
 
             self::assertResponseIsSuccessful();
-            $lines = array_filter(explode("\n", (string) $client->getResponse()->getContent()));
+            $lines = array_filter(
+                explode("\n", (string) $client->getResponse()->getContent()),
+                static fn (string $line): bool => '' !== $line
+            );
             self::assertCount(1, $lines);
             self::assertStringStartsWith('datetime,', $lines[0]);
         } finally {

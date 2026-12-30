@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Service;
 
 use App\Entity\Agent;
@@ -135,7 +137,7 @@ class TelegramMessageHelper
             ->setMedalDoubles($medalDoubles)
             ->getText();
 
-        $firstMedal = key($medalDoubles);
+        $firstMedal = (string) key($medalDoubles);
         $firstValue = 5;
 
         $photo = new CURLFile(

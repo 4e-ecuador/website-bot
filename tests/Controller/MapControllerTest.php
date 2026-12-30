@@ -27,7 +27,7 @@ class MapControllerTest extends WebTestCase
         }
 
         $mapGroup = $this->getFirstMapGroup();
-        if (!$mapGroup) {
+        if (null === $mapGroup || '' === $mapGroup) {
             $this->markTestSkipped('No map group found in database');
         }
 
@@ -41,7 +41,7 @@ class MapControllerTest extends WebTestCase
         );
 
         $this->assertResponseIsSuccessful();
-        $this->assertJson($client->getResponse()->getContent() ?: '[]');
+        $this->assertJson((string) $client->getResponse()->getContent());
     }
 
     public function testMapRendersForAgent(): void

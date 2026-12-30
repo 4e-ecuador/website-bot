@@ -34,21 +34,21 @@ class Templater
 
         $replacements = [
             '{agent_nick}' => $agent->getNickname(),
-            '{agent_name}' => $agent->getRealName() ?: 'Desconocido',
-            '{faction}' => $agent->getFaction()->getName(),
-            '{lat}' => $agent->getLat() ?: 'Desconocida',
+            '{agent_name}' => \in_array($agent->getRealName(), [null, '', '0'], true) ? 'Desconocido' : $agent->getRealName(),
+            '{faction}' => $agent->getFaction()?->getName(),
+            '{lat}' => \in_array($agent->getLat(), [null, '', '0'], true) ? 'Desconocida' : $agent->getLat(),
             '{lon}' => $agent->getLon(),
-            '{gmap_link}' => $agent->getLat() ? sprintf(
+            '{gmap_link}' => (null !== $agent->getLat() && '' !== $agent->getLat()) ? sprintf(
                 '[gmap](https://www.google.com/maps/@%s,%s,17z)',
                 $agent->getLat(),
                 $agent->getLon()
             ) : '',
-            '{intel_link}' => $agent->getLat() ? sprintf(
+            '{intel_link}' => (null !== $agent->getLat() && '' !== $agent->getLat()) ? sprintf(
                 '[intel](https://intel.ingress.com/intel?ll=%s,%s&z=17)',
                 $agent->getLat(),
                 $agent->getLon()
             ) : '',
-            '{osm_link}' => $agent->getLat() ? sprintf(
+            '{osm_link}' => (null !== $agent->getLat() && '' !== $agent->getLat()) ? sprintf(
                 '[osm](https://www.openstreetmap.org/?mlat=%s&mlon=%s#map=10/%s/%s)',
                 $agent->getLat(),
                 $agent->getLon(),

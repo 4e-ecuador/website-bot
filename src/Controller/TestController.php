@@ -46,9 +46,9 @@ class TestController extends AbstractController
         Request $request
     ): Response {
         $testText = $request->query->get('testtext');
-        if ($testText) {
+        if (null !== $testText && '' !== $testText) {
             $groupId = $this->telegramBotHelper->getGroupId(
-                $request->query->get('group')
+                (string) $request->query->get('group')
             );
 
             $this->telegramBotHelper->sendMessage($groupId, $testText);
@@ -73,7 +73,7 @@ class TestController extends AbstractController
         Request $request
     ): Response {
         $testtext = $request->query->get('testtext');
-        if ($testtext) {
+        if (null !== $testtext && '' !== $testtext) {
             $this->mailerHelper->sendTestMail('elkuku.n7@gmail.com');
         }
 
@@ -115,7 +115,7 @@ class TestController extends AbstractController
         try {
             $csv = $request->query->get('q');
 
-            if (!$csv) {
+            if (null === $csv || '' === $csv) {
                 throw new UnexpectedValueException('No CSV received!');
             }
 

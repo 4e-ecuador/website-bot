@@ -93,7 +93,7 @@ class MapGroupControllerTest extends WebTestCase
         // Clean up created map group
         $em = static::getContainer()->get('doctrine.orm.entity_manager');
         $created = $em->getRepository(MapGroup::class)->findOneBy(['name' => 'TestGroupSubmission']);
-        if ($created) {
+        if (null !== $created) {
             $em->remove($created);
             $em->flush();
         }

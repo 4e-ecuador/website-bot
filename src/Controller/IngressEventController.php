@@ -193,13 +193,14 @@ class IngressEventController extends BaseController
         $count = 0;
 
         foreach ($this->agentRepository->findNotifyAgents() as $agent) {
-            if (!$agent->getHasNotifyEvents()) {
+            $telegramId = $agent->getTelegramId();
+            if (true !== $agent->getHasNotifyEvents() || null === $telegramId) {
                 continue;
             }
 
             try {
                 $this->telegramBotHelper->sendMessage(
-                    $agent->getTelegramId(),
+                    $telegramId,
                     $message,
                     true
                 );
@@ -272,7 +273,12 @@ class IngressEventController extends BaseController
             $tokens = [];
 
             foreach ($users as $user) {
-                $tokens[] = $user->getFireBaseToken();
+                $token = $user->getFireBaseToken();
+                if (null === $token) {
+                    continue;
+                }
+
+                $tokens[] = $token;
                 ++$count;
             }
 

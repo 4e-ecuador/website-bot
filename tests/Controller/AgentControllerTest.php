@@ -4,11 +4,14 @@ namespace App\Tests\Controller;
 
 use App\Entity\Agent;
 use App\Entity\User;
+use App\Tests\JsonAccess;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
 
 class AgentControllerTest extends WebTestCase
 {
+    use JsonAccess;
+
     private function getUser(): User
     {
         /** @var User $user */
@@ -140,7 +143,7 @@ class AgentControllerTest extends WebTestCase
         ]);
         self::assertResponseIsSuccessful();
         $data = json_decode((string) $client->getResponse()->getContent(), true);
-        self::assertSame('error', $data['error']);
+        self::assertSame('error', self::at($data, 'error'));
     }
 
     public function testShowAgentWithLocation(): void
@@ -175,7 +178,7 @@ class AgentControllerTest extends WebTestCase
         ]);
         self::assertResponseIsSuccessful();
         $data = json_decode((string) $client->getResponse()->getContent(), true);
-        self::assertSame('no comment...', $data['error']);
+        self::assertSame('no comment...', self::at($data, 'error'));
     }
 
     public function testAddCommentWithValidCsrfAndInvalidCommenter(): void
@@ -196,7 +199,7 @@ class AgentControllerTest extends WebTestCase
         ]);
         self::assertResponseIsSuccessful();
         $data = json_decode((string) $client->getResponse()->getContent(), true);
-        self::assertSame('invalid commenter', $data['error']);
+        self::assertSame('invalid commenter', self::at($data, 'error'));
     }
 
     public function testAddCommentWithValidData(): void
@@ -218,6 +221,7 @@ class AgentControllerTest extends WebTestCase
         ]);
         self::assertResponseIsSuccessful();
         $data = json_decode((string) $client->getResponse()->getContent(), true);
+        self::assertIsArray($data);
         self::assertArrayHasKey('id', $data);
     }
 }

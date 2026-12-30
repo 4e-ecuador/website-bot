@@ -7,6 +7,7 @@ use App\Entity\AgentStat;
 use App\Entity\User;
 use App\Repository\AgentStatRepository;
 use App\Service\LeaderBoardService;
+use App\Type\BoardEntry;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use UnexpectedValueException;
@@ -103,7 +104,9 @@ class LeaderBoardServiceTest extends TestCase
         $result = $this->service->getBoard([$user]);
 
         self::assertArrayHasKey('Fields/Links', $result);
-        self::assertSame(5.0, $result['Fields/Links'][0]->getValue()); // @phpstan-ignore offsetAccess.nonOffsetAccessible
+        self::assertIsArray($result['Fields/Links']);
+        self::assertInstanceOf(BoardEntry::class, $result['Fields/Links'][0]);
+        self::assertSame(5.0, $result['Fields/Links'][0]->getValue());
     }
 
     public function testGetBoardWithTypeOnlyFilter(): void

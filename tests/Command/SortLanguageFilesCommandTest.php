@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Tests\Command;
 
 use Symfony\Bundle\FrameworkBundle\Console\Application;
@@ -10,8 +12,7 @@ class SortLanguageFilesCommandTest extends KernelTestCase
 {
     public function testExecuteSortsLanguageFiles(): void
     {
-        self::bootKernel();
-        $application = new Application(self::$kernel);
+        $application = new Application(self::bootKernel());
 
         $command = $application->find('app:sortLanguageFiles');
         $commandTester = new CommandTester($command);

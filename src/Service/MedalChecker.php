@@ -558,7 +558,7 @@ class MedalChecker
             return null;
         }
 
-        $level = $this->getMedalLevel($name, $agentStat->{$methodName}() ?: 0);
+        $level = $this->getMedalLevel($name, $agentStat->callGetter($methodName) ?? 0);
 
         if (0 === $level && in_array($name, $this->discontinuedMedals, true)) {
             return null;
@@ -629,11 +629,11 @@ class MedalChecker
                 $methodName = $this->getGetterMethodName($name);
                 $currentDouble = $this->getDoubleValue(
                     $name,
-                    $currentEntry->{$methodName}()
+                    $currentEntry->callGetter($methodName)
                 );
                 $previousDouble = $this->getDoubleValue(
                     $name,
-                    $previousEntry->{$methodName}()
+                    $previousEntry->callGetter($methodName)
                 );
                 if ($currentDouble > $previousDouble && $currentDouble > 1) {
                     // DOUBLE!
@@ -699,7 +699,7 @@ class MedalChecker
         if (5 === $this->getMedalLevel($medal, $value)) {
             $base = (int) $this->medalLevels[$medal]['levels'][4];
 
-            $doubleValue = (int) ($value / $base);
+            $doubleValue = (int) (($value ?? 0) / $base);
         }
 
         return $doubleValue;
@@ -820,8 +820,8 @@ class MedalChecker
         int|string $value
     ): string {
         return match ($group) {
-            'anomaly' => 'anomaly_'.$badge.($value ? '_'.$value : ''),
-            'event' => 'event_badge_'.$badge.($value ? '_'.$value : ''),
+            'anomaly' => 'anomaly_'.$badge.((0 !== $value && '' !== $value) ? '_'.$value : ''),
+            'event' => 'event_badge_'.$badge.((0 !== $value && '' !== $value) ? '_'.$value : ''),
             'annual' => 'badge_'.$badge.'_'.$this->getMedalLevelName(
                 (int) $value
             ),
@@ -835,18 +835,10 @@ class MedalChecker
      */
     public function getBadgeData(string $code): BadgeData
     {
-        static $badgeData;
+        /** @var array<array<string, string>>|null $badgeData */
+        static $badgeData = null;
 
-        if (!$badgeData) {
-            $badgeData = json_decode(
-                (string) file_get_contents(
-                    $this->rootDir.'/text-files/badgeinfos.json'
-                ),
-                true,
-                512,
-                JSON_THROW_ON_ERROR
-            );
-        }
+        $badgeData ??= $this->readBadgeData();
 
         foreach ($badgeData as $item) {
             if ($item['code'] === $code) {
@@ -855,6 +847,24 @@ class MedalChecker
         }
 
         throw new UnexpectedValueException('No data for code: '.$code);
+    }
+
+    /**
+     * @return array<array<string, string>>
+     *
+     * @throws JsonException
+     */
+    private function readBadgeData(): array
+    {
+        /** @var array<array<string, string>> $badgeData */
+        $badgeData = json_decode(
+            (string) file_get_contents($this->rootDir.'/text-files/badgeinfos.json'),
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        );
+
+        return $badgeData;
     }
 
     public function getCleanName(string $name): string

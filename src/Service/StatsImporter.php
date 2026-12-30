@@ -61,7 +61,7 @@ class StatsImporter
                 ->setDatetime(new DateTime($date))
                 ->setAgent($agent);
 
-            if ($this->agentStatRepository->has($statEntry)) {
+            if ([] !== $this->agentStatRepository->has($statEntry)) {
                 throw new StatsAlreadyAddedException($this->translator->trans('Stat entry already added!'));
             }
 
@@ -76,8 +76,7 @@ class StatsImporter
         ?AgentStat $previousEntry = null
     ): ImportResult {
         $importResult = new ImportResult();
-        $previousEntry = $previousEntry
-            ?: $this->agentStatRepository->getPrevious($statEntry);
+        $previousEntry ??= $this->agentStatRepository->getPrevious($statEntry);
 
         if (!$previousEntry instanceof AgentStat) {
             // First import
@@ -96,7 +95,7 @@ class StatsImporter
             ->getDoubles($previousEntry, $statEntry);
 
         $previousLevel = $previousEntry->getLevel();
-        if ($previousLevel && $statEntry->getLevel() !== $previousLevel) {
+        if (null !== $previousLevel && 0 !== $previousLevel && $statEntry->getLevel() !== $previousLevel) {
             $importResult->newLevel = $statEntry->getLevel();
         }
 
@@ -112,12 +111,12 @@ class StatsImporter
         AgentStat $previousEntry
     ): void {
         $recursions = $statEntry->getRecursions();
-        if (!$recursions) {
+        if (null === $recursions || 0 === $recursions) {
             return;
         }
 
         $previousRecursions = $previousEntry->getRecursions();
-        if (!$previousRecursions || $recursions > $previousRecursions) {
+        if ((null === $previousRecursions || 0 === $previousRecursions) || $recursions > $previousRecursions) {
             $importResult->recursions = $recursions;
         }
     }
@@ -128,13 +127,13 @@ class StatsImporter
         AgentStat $previousEntry
     ): void {
         $monthsSubscribed = $statEntry->getMonthsSubscribed();
-        if (!$monthsSubscribed) {
+        if (null === $monthsSubscribed || 0 === $monthsSubscribed) {
             return;
         }
 
         $previousMonthsSubscribed = $previousEntry->getMonthsSubscribed();
 
-        if (!$previousMonthsSubscribed) {
+        if (null === $previousMonthsSubscribed || 0 === $previousMonthsSubscribed) {
             $importResult->coreSubscribed[] = 'core';
         }
 
@@ -211,7 +210,7 @@ class StatsImporter
         Agent $agent,
         string $groupName
     ): void {
-        if ($result->medalUps) {
+        if (null !== $result->medalUps && [] !== $result->medalUps) {
             $this->telegramMessageHelper->sendNewMedalMessage(
                 $groupName,
                 $agent,
@@ -219,7 +218,7 @@ class StatsImporter
             );
         }
 
-        if ($result->medalDoubles) {
+        if (null !== $result->medalDoubles && [] !== $result->medalDoubles) {
             $this->telegramMessageHelper->sendMedalDoubleMessage(
                 $groupName,
                 $agent,
@@ -227,16 +226,16 @@ class StatsImporter
             );
         }
 
-        if ($result->newLevel) {
+        if (null !== $result->newLevel && 0 !== $result->newLevel) {
             $this->telegramMessageHelper->sendLevelUpMessage(
                 $groupName,
                 $agent,
                 $result->newLevel,
-                $statEntry->getRecursions() ?: 0
+                $statEntry->getRecursions() ?? 0
             );
         }
 
-        if ($result->recursions) {
+        if (null !== $result->recursions && 0 !== $result->recursions) {
             $this->telegramMessageHelper->sendRecursionMessage(
                 $groupName,
                 $agent,
@@ -255,7 +254,7 @@ class StatsImporter
         foreach ($values as $vName => $value) {
             $methodName = $this->getMethodName($vName);
             if (method_exists($statEntry, $methodName)) {
-                $statEntry->{$methodName}($value);
+                $statEntry->callSetter($methodName, $value);
             } else {
                 throw new UnexpectedValueException('Method not found: '.$methodName);
             }

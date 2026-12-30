@@ -8,6 +8,7 @@ use App\Repository\AgentStatRepository;
 use App\Repository\EventRepository;
 use App\Service\EventHelper;
 use DateTime;
+use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -64,9 +65,15 @@ class EventController extends BaseController
     #[IsGranted('ROLE_AGENT')]
     public function show(Event $event): Response
     {
+        $dateStart = $event->getDateStart();
+        $dateEnd = $event->getDateEnd();
+        if (!$dateStart instanceof DateTimeInterface || !$dateEnd instanceof DateTimeInterface) {
+            throw $this->createNotFoundException('The event has no dates.');
+        }
+
         $entries = $this->statRepository->findByDate(
-            $event->getDateStart(),
-            $event->getDateEnd()
+            $dateStart,
+            $dateEnd
         );
         $values = $this->eventHelper->calculateResults($event, $entries);
         $now = new DateTime();

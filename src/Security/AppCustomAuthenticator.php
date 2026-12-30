@@ -68,7 +68,7 @@ class AppCustomAuthenticator extends AbstractLoginFormAuthenticator
             $firewallName
         );
 
-        if ($targetPath) {
+        if (null !== $targetPath && '' !== $targetPath) {
             return new RedirectResponse($targetPath);
         }
 

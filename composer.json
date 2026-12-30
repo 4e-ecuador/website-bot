@@ -67,6 +67,7 @@
         "phpstan/extension-installer": "^1.1",
         "phpstan/phpstan": "^2",
         "phpstan/phpstan-doctrine": "^2",
+        "phpstan/phpstan-strict-rules": "^2.1",
         "phpstan/phpstan-symfony": "^2",
         "phpunit/phpunit": "^13",
         "rector/rector": "^2",

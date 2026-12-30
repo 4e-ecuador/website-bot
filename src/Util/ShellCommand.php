@@ -29,10 +29,12 @@ class ShellCommand
         $stdout = trim($process->getOutput());
         $stderr = trim($process->getErrorOutput());
 
-        $output?->writeln(array_filter([$stdout, $stderr]), OutputInterface::VERBOSITY_VERBOSE);
+        $output?->writeln(array_filter([$stdout, $stderr], static fn (string $text): bool => '' !== $text), OutputInterface::VERBOSITY_VERBOSE);
 
         if (!$process->isSuccessful()) {
-            throw new RuntimeException($this->lastLine($stderr) ?: $this->lastLine($stdout) ?: 'An unknown error occurred');
+            $message = '' !== $stderr ? $this->lastLine($stderr) : $this->lastLine($stdout);
+
+            throw new RuntimeException('' !== $message ? $message : 'An unknown error occurred');
         }
 
         return $this->lastLine($stdout);

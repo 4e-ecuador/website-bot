@@ -14,7 +14,7 @@ class IngressEventControllerTest extends WebTestCase
     {
         // Restore fixture IngressEvent with ID=1 if it was deleted, for ControllerAccessTest
         $em = static::getContainer()->get('doctrine.orm.entity_manager');
-        if (!$em->getRepository(IngressEvent::class)->find(1)) {
+        if (null === $em->getRepository(IngressEvent::class)->find(1)) {
             $conn = $em->getConnection();
             $now = new DateTime()->format('Y-m-d H:i:s');
             $conn->executeStatement(

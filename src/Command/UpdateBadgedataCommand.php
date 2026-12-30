@@ -364,7 +364,7 @@ class UpdateBadgedataCommand extends Command
 
         $filesystem = new Filesystem();
 
-        if ($this->input->getOption('force')) {
+        if (true === $this->input->getOption('force')) {
             foreach ($this->sizes as $size) {
                 $filesystem->remove($this->badgeRoot.'/'.$size);
             }

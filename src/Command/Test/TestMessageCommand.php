@@ -41,14 +41,15 @@ class TestMessageCommand extends Command
         $io = new SymfonyStyle($input, $output);
 
         try {
-            if ($input->getOption('group')) {
-                if ('test' === $input->getOption('group')) {
+            $group = $input->getOption('group');
+            if (null !== $group && '' !== $group) {
+                if ('test' === $group) {
                     $groupId = $this->telegramBotHelper->getGroupId('test');
                 } else {
                     throw new UnexpectedValueException('Unknown group');
                 }
 
-                $io->writeln('group set to: '.$input->getOption('group'));
+                $io->writeln('group set to: '.$group);
             } else {
                 $groupId = $this->telegramBotHelper->getGroupId();
             }

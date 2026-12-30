@@ -79,7 +79,7 @@ class AgentRepositoryTest extends KernelTestCase
         $agent = $this->repository->findOneByNickName('testAgent');
         self::assertNotNull($agent);
 
-        $results = $this->repository->searchByAgentName('test', [$agent->getId()]);
+        $results = $this->repository->searchByAgentName('test', [(int) $agent->getId()]);
 
         self::assertEmpty($results);
     }
@@ -105,7 +105,7 @@ class AgentRepositoryTest extends KernelTestCase
         $agent = $this->repository->findOneByNickName('testAgent');
         self::assertNotNull($agent);
 
-        $results = $this->repository->searchByIds([$agent->getId()]);
+        $results = $this->repository->searchByIds([(int) $agent->getId()]);
 
         self::assertCount(1, $results);
         self::assertSame('testAgent', $results[0]->getNickname());
@@ -123,7 +123,7 @@ class AgentRepositoryTest extends KernelTestCase
         $agent = $this->repository->findOneByNickName('testAgent');
         self::assertNotNull($agent);
 
-        $results = $this->repository->searchByIds([$agent->getId()]);
+        $results = $this->repository->searchByIds([(int) $agent->getId()]);
 
         self::assertNotEmpty($results);
         self::assertContainsOnlyInstancesOf(Agent::class, $results);

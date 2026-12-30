@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Command\Test;
 
+use App\Entity\Agent;
 use App\Repository\AgentRepository;
 use App\Service\TelegramMessageHelper;
 use Exception;
@@ -11,6 +14,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use UnexpectedValueException;
 
 #[AsCommand(name: 'bot:test:medalMessage', description: 'Send a bot message')]
 class TestMedalMessageCommand extends Command
@@ -40,15 +44,19 @@ class TestMedalMessageCommand extends Command
         $io = new SymfonyStyle($input, $output);
 
         try {
-            if ($input->getOption('group')) {
-                $groupName = $input->getOption('group');
+            $group = $input->getOption('group');
+            if (is_string($group) && '' !== $group) {
+                $groupName = $group;
 
-                $io->writeln('group set to: '.$input->getOption('group'));
+                $io->writeln('group set to: '.$group);
             } else {
                 $groupName = 'test';
             }
 
             $agent = $this->agentRepository->findOneByNickName('nikp3h');
+            if (!$agent instanceof Agent) {
+                throw new UnexpectedValueException('Agent not found');
+            }
 
             $medalUps = ['purifier' => 5];
 

@@ -7,6 +7,7 @@ use App\Form\ChallengeType;
 use App\Repository\AgentStatRepository;
 use App\Repository\ChallengeRepository;
 use App\Service\ChallengeHelper;
+use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -67,9 +68,15 @@ class ChallengeController extends BaseController
     public function show(
         Challenge $challenge
     ): Response {
+        $dateStart = $challenge->getDateStart();
+        $dateEnd = $challenge->getDateEnd();
+        if (!$dateStart instanceof DateTimeInterface || !$dateEnd instanceof DateTimeInterface) {
+            throw $this->createNotFoundException('The challenge has no dates.');
+        }
+
         $entries = $this->statRepository->findByDate(
-            $challenge->getDateStart(),
-            $challenge->getDateEnd()
+            $dateStart,
+            $dateEnd
         );
 
         return $this->render(

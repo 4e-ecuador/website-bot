@@ -25,7 +25,7 @@ class TemplaterTest extends TestCase
     protected function tearDown(): void
     {
         $files = glob($this->tmpDir.'/text-files/*');
-        if ($files) {
+        if (false !== $files && [] !== $files) {
             array_map(unlink(...), $files);
         }
 

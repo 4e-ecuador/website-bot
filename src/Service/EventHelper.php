@@ -8,6 +8,7 @@ use App\Entity\Event;
 use App\Repository\ChallengeRepository;
 use App\Repository\EventRepository;
 use DateTime;
+use DateTimeInterface;
 use DateTimeZone;
 use Exception;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -65,7 +66,7 @@ class EventHelper
         $currentEntries = [];
 
         foreach ($entries as $entry) {
-            $agentName = $entry->getAgent()?->getNickname();
+            $agentName = $entry->getAgent()?->getNickname() ?? '';
 
             if (false === isset($previousEntries[$agentName])) {
                 $previousEntries[$agentName] = $entry;
@@ -95,8 +96,8 @@ class EventHelper
         AgentStat $previous
     ): float|int {
         if ('fieldslinks' === $event->getEventType()) {
-            $fields = $current->getMindController() - $previous->getMindController();
-            $links = $current->getConnector() - $previous->getConnector();
+            $fields = ($current->getMindController() ?? 0) - ($previous->getMindController() ?? 0);
+            $links = ($current->getConnector() ?? 0) - ($previous->getConnector() ?? 0);
 
             return 0 !== $links ? $fields / $links : 0;
         }
@@ -107,7 +108,7 @@ class EventHelper
             throw new UnexpectedValueException('Unknown event type: '.$event->getEventType());
         }
 
-        return $current->{$methodName}() - $previous->{$methodName}();
+        return ($current->callGetter($methodName) ?? 0) - ($previous->callGetter($methodName) ?? 0);
     }
 
     /**
@@ -128,6 +129,21 @@ class EventHelper
     }
 
     /**
+     * Noon of the date's day in the default time zone.
+     *
+     * @throws UnexpectedValueException for a missing date
+     */
+    private function atNoon(?DateTimeInterface $date): DateTime
+    {
+        if (!$date instanceof DateTimeInterface) {
+            throw new UnexpectedValueException('Missing date');
+        }
+
+        return new DateTime($date->format('Y-m-d H:i:s'), $this->timezone)
+            ->setTime(12, 0);
+    }
+
+    /**
      * Sorts all events into past, present and future, comparing their days at noon in the app's timezone.
      *
      * @return array<string, array<Event>>
@@ -143,18 +159,10 @@ class EventHelper
 
         foreach ($this->eventRepository->findAll() as $event) {
             $event->setDateStart(
-                new DateTime(
-                    $event->getDateStart()
-                        ->format('Y-m-d H:i:s'),
-                    $this->timezone
-                )->setTime(12, 0)
+                $this->atNoon($event->getDateStart())
             );
             $event->setDateEnd(
-                new DateTime(
-                    $event->getDateEnd()
-                        ->format('Y-m-d H:i:s'),
-                    $this->timezone
-                )->setTime(12, 0)
+                $this->atNoon($event->getDateEnd())
             );
 
             if ($event->getDateStart() > $now) {
@@ -198,18 +206,10 @@ class EventHelper
 
         foreach ($this->challengeRepository->findAll() as $item) {
             $item->setDateStart(
-                new DateTime(
-                    $item->getDateStart()
-                        ->format('Y-m-d H:i:s'),
-                    $this->timezone
-                )->setTime(12, 0)
+                $this->atNoon($item->getDateStart())
             );
             $item->setDateEnd(
-                new DateTime(
-                    $item->getDateEnd()
-                        ->format('Y-m-d H:i:s'),
-                    $this->timezone
-                )->setTime(12, 0)
+                $this->atNoon($item->getDateEnd())
             );
 
             if ($item->getDateStart() > $now) {
